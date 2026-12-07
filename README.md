@@ -1,9 +1,46 @@
-# Intrinsic Prosociality
+# Who Gives up a Free Win?
 
-Replication code, aggregate results and documentation for **The Structure of
-Intrinsic Prosociality: Field Evidence from Online Chess**.
+Replication code, aggregate results and documentation for **Who Gives up a Free
+Win? Concessions Among Competitors in Online Chess**, by Ravideep Sethi.
+The paper previously circulated as *The Structure of Intrinsic Prosociality:
+Field Evidence from Online Chess*. The repository name is retained for stable links.
 
-## November 2 results and repair update
+## Current analysis update — December 6, 2026
+
+Start with the [December release index](docs/research_updates_20261206/README.md).
+It publishes the verified shorter run list: the three-region position/stage
+regression, full-cohort adjusted persistence, full-control badge tenure check,
+primary-sample IV comparisons, primary matched interval profile, three counts,
+and the ordinary-draw placebo frame confirmation. The
+[paper change map](docs/research_updates_20261206/PAPER_CHANGE_MAP.md) identifies
+the tables and claims these outputs replace. Earlier dated results remain
+available as historical evidence; their presence does not make them current.
+
+The analysis panel contains **41,513,719 opportunities** and **570,422 conceded
+draws**. Section 6 uses a primary frame of **9,736,412 exposures**. The IV estimate
+is **0.322 percentage points (SE 0.056)**; the matched association is **0.309
+(SE 0.030)**. Matching retains 9,495,968 common-support rows and has a weighted
+control mean of **1.810%**; the raw untreated primary mean is approximately
+**1.709%**. These are distinct denominators. See the index for exact estimates,
+inference, and the limits of each comparison.
+
+Verify the public inventory, source syntax and aggregate result reconciliations
+without private data or third-party Python packages:
+
+```bash
+python3 operations/research_updates_20261206/verify_release.py
+python3 operations/research_updates_20261206/test_prepare_package.py
+```
+
+Expected verification time: **5–30 seconds**. The completed December repair took
+**49 minutes 33 seconds** on the author's Mac with earlier checkpoints intact;
+it is not a fresh-run benchmark. A fresh run is provisionally **4–12 hours**
+with the required private inputs already prepared. Public source snapshots
+preserve the algorithms and expose privacy substitutions; they are not a
+standalone raw-data replication. No manuscript or rendered figure is changed
+by this publication.
+
+## November 2 results and repair update (historical)
 
 The [November release index](docs/research_updates_20261102/README.md) adds the
 material-corrected analysis sources and aggregate returns, the completed receipt
@@ -18,7 +55,7 @@ The zero-coded censored row remains **0.315239 points, N=2,112,426**.
 Use the dated index to distinguish current results, retained comparisons, and
 historical source snapshots; old numerical results do not fill current cells.
 
-Verify this publication without private data:
+Verify this historical publication in a checkout of commit `d54991e`:
 
 ```bash
 python3 operations/research_updates_20261102/verify_release.py
@@ -34,7 +71,7 @@ countdown estimation, Patron migration, robustness analyses and figure code.
 This is a **code-only publication**. It preserves original algorithms and hashes,
 uses privacy templates where necessary, and documents the required local assets.
 It does not certify the latest full-data runs or replace old numerical results.
-Start with the index for current code, preparation instructions and limitations.
+Use that index for the October code, preparation instructions and limitations.
 
 ## September 11 sample and results (historical baseline)
 
@@ -49,7 +86,7 @@ adjacency; changes relative to the old sample do not identify the contribution o
 either restriction separately. Observed nonadjacency is not proof that players
 never met or never recognized each other.
 
-Start with [the current release and analysis status](docs/pool_main_reanalysis_v100/README.md),
+See [the September release and analysis status](docs/pool_main_reanalysis_v100/README.md),
 [the detailed rewrite handoff](docs/pool_main_reanalysis_v100/Lichess_New_Main_Sample_Handoff_v1_0_2.md),
 and [the runnable package index](operations/pool_main_reanalysis_v100/README.md).
 The governing [sample report](results/pool_main_reanalysis_v100/sample/MAIN_SAMPLE_REPORT.json)
@@ -79,8 +116,14 @@ models remain documented in their own report ledgers.
 
 ## Repository structure
 
+- `code/research_updates_20261206/`: December source snapshots and privacy templates.
+- `results/research_updates_20261206/report/`: completed aggregate results and replay checks.
+- `docs/research_updates_20261206/`: current release index and paper change map.
+- `manifests/research_updates_20261206/`: original/public hashes, omissions and release inventory.
+- `operations/research_updates_20261206/`: offline checks and authenticated local restoration.
+
 - `code/research_updates_20261022/`: October source snapshots and privacy templates.
-- `docs/research_updates_20261022/`: current source index and release boundaries.
+- `docs/research_updates_20261022/`: historical source index and release boundaries.
 - `manifests/research_updates_20261022/`: archive/source hashes and omitted assets.
 - `operations/research_updates_20261022/`: source verifier and original-package preparation.
 
@@ -90,7 +133,7 @@ models remain documented in their own report ledgers.
   package instructions, and an offline release verifier.
 - `results/pool_main_reanalysis_v100/`: 15 new-sample report groups with aggregate
   estimates, plots, source bindings and execution receipts.
-- `docs/pool_main_reanalysis_v100/`: current status, corrected detailed handoff,
+- `docs/pool_main_reanalysis_v100/`: historical status, corrected detailed handoff,
   selected results, and the manuscript change map.
 - `manifests/pool_main_reanalysis_v100/`: sample decision, original archive checks,
   exact publication inventory, omitted-log record and release hashes.

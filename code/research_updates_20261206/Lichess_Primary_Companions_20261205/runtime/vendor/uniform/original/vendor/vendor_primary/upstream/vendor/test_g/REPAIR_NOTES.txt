@@ -1,0 +1,26 @@
+TEST G v2.1.1 — SOURCE BINDING REPAIR
+
+Observed run: 12473dd6e690, 2026-10-13 04:35 UTC.
+Returned report SHA256:
+06bb1e86b891c11991e50f0c3fab1377f2403f190120256fdb03cc6963ade014
+
+The returned logs identify BinderException during initial input preparation.
+The detailed traceback was private and was not supplied. A local reproduction
+using synthetic rows in the certified 157-column schema reproduces:
+  Binder Error: Referenced column "api_source" not found in FROM clause.
+  Location: v2.1.0 code/g_inputs.py, prepare(), line 58.
+
+The main-sample authority certifies:
+  source = 'pool' AND
+  previous_classification_status = 'not_mutually_adjacent_observed'
+The authenticated panel schema has api_status but no api_source.
+
+Repair: attach source='pool' to the exclusion index only after checking that
+exact authenticated predicate. Original game IDs, status, author exclusions,
+cohort definitions and model specifications are preserved. Every required
+column is checked before scanning, and the regression fixture now uses the
+actual certified schema instead of a fabricated api_source field.
+
+Validation uses synthetic rows; no empirical G0, G1 or G2 result is claimed.
+No downloads or API requests are introduced. The installed Test G environment
+is reused. A fresh configuration retains the failed run for inspection.

@@ -1,0 +1,34 @@
+Save AllTime_IV_Primary_v1_0_0.zip and its .zip.sha256 beside it in:
+~/Desktop/Lichess_Desktop
+
+Paste this entire block into Terminal:
+
+(
+  set -euo pipefail
+  cd "$HOME/Desktop/Lichess_Desktop"
+
+  shasum -a 256 -c AllTime_IV_Primary_v1_0_0.zip.sha256
+
+  iv_primary_stage="$(mktemp -d "$PWD/alltime_iv_v100.XXXXXX")"
+  iv_primary_log="$PWD/ALLTIME_IV_PRIMARY_LAUNCH_$(date -u +%Y%m%dT%H%M%SZ)_$$.log"
+
+  ditto -x -k AllTime_IV_Primary_v1_0_0.zip "$iv_primary_stage"
+
+  /bin/bash "$iv_primary_stage/AllTime_IV_Primary_v1_0_0/RUN_ALLTIME_IV.command" \
+    --project "__LOCAL_VOLUME_ROOT__/lichess_kindness" \
+    --workers 10 \
+    --memory-gb 11 \
+    --result-dir "$PWD" \
+    2>&1 | /usr/bin/tee "$iv_primary_log"
+)
+
+Planning estimate: 6–12 hours for the full receipt migration; resumable.
+The first 25% checkpoint contains the primary reproduction, main estimates,
+OLS, ladder, balance contrasts and updated first-stage figure.
+Return the 100% ZIP, its SHA256 sidecar and the log. If stopped, return the
+latest checkpoint and log. Repeating the same block resumes verified work.
+
+This updates the receipt IV and its derived tables. The ordinary/entry
+comparison populations and Patron IV retain separate migration requirements;
+the report labels them explicitly in migration_status.csv. The new receipt
+versus existing O100 contrast is recomputed with joint account/date covariance.

@@ -1,0 +1,31 @@
+Run 2: fixed 50% sample, available-case interim analysis
+
+PHASE_050_AVAILABLE_CASE_ANALYSIS_COMPLETE
+
+3 focal records remain quarantined. Read metadata_quarantine.json for months, fixed hash bands and saved-response diagnostics. They remain in the fixed-frame accounting, contribute to no regression, and are not replaced. The metadata flags have not been repaired.
+Read metadata_quarantine.json for aggregate field diagnostics. Private record values remain on the Mac. The small row count is not a bound on coefficient bias.
+After models complete, read estimates.csv: ordinary90_placebo, outcome y, cohort new_phase50. Then inspect increment_25_50. Rows labelled historical_original are earlier results, not new 50% estimates.
+Then read entry90_pooled: all five entry outcomes and the two-primary Holm correction.
+new_phase50 is cumulative. new_phase25 reproduces the completed earlier 25% hash band. increment_25_50 contains distinct newly added games but can share players/outcomes with the 25% band. old_author_clean is the earlier original sample. pooled is supplemental.
+The runner reproduces both earlier original regressions before constructing the new samples, then verifies original row-level scores, histories, later choices and entry labels.
+Same frozen controls, fixed score SD and shared-account OR exposure-date CR0 covariance. Historical/generated scores are treated as fixed.
+The two designated primary diagnostics are ordinary kindness and analysis_entry_90. Their Holm correction is within this phase and cohort; it does not correct repeated looks across phases.
+Ordinary endings are mate, resignation and stalemate. Entry retains all ending types and uses calendar support from game start. Ordinary later kindness additionally requires complete 90-day follow-up from lastMoveAt.
+Author accounts are excluded from focal games, behavior histories, score reference fitting and later choices. Full factual chronology and the original pre-censoring exposure spacing stream remain intact.
+The +0.020385913 pp/SD benchmark is the original reduced-form/direct-effect sensitivity number. Report both whether its value lies in the interval and the full interval; a null p-value is insufficient.
+Equivalence at +/-0.015 pp is a nominal TOST/90% interval diagnostic only. The completed 100% analysis remains required for the planned abstract/title decision. These checks cannot prove the IV exclusion assumption.
+The additional competitive_entry_estimates table compares both instruments on identical competitive-supported entry rows with the frozen control ladder. Environment-rate controls are not rerun by this package.
+This runner concerns Run 2. It does not rerun the main receipt IV, Run 3 subgroup first stages, or the November color-change analysis.
+Secondary competitive-score checks use the same ordinary outcome rows, exact author-clean competitive histories, matched controls and declared reference SDs; they do not replace the primary tests.
+Zero API requests. No downloader files or request lists are modified.
+
+new_phase50 ordinary90_placebo y: N=4,764,089; estimate -0.001375 pp/SD; 95% CI [-0.015145, +0.012395].
+increment_25_50 ordinary90_placebo y: N=2,380,678; estimate +0.002191 pp/SD; 95% CI [-0.016657, +0.021039].
+new_phase25 ordinary90_placebo y: N=2,383,411; estimate -0.005075 pp/SD; 95% CI [-0.025200, +0.015051].
+old_author_clean ordinary90_placebo y: N=307,863; estimate +0.000625 pp/SD; 95% CI [-0.054827, +0.056077].
+pooled ordinary90_placebo y: N=5,071,952; estimate -0.001438 pp/SD; 95% CI [-0.014942, +0.012065].
+new_phase50 entry90_pooled analysis_entry_90: N=7,371,688; estimate -0.011803 pp/SD; 95% CI [-0.015961, -0.007645].
+increment_25_50 entry90_pooled analysis_entry_90: N=3,685,227; estimate -0.012381 pp/SD; 95% CI [-0.018011, -0.006752].
+new_phase25 entry90_pooled analysis_entry_90: N=3,686,461; estimate -0.010689 pp/SD; 95% CI [-0.016534, -0.004844].
+old_author_clean entry90_pooled analysis_entry_90: N=475,568; estimate +0.003752 pp/SD; 95% CI [-0.013670, +0.021173].
+pooled entry90_pooled analysis_entry_90: N=7,847,256; estimate -0.010889 pp/SD; 95% CI [-0.014987, -0.006791].

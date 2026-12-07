@@ -1,0 +1,33 @@
+{
+  "accounts": 3223436,
+  "available_profile_supported_Hajek_rate_percent": 0.2671038647123049,
+  "interpretation": "The Hajek rate estimates badge holding among current main choosers within original acquisition support, subject to observed-profile response. The sampling-weight envelope only assigns missing selected outcomes 0 or 1; it is not a confidence interval or a full-population bound. Whole-universe binary bounds assign every unknown account 0 or 1 and do not assume sampling validity. No result describes all Lichess users or necessarily the payer.",
+  "kish_effective_accounts": 546565.999611359,
+  "maximum_weight": 19.319102353585112,
+  "observed_patrons": 4680,
+  "observed_profiles": 1231645,
+  "original_snapshot": {
+    "invalid": 0,
+    "patrons": 4896,
+    "profiles": 1305872,
+    "returned": 1305683
+  },
+  "outside_original_universe": 0,
+  "raw_observed_rate_percent": 0.3799796207511093,
+  "sampled_support_nonresponse_envelope_percent": [
+    0.26706306837068006,
+    0.28233665554575343
+  ],
+  "selected_accounts": 1231828,
+  "selected_nonreturns": 183,
+  "status": "COMPUTED",
+  "sum_nonreturn_weights": 492.0013221803599,
+  "sum_observed_weights": 3220763.8604527893,
+  "supported_accounts": 3223435,
+  "unsupported_accounts": 1,
+  "whole_known_universe_binary_bounds_percent": [
+    0.14518668898653486,
+    61.93611413411031
+  ],
+  "zero_probability_in_original_universe": 1
+}

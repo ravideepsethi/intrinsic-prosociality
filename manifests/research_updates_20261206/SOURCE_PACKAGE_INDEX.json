@@ -1,0 +1,32 @@
+[
+  {
+    "package": "Lichess_Short_Runlist_Repair_20261206",
+    "archive": "Lichess_Short_Runlist_Repair_20261206.zip",
+    "manifest": "manifests/research_updates_20261206/source_packages/Lichess_Short_Runlist_Repair_20261206.json",
+    "archive_sha256": "d829d1b2f2bf4311f366e31557ff6bb3cd429ec950558a1f85d14199c52881e3",
+    "original_archive_member_count": 55,
+    "published_file_count": 38,
+    "omitted_file_count": 17,
+    "published_template_count": 3,
+    "privacy_substitution_count": 11,
+    "python_original_and_public_syntax_checks": 32,
+    "python_dot_py_files": 32,
+    "statically_defined_test_methods": 77,
+    "private_full_data_rerun": false
+  },
+  {
+    "package": "Lichess_Primary_Companions_20261205",
+    "archive": "original_primary.zip",
+    "manifest": "manifests/research_updates_20261206/source_packages/Lichess_Primary_Companions_20261205.json",
+    "archive_sha256": "66565cb473a17c38a7cc92ed6f3be33588d5ed15400db9d4feab7cc6224be752",
+    "original_archive_member_count": 697,
+    "published_file_count": 420,
+    "omitted_file_count": 277,
+    "published_template_count": 76,
+    "privacy_substitution_count": 144,
+    "python_original_and_public_syntax_checks": 355,
+    "python_dot_py_files": 350,
+    "statically_defined_test_methods": 489,
+    "private_full_data_rerun": false
+  }
+]

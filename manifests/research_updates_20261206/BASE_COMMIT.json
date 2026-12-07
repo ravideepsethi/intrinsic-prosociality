@@ -1,0 +1,21 @@
+{
+  "repository": "ravideepsethi/intrinsic-prosociality",
+  "base_branch": "main",
+  "base_commit": "d54991eeac7e36a471be0e410d5e07135e292056",
+  "release": "research_updates_20261206",
+  "historical_files_changed": [
+    "README.md"
+  ],
+  "new_release_directories": [
+    "code",
+    "docs",
+    "manifests",
+    "operations",
+    "results"
+  ],
+  "existing_results_rewritten": false,
+  "public_data_scope": "Aggregate outputs only; no player/game rows, API/profile payloads, private caches or embedded source archives.",
+  "new_root_files": [
+    ".gitattributes"
+  ]
+}

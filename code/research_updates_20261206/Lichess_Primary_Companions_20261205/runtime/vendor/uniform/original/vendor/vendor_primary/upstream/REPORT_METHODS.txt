@@ -1,0 +1,210 @@
+SCOPE AND STATUS
+
+This report is produced locally from the user's data. COMPLETE means that the
+named stage finished its computations and source/numerical checks. FAILED or
+INTERRUPTED stages are not represented as completed estimates. Existing output
+from a prior attempt is subordinate to STATUS.json. Local checkpoints can be
+reused. No private exposure rows, account IDs, game IDs, PGNs or FENs belong in
+the report ZIP. The log, input hashes and aggregate diagnostics are included.
+
+R12 item 1 was accepted on 2026-10-14 and is carried forward unchanged.
+It uses R11 run 7c05df5188a7, covariance_column1.npz SHA256
+8d158466132d7e88d30e9fdbba1cbd1693a3ce7b0bb922162b6725c45e659e4b.
+The ultrabullet pipeline audit is dropped as instructed; the pool restriction
+already resolves it. This runner performs no ultrabullet pipeline count audit.
+
+ALL-GAME PLY QUANTILES
+
+All rated standard live games in available complete monthly archives, requested
+2023-11 through 2025-10. All sources and endings, not just opportunities. Author
+accounts are retained. Bullet/blitz/rapid/classical are classified from initial
+seconds plus 40 times increment, at 30/180/480/1500-second boundaries. Exact ply
+histograms are pooled across games before quantiles are calculated. Quantiles
+are Hyndman-Fan type 7, linear interpolation at index (N-1)p. Available months,
+missing/failed months, input hashes and histogram counts are reported. Missing
+months do not stop the available-month analysis.
+
+MATCHED ZERO-CODED SENSITIVITY
+
+2,110,400 complete 90-day-window exposures under the frozen matched receipt
+design, its original account convention, ATT cell weights, exposure cell and
+month fixed effects. The thirteen exposure-game variables use the producer's
+flexible terms: standardized levels, squares and observed missing indicators.
+This is more than thirteen design-matrix columns. Baseline grant outcome is
+the first later competitive grant within 90 days, zero if no such choice.
+The baseline must reproduce 0.399 (0.058) to published rounding.
+
+Start-hour and last-move-hour rows add absolute UTC-hour fixed effects and use
+opponent-or-hour two-way CR0 covariance. Baseline and censored rows use the
+original opponent-cluster correction G/(G-1)*(N-1)/(N-continuous-rank).
+The censored row retains every baseline exposure. A later choice must occur
+strictly before the recipient's next competitive disconnection; equality is
+outside the risk window. No qualifying choice within that window is zero.
+Weighted treated/control means use the same row's outcome and frozen weights.
+Last-move timestamps remain proxies for the time of choice.
+
+BALANCE CONTRAST
+
+Certified, author-clean S0: 2,682,329 exposures. Receipt and zero-coded later
+granting are each regressed jointly on seven 30-day recent-history traits.
+Nuisance controls are primary X0 plus opponent environment terms and their
+support indicator, excluding the tested traits. The fifteen-trait version
+retains rating/gap and three donor-history controls plus environment terms,
+and removes recipient-history nuisance controls. Assignment-cell, exposure-date
+and hour-of-week fixed effects are retained. Each trait is standardized using
+its SD over the entire fitted sample before absorption. Coefficients are
+percentage points per trait SD. Partial R-squared compares residual sums of
+squares with and without the jointly tested traits, after the same nuisance
+projection. Wald chi-square uses 7 or 15 df; singular/nonpositive covariances
+are flagged rather than regularized into valid tests.
+
+FIRST-STAGE CONTROL LADDER
+
+All four columns use identical certified S0 rows and the same Score A. Column 1
+has assignment cells (month x exact time control x 100-point mean-rating bin),
+date and hour-of-week fixed effects. Column 2 adds recipient rating, rating gap,
+gap square, absolute gap, and three donor-history controls. Column 3 adds the
+90-day recipient traits and 30-day volume. Column 4 adds the three opponent
+environment terms and support indicator. Columns 3/4 must reproduce the
+unrounded certified R9 estimates and standard errors, not only printed values.
+FS and RF units are pp per fixed score SD 0.04979005187533171. IV units are pp
+per receipt. F=(first-stage coefficient/SE)^2. Generated score is treated as
+fixed. IV, balance and cutoff covariance is shared-account-OR-exposure-date
+CR0, including both roles and all required overlap subtractions.
+
+CUTOFF ROBUSTNESS: TWO COHORT DEFINITIONS ARE SHOWN EXPLICITLY
+
+The 14,058,373-row audited first-pair exposure universe precedes the historical
+minimum-five restriction. It is authenticated before any cutoff is applied.
+Rebuild all-time, donor-month-reference Score A after removing author accounts
+from both donor roles and excluding every decision involving the focal pair.
+Recompute log(1+donor count), log(1+distinct counterparts), and mean expected
+donor grant rate from that same donor set. An eligibility cutoff is not a rule
+for discarding donors based on the donors' own history sizes. On unchanged
+exposures, a pure support threshold need not change the numerical score.
+
+For each of 3,5,10,20: remove author exposures, apply the new Score A cutoff,
+greedily select nonoverlapping 90-day windows in recipient/start/row-ID order,
+then apply complete follow-up and 97-day prior-history coverage. Rebuild clean
+recipient histories and later outcomes, fill playing-volume and environment
+features from authenticated local chronology layers, then fit the primary IV
+specification. The score and three donor controls must reproduce certified
+S0 on the overlap before fitting any new cutoff.
+
+CRITICAL COHORT DISTINCTION: certified S0 used a lag-seven historical support
+screen BEFORE spacing. The requested all-time Score A screen on the earlier
+universe can change even the minimum-five cohort. Four rows labelled
+rebuilt_preminimum_frame use one coherent rebuilt selection rule. A fifth row,
+certified_frozen_R9_reference at cutoff 5, gives the original primary cohort.
+cutoff_cohort_bridge.json reports exact overlap and whether they coincide.
+These two cutoff-five rows must not be conflated. The historical primary
+result is not silently substituted for the rebuilt cutoff-five estimate.
+
+CLOCKS BY REGION
+
+All 41,534,331 opportunities, author accounts retained. R11 column 1, with the
+chooser and disconnected-player log(1+clock seconds) terms separately
+interacted with C and 1-C. Their missing indicators remain as in R11. Four
+regional coefficients and two competitive-minus-noncompetitive differences
+are reported in pp per log-second, chooser-clustered with G/(G-1), including
+singleton choosers in G and without an additional (N-1)/(N-K) multiplier.
+
+R13(a): EXCHANGE RATES
+
+15,207,423 competitive opportunities (evaluation >= -100), authors retained.
+Chooser fixed effects are absorbed exactly within complete-chooser partitions;
+speed and calendar-month dummies remain in the model. Seven stage indicators
+use 0-4 as reference. Evaluation bins are [-100,-50),[-50,0),[0,50),[50,100],
+(100,200],(200,300),[300,600),>=600 or positive mate; [0,50) is reference.
+The certified source's sign-preserving mate representation is retained.
+
+Gap r is disconnected displayed rating minus chooser displayed rating.
+g=clip(r,-600,600)/100. In order, the basis is:
+g, max(g+3,0), max(g+1,0), max(g,0), max(g-1,0), max(g-3,0),
+1(r<-600), 1(r>600), 1(r missing).
+Hinges are UNcentered: h(0)=3 gamma[-3]+gamma[-1]. Nonfinite gaps are evaluated
+at zero plus a missing indicator. Clocks use log(1+seconds) plus missing flags;
+premium and both RDs use positive-value natural logs, squares and missing flags.
+
+Small steps: E=beta[50,100]-beta[-50,0), R=h(100)-h(-100).
+Large steps: E=beta[300,600)-beta[0,50), R=h(300)-h(0).
+These adjusted evaluation-rate differences equal coefficient contrasts because
+the restricted model has no evaluation interactions. E/R are in percentage
+points. Ratio is R/E, with delta gradient (-R/E^2,1/E) in [E,R] order.
+If E's 95% interval includes zero, weak_denominator is true; no artificial
+denominator floor is used. Singular/unidentified contrasts are flagged.
+
+Separate fits: displayed chooser rating at the opportunity (<1600,1600-1999,
+>=2000); speed (bullet,blitz,rapid/classical); other-year competitive granting
+intensity. Years are November 2023–October 2024 and November 2024–October 2025.
+For each fit row, its chooser's OTHER year's grant rate defines the group.
+The other-year median is unweighted over accounts with >=4 competitive
+opportunities. Above median is high, equality/below is low; fewer than four,
+including no other-year opportunities, is insufficient. Both years are fitted
+together with these out-of-period labels. Group labels are treated as fixed.
+
+Chooser scores from every separate fit are stacked by chooser identity. A
+chooser appearing in several rating, speed, or intensity groups contributes
+the corresponding off-diagonal covariance. Each model uses its own G/(G-1)
+correction; cross blocks use the product of the correction square roots.
+For each split and step, two independent differences test equality of three
+ratios using a chi-square(2) delta-method Wald test. No independence assumption
+between groups is made. These tests are unadjusted; no Holm family was specified.
+
+R13(b): COMPLETED-GAME DRAW AND PLAY MODEL
+
+Requested draw is 2,000,000 games, or the explicit 500,000-game alternative;
+the smaller alternative can be limited to blitz and rapid. The independent
+128-bit game-priority hash is seeded and applied to every rated standard live
+game in available target-month archives. Choose the first N games with explicit
+pool source and allowed API ending. All metadata in the examined priority
+prefix must resolve without conflicts; cache availability is never an
+eligibility rule. Candidate oversampling changes I/O, not sampling weights.
+Unresolved metadata can be filled only when --fetch-metadata is passed. Requests
+use sequential batches of at most 300 IDs, with bounded retries and >=60-second
+429 backoff. Responses and checkpoints stay private. No full archive downloads
+or messages are sent. Missing API source is not inferred from a PGN Event tag.
+
+The default api-status-proxy mode implements the requested no-timeout screen
+using outoftime (and never timeout), but it
+does not establish both players' historical network presence; this departure
+from a literal telemetry requirement is printed in the sample notes. Optional
+strict-connected mode requires historical both-connected evidence for flags.
+Allowed nonflag endings are mate, resignation,
+stalemate and agreed draw. Conflicting metadata stops the draw.
+
+One ply is drawn independently from the exact competitive-opportunity ply
+histogram; one side is independently designated as opponent. A draw beyond
+the game's length is unavailable and is neither capped nor redrawn. Therefore
+the number of evaluated positions can be smaller than the number of games.
+The report gives the requested ply histogram and attrition. Clocks are each
+side's latest recorded clock at that position, initial base before any move;
+an absent mover clock is missing, not guessed. Gap uses the designated side's
+displayed pregame rating minus the other's. Outcome is designated side win/draw.
+
+Engine binary SHA256, Threads, Hash and 100,000-node UCI search must match the
+certified opportunity sample. Each FEN starts a new game/engine search state,
+as in the original bare-FEN calculation. Evaluations are saved in chunks of
+1,000 games; restarting does not redo a certified chunk. Mate scores retain
+sign, with positive mates in the top evaluation bin. The exact original engine
+configuration must fit the resource budget; no substitute Stockfish is installed.
+
+The play LPM uses available positions with evaluation >=-100 and ply>10, the
+same evaluation and gap basis, stage/speed/month effects and two log clocks
+with missing indicators, and no account fixed effects. Covariance clusters on
+game month with G/(G-1); intervals are normal Wald. These are games that ended
+normally, conditional on an available drawn position. This population and
+the flag proxy, if selected, must be acknowledged in exposition.
+
+Comparison uses pooled part-(a) ratio minus part-(b) ratio, variance equal to
+the sum of the two ratio variances as explicitly requested. Shared accounts
+across the two samples are not used to estimate cross-sample covariance.
+Weak denominator flags accompany both the small- and large-step comparisons.
+
+RECOVERY v1.0.2
+For uncached matched three-FE fits, hour effects are eliminated analytically
+and the small cell/month Schur system is solved; all resulting weighted FE
+means are certified <=1e-10. Sample, controls, weights, covariance and estimand
+are unchanged. Cached successful fits retain their original numerical method.
+archive_header_probe.csv is a limited header diagnostic, not a full census.
+R13(b) requires all 24 months; no partial-month inference is newly authorized.

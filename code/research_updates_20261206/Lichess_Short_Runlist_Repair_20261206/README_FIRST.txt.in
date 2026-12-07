@@ -1,0 +1,100 @@
+LICHESS — REVISED SHORT MANUSCRIPT RUN LIST, REPAIR 1
+
+Save Resume_Lichess_Short_Runlist.py in ~/Desktop/Lichess_Desktop and run:
+  python3 "$HOME/Desktop/Lichess_Desktop/Resume_Lichess_Short_Runlist.py"
+No cd or extraction is needed. The launcher contains the full package, chooses
+exact pinned dependencies, or creates a separate Python 3.12 environment through
+existing Conda. Base and Patron environments are preserved. Setup requires
+internet; analyses use local files. Let any previous Lichess run finish first.
+
+EXPECTED RUNTIME — provisional for the remaining work
+Repair with your completed caches: 1–3 hours. First full run without those caches:
+4–12 hours. Environment setup if needed: 5–15 minutes; normally the existing
+verified environment is reused. Your returned B worker took 14.6 minutes and E
+22 seconds; both are verified and skipped by this repair. The new position split
+and interval calculations are not yet benchmarked on your Mac. SSD speed,
+memory and cache availability matter; slow storage or swapping can exceed these ranges.
+Progress/heartbeats and actual stage times are recorded. No engine/API replay.
+
+Mount __LOCAL_VOLUME_ROOT__. Default project:__LOCAL_VOLUME_ROOT__/lichess_kindness
+Default output:~/Desktop/Lichess_Desktop. Start with 60 GiB free SSD space;
+checkpoints may require more. Maximum 10 workers, 8 GiB configured memory, 1 BLAS
+thread per worker; families sequential, chooser shards cap B1 concurrency.
+For smaller machines append:
+  --workers 4 --memory-gb 6
+Alternative project: --project "/absolute/path"
+
+DEFAULT FAMILIES
+iv: Runs 4–9 plus donor-history and environment-history counts. Replay primary
+    result; reuse authenticated original checkpoints for retained models.
+    Run 8 is EVER experience only. Run 9 uses two position groups, no stakes.
+b:  Run 1. Old-model verification plus one new three-region model; all five positions in
+    Panel A, competitive/clearly-worse columns only in stage/gap/clock tables.
+    Modestly-worse interactions stay fitted; extra results go to RESERVE.
+d:  Run 3 plus account-weighted badge count. Full controls plus baseline log age.
+e:  Run 2. Full 665,720-account adjusted persistence with whole-account leaveout.
+interval: Run 10. Published primary CEM replay followed by five interval models.
+
+--skip-position-split omits run9 if its theoretical implication is removed.
+--families b,d,e selects only those families. --preflight-only authenticates
+shared inputs without running estimates. No broad --include-optional flag.
+A fully completed IV run may satisfy a later skip-position request by cache;
+its previously computed position results can remain in that return, labeled
+by the worker scope. This avoids refitting unchanged models.
+
+SCIENTIFIC DEFINITIONS
+Primary universe:9,736,412 exposures, 1,877,413 recipients; immediate 90-day histories;
+primary controls/FE; shared-player-or-date CR0. Exact score unit:
+0.04979005187533171 (display 0.0498). Subgroups/matching overlap necessarily
+use subsets; reports give counts. Run 9 conditions on post-assignment position.
+
+Table D.10 CEM is an ATT across month, exact time control, mean rating in 200-point bins, signed gap in 100-point bins,
+evaluation bin, draw-payoff sign cells. It does not add IV regression controls.
+Weights are cell treated/control ratios; 2 was the previous realized maximum,
+not a programmed cap. Full-horizon 0.309(0.030) is replayed before intervals.
+Each interval selects the first eligible third-player choice INSIDE it, keeping
+primary chronology. CEM overlap/weights are recomputed among those reaching a
+choice within that interval; each row reports its own control mean. This differs
+from legacy intervals' fixed exposure weights. It is descriptive, not causal decay.
+
+Tenure: fixed 462,569-account cohort, original cells, full Table 4 Panel B controls plus
+log(1+baseline account age in days), defined at the factual original first game.
+The existing query-age control remains. Concession indicators and three opportunity
+counts use post-365-day opportunities; other game composition controls use full panel.
+Imputation follows the same method within this cohort. The older full-control
+fit omitted the extra baseline age term, so it cannot be reused.
+
+Badge IPW uses ORIGINAL acquisition probabilities/full certified August snapshot,
+joined to current chooser accounts once each. Sampling support and nonresponse
+are reported explicitly; no missing profile is imputed as a non-Patron.
+E1 removes ALL own-account rows from each reference cell before computing the
+full 665,720-account cohort correlation. No age filter or new bootstrap.
+
+CONFIRMED/REMOVED
+All three ordinary-draw placebo rows use the corrected primary frame; no rerun.
+Their existing covariance is shared account across roles with HC1, not IV CR0.
+No first-exposure matched family, FE, spacing variants, alternative state scores,
+compliers, bias calibration, threshold grid, hour variants, small-sample UJIVE,
+extra D3 models, or expanded departure-proxy analysis is dispatched.
+
+CHECKPOINTS, RESERVE AND RETURN
+The original package is embedded unchanged. Compatible original IV checkpoints
+retain their original identity. New work uses its own identity and numerical
+replay gates. Failed gates stop that family, never change inputs to fit targets.
+Completed short-run families are verified/skipped. Private caches/logs remain:
+  derived/replication/short_runlist_v100_PRIVATE/<key>/
+Repair 1 recognizes the exact previous short-run configuration, preserves its
+config.json and private checkpoints, and records the new configuration separately.
+Only unchanged, fully verified B/E families may reuse the predecessor completion
+receipt. See REPAIR_NOTES.txt. A mismatched or absent predecessor starts a new run.
+Existing aggregate reports from the reviewed predecessor and available original
+primary-companion run are copied WITHOUT refitting into reserve/REFEREE_RESERVE.zip
+inside the return, with a source/hash index. Missing historical report locations
+are recorded; this does not claim to recover every earlier analysis.
+
+Send the file printed at completion:
+  LICHESS_SHORT_RUNLIST_<key>_REPAIR1_COMPLETE.zip
+and its .sha256. If a family fails, send PARTIAL.zip and checksum. Returns contain
+aggregate reports and diagnostics, not account/game-level files. No new private
+production estimates were calculated on ChatGPT's host. Read USER_RUN_LIST.md
+for scope; scripts/run_list_v1.md preserves the superseded list.

@@ -1,0 +1,16 @@
+{
+  "config_sha256": "effc011f220ff243efed653a7a560ecb1b967dbeb85b90274ba4bfe9c86383cb",
+  "covariance": "shared_account_OR_exposure_date_CR0",
+  "history": "uniform90_gap0",
+  "original_config_sha256": "28ff2f94046edc1a0a441eadf0448e5efbac1cecb8691ed68639d90bc374a791",
+  "recipients": 1877413,
+  "replay_origin": "VALIDATED_ORIGINAL_COMPANIONS_CHECKPOINT",
+  "row_set_sha256": "1d23d176d2e2de730343e6caead2b8d15b440c838c10188c658d830eca8d961d",
+  "rows": 9736412,
+  "score_unit": 0.04979005187533171,
+  "scores": "PRIVATE_INPUTS/primary_main/scores.parquet",
+  "scores_sha256": "f74259ac198da52dcb87aad7cd593c23c63c6c4c4b3a205aa717cba094630f1f",
+  "source": "PRIVATE_INPUTS/primary_main/source.parquet",
+  "source_sha256": "42a797b72792ae665d878158ef5064f56f68a514cd83957288af6bc3ff9fd47f",
+  "status": "PASSED"
+}

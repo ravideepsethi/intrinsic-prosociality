@@ -1,0 +1,10 @@
+bash <<'BASH'
+set -euo pipefail
+cd "$HOME/Desktop/Lichess_Desktop"
+shasum -a 256 -c Test_G_v2_1_1.zip.sha256
+TEST_G_STAGE="$(mktemp -d "${TMPDIR:-/tmp}/test_g_v211.XXXXXX")"
+trap 'rm -rf "$TEST_G_STAGE"' EXIT
+ditto -x -k Test_G_v2_1_1.zip "$TEST_G_STAGE"
+TEST_G_LOG="$PWD/TEST_G_LAUNCH_$(date +%Y%m%d_%H%M%S).log"
+caffeinate -dimsu bash "$TEST_G_STAGE/Test_G_v2_1_1/RUN_TEST_G.command" 2>&1 | tee "$TEST_G_LOG"
+BASH

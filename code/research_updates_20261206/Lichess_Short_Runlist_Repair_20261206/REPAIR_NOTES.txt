@@ -1,0 +1,54 @@
+SHORT RUN LIST — REPAIR 1, 6 DECEMBER 2026
+
+Why this repair is needed
+The returned short run completed B (the three-region regression) and E (full-cohort
+persistence). IV and intervals stopped because the frozen primary-reference JSON
+contains numeric strings, while a new validation helper passed them directly to
+NumPy. The badge worker stopped on the SQL alias "names", which DuckDB 1.3.2
+rejects. Neither stop is evidence that the underlying estimates failed.
+
+Changes
+1. Convert the two numeric reference comparisons to finite floats, retaining the
+   original replay tolerances and every sample/method check.
+2. Use the unambiguous SQL alias username_count. Badge models are unchanged.
+3. Continue the exact prior short-run directory only when its saved configuration
+   matches the freshly authenticated inputs and pinned predecessor package.
+   Keep its original config.json; record this repair's configuration separately.
+4. Reuse B/E only with unchanged code and verified completion receipts/report
+   hashes. Preserve failed workers' private checkpoints. Reuse the already
+   completed original primary-IV models under their original identities.
+5. Export a new _REPAIR1_COMPLETE.zip or _REPAIR1_PARTIAL.zip, preserving the
+   previous desktop return. No removed diagnostic is dispatched.
+
+Already returned and reviewed
+B: 41,513,719 opportunities. Old-model coefficient/full-covariance replay passes.
+E: 665,720 accounts; unadjusted correlation 0.5457730, adjusted 0.5467577.
+Original primary companions: retained short-list runs 4–8 are complete. The
+original recipient-FE memory failure concerns a check cut from the short list.
+The old four-band position model does not replace the new two-group split.
+
+Remaining actual calculations
+Two-group position split (unless --skip-position-split); badge count and tenure
+check; opponent-history counts; five matched intervals. The interval worker first
+reproduces the saved primary matched result and each original first-choice row.
+
+Expected runtime on the user's existing setup
+Plan for 1–3 hours with both returned runs' private caches intact. This is a
+planning range, not a benchmark of the new position/interval computations. The
+returned B worker took 14.6 minutes and E 22 seconds; both should now be skipped.
+Authentication took 29 seconds. The pinned environment already ran successfully.
+Without compatible caches, a first full run may take 4–12 hours. Slow SSD access
+or memory pressure can extend either range. Actual times and progress are logged.
+
+Validation
+Tests cover the actual CSV-string authority, malformed/nonfinite replay values,
+the full badge production SQL/feature/estimation path on synthetic Parquets,
+interval chronology/CEM/covariance, and safe continuation/reuse. The private
+full-data badge and interval calculations still require the Mac run. See
+VALIDATION.json for the final executed test count and environment.
+
+Verified return SHA-256 values
+LICHESS_SHORT_RUNLIST_cb48ee47fd1da35d_PARTIAL.zip
+d42261ad5ffaaa54a7e0c4bc57dd7dde165e9687c0c5266f66a49001ea8b3cc4
+LICHESS_PRIMARY_COMPANIONS_28ff2f94046edc1a_PARTIAL.zip
+19fcb8dc4b84e6adcef73b3f8ad13e913d8b4c8013a288e5726dbfbfd354f977

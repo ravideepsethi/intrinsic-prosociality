@@ -1,0 +1,11 @@
+{
+  "bands": [
+    "[-100,100)",
+    "[100,infinity)"
+  ],
+  "interpretation": "Descriptive heterogeneity conditional on post-assignment board positions; does not inherit headline IV identification",
+  "joint_difference": "ahead minus near equal; shared-player-or-date covariance",
+  "score_interactions": false,
+  "separate_primary_specifications": true,
+  "stakes_added": false
+}

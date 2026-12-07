@@ -1,0 +1,580 @@
+{
+  "package": "Lichess_Short_Runlist_Repair_20261206",
+  "archive": "Lichess_Short_Runlist_Repair_20261206.zip",
+  "archive_sha256": "d829d1b2f2bf4311f366e31557ff6bb3cd429ec950558a1f85d14199c52881e3",
+  "archive_root": "Lichess_Short_Runlist_Repair_20261206",
+  "publication_status": "READABLE_SOURCE_SNAPSHOT_NOT_A_STANDALONE_RUNNABLE_PACKAGE",
+  "numerical_execution": "Restore the authenticated original archive outside the repository; public templates are for inspection only.",
+  "redaction_offsets": "Zero-based Unicode character offsets in UTF-8-decoded original text; start inclusive, end exclusive.",
+  "files": [
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/README_FIRST.txt",
+      "original_sha256": "44118b1a664e4d8753dd23cbad4e4c58bbe85c99fc4a0ed38aefcccbe29e378f",
+      "original_bytes": 6470,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/README_FIRST.txt.in",
+      "published_sha256": "46ecb647ea88e8c31a0925dc4a6503ea38fc0059271414da0af9ed61f9fc6ee2",
+      "published_bytes": 6482,
+      "original_relative_path": "README_FIRST.txt",
+      "redactions": [
+        {
+          "start": 1141,
+          "end": 1156,
+          "token": "__LOCAL_VOLUME_ROOT__"
+        },
+        {
+          "start": 1174,
+          "end": 1189,
+          "token": "__LOCAL_VOLUME_ROOT__"
+        }
+      ]
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/REPAIR_NOTES.txt",
+      "original_sha256": "f41cfd557428ace4eac2e0caa698cdaa65ccf7898cf115070ad53b21f87c85ba",
+      "original_bytes": 3183,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/REPAIR_NOTES.txt",
+      "published_sha256": "f41cfd557428ace4eac2e0caa698cdaa65ccf7898cf115070ad53b21f87c85ba",
+      "published_bytes": 3183,
+      "original_relative_path": "REPAIR_NOTES.txt",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/RUN.command",
+      "original_sha256": "25c1445891473fa239299c9001a8bb8029e09891d931b13a54ca21e4178dfa4d",
+      "original_bytes": 135,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/RUN.command",
+      "published_sha256": "25c1445891473fa239299c9001a8bb8029e09891d931b13a54ca21e4178dfa4d",
+      "published_bytes": 135,
+      "original_relative_path": "RUN.command",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/USER_RUN_LIST.md",
+      "original_sha256": "702b70978a7cd95287a3e7b1e57cf76c915cc09f7491c463543442d7b86aca47",
+      "original_bytes": 2702,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/USER_RUN_LIST.md",
+      "published_sha256": "702b70978a7cd95287a3e7b1e57cf76c915cc09f7491c463543442d7b86aca47",
+      "published_bytes": 2702,
+      "original_relative_path": "USER_RUN_LIST.md",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/a_additions.py",
+      "original_sha256": "7dfd8f5d659eb9c5e4a079e27dc991e758ba48e65dd664cd134101f069ea4be6",
+      "original_bytes": 16056,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/a_additions.py",
+      "published_sha256": "7dfd8f5d659eb9c5e4a079e27dc991e758ba48e65dd664cd134101f069ea4be6",
+      "published_bytes": 16056,
+      "original_relative_path": "a_additions.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/b_regions.py",
+      "original_sha256": "a17620d8efd2b0c711b7e7ba2a3535848c76e3259edaf35fae2b45e06968be97",
+      "original_bytes": 26459,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/b_regions.py",
+      "published_sha256": "a17620d8efd2b0c711b7e7ba2a3535848c76e3259edaf35fae2b45e06968be97",
+      "published_bytes": 26459,
+      "original_relative_path": "b_regions.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/bootstrap.py",
+      "original_sha256": "e9e13f6526475e65b57fc7aa09b3b0595085d2251f2098b98a0bb7d8b06b7200",
+      "original_bytes": 4025,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/bootstrap.py",
+      "published_sha256": "e9e13f6526475e65b57fc7aa09b3b0595085d2251f2098b98a0bb7d8b06b7200",
+      "published_bytes": 4025,
+      "original_relative_path": "bootstrap.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/common_run.py",
+      "original_sha256": "379b728cb65786cbbb51799350ea64cd6dcdd2888ccf79e45a249a8d89df6b2a",
+      "original_bytes": 5506,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/common_run.py",
+      "published_sha256": "379b728cb65786cbbb51799350ea64cd6dcdd2888ccf79e45a249a8d89df6b2a",
+      "published_bytes": 5506,
+      "original_relative_path": "common_run.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/d_patron.py",
+      "original_sha256": "195d34765f0208038447f84c2ad509f3f1eebf349c00059c16d49c138b42dfb9",
+      "original_bytes": 26155,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/d_patron.py",
+      "published_sha256": "195d34765f0208038447f84c2ad509f3f1eebf349c00059c16d49c138b42dfb9",
+      "published_bytes": 26155,
+      "original_relative_path": "d_patron.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/e_persistence.py",
+      "original_sha256": "23de6b26b49caa4c24a7e763ce15c6c00d37a187acf5042885453305b8cc42f4",
+      "original_bytes": 16057,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/e_persistence.py",
+      "published_sha256": "23de6b26b49caa4c24a7e763ce15c6c00d37a187acf5042885453305b8cc42f4",
+      "published_bytes": 16057,
+      "original_relative_path": "e_persistence.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/interval_primary.py",
+      "original_sha256": "bdebafddac0fde7517c7f115edbec8879fc5c4bdf5185185c2fe06b76aac4dd7",
+      "original_bytes": 23632,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/interval_primary.py.in",
+      "published_sha256": "28f625de1e6d498b51d5f27f69b518a505966f3a2b3155a2577896673ead1356",
+      "published_bytes": 23700,
+      "original_relative_path": "interval_primary.py",
+      "redactions": [
+        {
+          "start": 9413,
+          "end": 9420,
+          "token": "AUTHOR_ACCOUNT_1"
+        },
+        {
+          "start": 9423,
+          "end": 9431,
+          "token": "AUTHOR_ACCOUNT_2"
+        },
+        {
+          "start": 9543,
+          "end": 9550,
+          "token": "AUTHOR_ACCOUNT_1"
+        },
+        {
+          "start": 9553,
+          "end": 9561,
+          "token": "AUTHOR_ACCOUNT_2"
+        },
+        {
+          "start": 10381,
+          "end": 10388,
+          "token": "AUTHOR_ACCOUNT_1"
+        },
+        {
+          "start": 10391,
+          "end": 10399,
+          "token": "AUTHOR_ACCOUNT_2"
+        },
+        {
+          "start": 10475,
+          "end": 10482,
+          "token": "AUTHOR_ACCOUNT_1"
+        },
+        {
+          "start": 10485,
+          "end": 10493,
+          "token": "AUTHOR_ACCOUNT_2"
+        }
+      ]
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/iv_short.py",
+      "original_sha256": "749fb80459569cddb23fe240c9913b9c3644cc9ea235e667bc3f61b6c013cb4f",
+      "original_bytes": 20655,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/iv_short.py",
+      "published_sha256": "749fb80459569cddb23fe240c9913b9c3644cc9ea235e667bc3f61b6c013cb4f",
+      "published_bytes": 20655,
+      "original_relative_path": "iv_short.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/repair_resume.py",
+      "original_sha256": "d40d404f6bb180f273eb33cbebdad080ce6e1f80e45eeea68785b9d76b3e874f",
+      "original_bytes": 6508,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/repair_resume.py",
+      "published_sha256": "d40d404f6bb180f273eb33cbebdad080ce6e1f80e45eeea68785b9d76b3e874f",
+      "published_bytes": 6508,
+      "original_relative_path": "repair_resume.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/requirements.txt",
+      "original_sha256": "cbb32ee780cd5b087ec58be73cfdf192e2b23639cf14c61a5651f4b6d1b5ea26",
+      "original_bytes": 138,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/requirements.txt",
+      "published_sha256": "cbb32ee780cd5b087ec58be73cfdf192e2b23639cf14c61a5651f4b6d1b5ea26",
+      "published_bytes": 138,
+      "original_relative_path": "requirements.txt",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/run.py",
+      "original_sha256": "28865de8bc7e8a57ae4317e75c11aed6ae443d6e8ac8dc9258d0aac6b25c909c",
+      "original_bytes": 14476,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/run.py.in",
+      "published_sha256": "c2ccf4c8c896cb18737fa061ff899a909c60ab29a061430d47eddd9aab32b418",
+      "published_bytes": 14482,
+      "original_relative_path": "run.py",
+      "redactions": [
+        {
+          "start": 13577,
+          "end": 13592,
+          "token": "__LOCAL_VOLUME_ROOT__"
+        }
+      ]
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/scripts/run_list_v1.md",
+      "original_sha256": "b06796bd407ce6644f714ace4ec6dfefe60bf390788c6c9d227840421d2b0267",
+      "original_bytes": 11883,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/scripts/run_list_v1.md",
+      "published_sha256": "b06796bd407ce6644f714ace4ec6dfefe60bf390788c6c9d227840421d2b0267",
+      "published_bytes": 11883,
+      "original_relative_path": "scripts/run_list_v1.md",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_all.py",
+      "original_sha256": "06f0ae92bd2657c8f6538df1bd1e30a890cd8a2218657e3e4bc02fd00480bd7b",
+      "original_bytes": 1578,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_all.py",
+      "published_sha256": "06f0ae92bd2657c8f6538df1bd1e30a890cd8a2218657e3e4bc02fd00480bd7b",
+      "published_bytes": 1578,
+      "original_relative_path": "test_all.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_b_regions.py",
+      "original_sha256": "3fef2a33ff3b84c14829627c36645dcf2443dec4f32b4102842bb7468cf3f4f2",
+      "original_bytes": 12759,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_b_regions.py",
+      "published_sha256": "3fef2a33ff3b84c14829627c36645dcf2443dec4f32b4102842bb7468cf3f4f2",
+      "published_bytes": 12759,
+      "original_relative_path": "test_b_regions.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_d_patron.py",
+      "original_sha256": "44444d56d917c39b3b395c3f3c6a07e0dabfc5d50b61b3299739bb6f176be30e",
+      "original_bytes": 16891,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_d_patron.py",
+      "published_sha256": "44444d56d917c39b3b395c3f3c6a07e0dabfc5d50b61b3299739bb6f176be30e",
+      "published_bytes": 16891,
+      "original_relative_path": "test_d_patron.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_e_persistence.py",
+      "original_sha256": "a99b5aa5c63fa4c454b177e645dc381172f7b81e86cf10d25e31f38bbda5d4a3",
+      "original_bytes": 7518,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_e_persistence.py",
+      "published_sha256": "a99b5aa5c63fa4c454b177e645dc381172f7b81e86cf10d25e31f38bbda5d4a3",
+      "published_bytes": 7518,
+      "original_relative_path": "test_e_persistence.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_interval_pipeline.py",
+      "original_sha256": "79dfe42b0f9c1fb3ec941bc9c5f0a1c1db6e12ff404fb3375f9964e04ba2d2f6",
+      "original_bytes": 10300,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_interval_pipeline.py",
+      "published_sha256": "79dfe42b0f9c1fb3ec941bc9c5f0a1c1db6e12ff404fb3375f9964e04ba2d2f6",
+      "published_bytes": 10300,
+      "original_relative_path": "test_interval_pipeline.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_interval_primary.py",
+      "original_sha256": "e1937908a641614086c9f377f97e5344fb6ea6740f498a73096cc36d1f6dca21",
+      "original_bytes": 8670,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_interval_primary.py",
+      "published_sha256": "e1937908a641614086c9f377f97e5344fb6ea6740f498a73096cc36d1f6dca21",
+      "published_bytes": 8670,
+      "original_relative_path": "test_interval_primary.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_iv_short.py",
+      "original_sha256": "3a335d4f4ad753108da8c710e8098d5d061d9775eb8d1ce7ee4ad4c7aa5917ad",
+      "original_bytes": 14177,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_iv_short.py",
+      "published_sha256": "3a335d4f4ad753108da8c710e8098d5d061d9775eb8d1ce7ee4ad4c7aa5917ad",
+      "published_bytes": 14177,
+      "original_relative_path": "test_iv_short.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_launcher.py",
+      "original_sha256": "932da45c505b9203942b42a93930de9d58efecdf3dc682dffb73422dd5761599",
+      "original_bytes": 27258,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_launcher.py",
+      "published_sha256": "932da45c505b9203942b42a93930de9d58efecdf3dc682dffb73422dd5761599",
+      "published_bytes": 27258,
+      "original_relative_path": "test_launcher.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_position_pipeline.py",
+      "original_sha256": "87cef6f029cade4086a826afc0ed10287eb2ecd19190e3df4f274fed26496014",
+      "original_bytes": 5002,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_position_pipeline.py",
+      "published_sha256": "87cef6f029cade4086a826afc0ed10287eb2ecd19190e3df4f274fed26496014",
+      "published_bytes": 5002,
+      "original_relative_path": "test_position_pipeline.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/test_repair_resume.py",
+      "original_sha256": "22eaaf6a496a0b459e23d854b1142b9f0c21b858fb1b654579eadbee7ce812d9",
+      "original_bytes": 9637,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/test_repair_resume.py",
+      "published_sha256": "22eaaf6a496a0b459e23d854b1142b9f0c21b858fb1b654579eadbee7ce812d9",
+      "published_bytes": 9637,
+      "original_relative_path": "test_repair_resume.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/common.py",
+      "original_sha256": "e58f3a76078e2d153ee9f8b160ab3956b306f16df9ef24b9d1a8eb6963e3faff",
+      "original_bytes": 3154,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/common.py",
+      "published_sha256": "e58f3a76078e2d153ee9f8b160ab3956b306f16df9ef24b9d1a8eb6963e3faff",
+      "published_bytes": 3154,
+      "original_relative_path": "vendor/b_regions/r11/common.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/design.py",
+      "original_sha256": "4175ef01dc8a93d68bf53900f7b4673631641f5c1350f35ec28261a6f3bfff24",
+      "original_bytes": 7558,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/design.py",
+      "published_sha256": "4175ef01dc8a93d68bf53900f7b4673631641f5c1350f35ec28261a6f3bfff24",
+      "published_bytes": 7558,
+      "original_relative_path": "vendor/b_regions/r11/design.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/estimate.py",
+      "original_sha256": "e7d41aed3865f557ea51f18e8a3f308b3004d1580dc2f886a3356f26dbd89cc5",
+      "original_bytes": 4378,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/estimate.py",
+      "published_sha256": "e7d41aed3865f557ea51f18e8a3f308b3004d1580dc2f886a3356f26dbd89cc5",
+      "published_bytes": 4378,
+      "original_relative_path": "vendor/b_regions/r11/estimate.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/report.py",
+      "original_sha256": "7274137b6c6dba0a7156b8fbc12a8b3a28cf0fd7cb97cf4741a869c1a6c361c8",
+      "original_bytes": 15982,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/r11/report.py",
+      "published_sha256": "7274137b6c6dba0a7156b8fbc12a8b3a28cf0fd7cb97cf4741a869c1a6c361c8",
+      "published_bytes": 15982,
+      "original_relative_path": "vendor/b_regions/r11/report.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/cache_builder_v101.py",
+      "original_sha256": "77bd8970e98e5f79e311e3758ac84d173fcfd94612f9b15dbd0849bbd8c8e353",
+      "original_bytes": 36775,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/cache_builder_v101.py",
+      "published_sha256": "77bd8970e98e5f79e311e3758ac84d173fcfd94612f9b15dbd0849bbd8c8e353",
+      "published_bytes": 36775,
+      "original_relative_path": "vendor/d_patron/cache_builder_v101.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/chooser_models_v101.py",
+      "original_sha256": "b9cfb4502bb529c0668746e279b09cdc7c45111baedb407c03e0c96a07d1bacd",
+      "original_bytes": 39202,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/chooser_models_v101.py",
+      "published_sha256": "b9cfb4502bb529c0668746e279b09cdc7c45111baedb407c03e0c96a07d1bacd",
+      "published_bytes": 39202,
+      "original_relative_path": "vendor/d_patron/chooser_models_v101.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/d_legacy_fit.py",
+      "original_sha256": "7be7ae4ab10fc5293fe7b1a52e61bccbfa1790593294f40811f12fcf08947c63",
+      "original_bytes": 4213,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/d_legacy_fit.py",
+      "published_sha256": "7be7ae4ab10fc5293fe7b1a52e61bccbfa1790593294f40811f12fcf08947c63",
+      "published_bytes": 4213,
+      "original_relative_path": "vendor/d_patron/d_legacy_fit.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/patron_stage10_common.py",
+      "original_sha256": "b9dafa18bb616199db63d39a617fd1eff7168bf54123ee9f7d0e34778e32e7c0",
+      "original_bytes": 23776,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/patron_stage10_common.py",
+      "published_sha256": "b9dafa18bb616199db63d39a617fd1eff7168bf54123ee9f7d0e34778e32e7c0",
+      "published_bytes": 23776,
+      "original_relative_path": "vendor/d_patron/patron_stage10_common.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/synthetic_fixture_v101.py",
+      "original_sha256": "3d308d5ccd7dd80f1918616b2034f5ae4aa76d41f917dada176f317e1910ad7c",
+      "original_bytes": 16848,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/synthetic_fixture_v101.py",
+      "published_sha256": "3d308d5ccd7dd80f1918616b2034f5ae4aa76d41f917dada176f317e1910ad7c",
+      "published_bytes": 16848,
+      "original_relative_path": "vendor/d_patron/synthetic_fixture_v101.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/interval_primary/__init__.py",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/interval_primary/__init__.py",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_bytes": 0,
+      "original_relative_path": "vendor/interval_primary/__init__.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/interval_primary/cem.py",
+      "original_sha256": "edd41553e74a28c274f9a18a79042863da4bac25285e87cd66d381200aae5675",
+      "original_bytes": 1025,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/vendor/interval_primary/cem.py",
+      "published_sha256": "edd41553e74a28c274f9a18a79042863da4bac25285e87cd66d381200aae5675",
+      "published_bytes": 1025,
+      "original_relative_path": "vendor/interval_primary/cem.py",
+      "redactions": []
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/worker.py",
+      "original_sha256": "f35058a8160e3cb4ab96319087e4ead73b147fcafb27cca5b40de17a77211b6e",
+      "original_bytes": 2008,
+      "path": "code/research_updates_20261206/Lichess_Short_Runlist_Repair_20261206/worker.py",
+      "published_sha256": "f35058a8160e3cb4ab96319087e4ead73b147fcafb27cca5b40de17a77211b6e",
+      "published_bytes": 2008,
+      "original_relative_path": "worker.py",
+      "redactions": []
+    }
+  ],
+  "omitted": [
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/CHECKSUMS.sha256",
+      "original_sha256": "d36f15af61f16a42a678c40030ce0d7b08efe9864bb1057b2c7e2f677f1341f6",
+      "original_bytes": 4967,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/RUNTIME_ESTIMATES.json",
+      "original_sha256": "d695557414326a052951cb1f648678c0b1120d26eb813fac285b322dcedb25f6",
+      "original_bytes": 3101,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/SPECIFICATION.json",
+      "original_sha256": "4abe27991f3fe51a9a9cc0f2300920c9d1ab7a3a4a2cfd8fac170da75e527814",
+      "original_bytes": 1376,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/TEST_RESULTS.txt",
+      "original_sha256": "01df8a267c67a3c0059165b9864a4741af4b12bac3835af9792c13c92b694760",
+      "original_bytes": 35245,
+      "reason": "Historical runtime/test log; source tests are published, but execution logs and machine-specific paths are omitted."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/VALIDATION.json",
+      "original_sha256": "4bc8eb70b7e7a647af6b57125c706211732d87c703bd9f44f3788ade2ab87d37",
+      "original_bytes": 2588,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/authority/primary_receipt_kind_competitive_estimates.csv",
+      "original_sha256": "09e786bd5a095f71178d4ca4f4488dde132fc8821381592fd08cc0d93ddd2330",
+      "original_bytes": 3576,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/original_primary.zip",
+      "original_sha256": "66565cb473a17c38a7cc92ed6f3be33588d5ed15400db9d4feab7cc6224be752",
+      "original_bytes": 2745449,
+      "reason": "Embedded authenticated dependency archive; readable source is published as a separate package; restore the original archive outside Git."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/SOURCE_LINEAGE.json",
+      "original_sha256": "9e1742b4fc43ef0bf98dd467f6129984e059bd97e0f9b2cda745b7bcf341695d",
+      "original_bytes": 987,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/b_regions/baseline_clock_pooled.json",
+      "original_sha256": "79cb4d2569da49fa8351f7fe56d1a0e6e60fff0a4180de559641c4fb595b115e",
+      "original_bytes": 351861,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/D3_EXISTING_RESULTS.json",
+      "original_sha256": "04402d0d83b66672abcf774400a9496bcf0fcc07882d01c005dd15d37aed5c15",
+      "original_bytes": 2977,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/SOURCE_LINEAGE.json",
+      "original_sha256": "be8e7a79e2abb0a80e60fb69251a3683d15ff646bda1cbc547390c66141f65d4",
+      "original_bytes": 2090,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/badge_authority.json",
+      "original_sha256": "4ec97b22f9a3d4eee9652eaa637ef8a852d27507fe7527f1c9b520c089cf8a9f",
+      "original_bytes": 1056,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/original_sampling_cells.csv",
+      "original_sha256": "e4cf5efbda48e33a2763794d80e838dfcda3e169a40603221beeb17b1162035b",
+      "original_bytes": 2286,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/d_patron/tenure_reference.json",
+      "original_sha256": "1f11f087925e889b75f248fea3e3cbc6a534e530833d6a7a4daf7238cf3a0d0f",
+      "original_bytes": 3302,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/interval_primary/MATERIAL_REPLAY.json",
+      "original_sha256": "78d8059b735e92b461581ecfe58680894b1f420c3394512e1b635fba6625c2ec",
+      "original_bytes": 89,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/interval_primary/PROVENANCE.json",
+      "original_sha256": "2cb41bc50e6f1f6f4a1e954d029a52b096e0c245e7c3b8f5471461520acae5de",
+      "original_bytes": 535,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    },
+    {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/vendor/interval_primary/competitive_matched.csv",
+      "original_sha256": "44ab12c6d9b183333c638d73c6436d5676ea31bb1fa69c56093bb7db0486b9e1",
+      "original_bytes": 1532,
+      "reason": "Original numerical certificate, input binding, metadata, or checksum asset; omitted from source snapshot and retained in authenticated original archive."
+    }
+  ],
+  "inspection": {
+    "original_archive_member_count": 55,
+    "published_file_count": 38,
+    "omitted_file_count": 17,
+    "published_template_count": 3,
+    "privacy_substitution_count": 11,
+    "python_original_and_public_syntax_checks": 32,
+    "python_dot_py_files": 32,
+    "statically_defined_test_methods": 77,
+    "private_full_data_rerun": false,
+    "executed_for_publication": {
+      "command": "python3 -B -m unittest test_repair_resume test_launcher",
+      "tests_passed": 35,
+      "seconds": 0.13,
+      "python": "3.12.16",
+      "scope": "Exact original archive restored outside Git; standard-library tests only; no private data or models."
+    },
+    "archived_validation_record": {
+      "archive_member": "Lichess_Short_Runlist_Repair_20261206/VALIDATION.json",
+      "reported_tests_passed": 77,
+      "reported_seconds": 20.1,
+      "python": "3.12.16",
+      "duckdb": "1.3.2",
+      "status": "Historical source-package validation, not a fresh numerical rerun for publication."
+    },
+    "full_numerical_suite_this_publication": "NOT_RERUN: current host lacks pinned DuckDB/PyArrow/chess and has different pandas/scipy; no environment mutation or private-data run performed."
+  }
+}

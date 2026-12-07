@@ -1,0 +1,80 @@
+AllTime_IV_Primary v1.0.3 -- self-test portability repair, 2026-10-16
+
+The v1.0.2 launcher stopped on the Mac during a synthetic self-test, before
+production analysis resumed. The traceback was KeyError: standard_error_pp.
+Its full-model fixture had reached=1 on every row, so fixed-effect projection
+left only floating-point error for that outcome. The production inference code
+intentionally omits a standard error when covariance is nonpositive; a tiny
+roundoff-sized covariance can change sign across numerical libraries.
+
+The repaired full-model fixture gives reached real variation, preserves
+y<=reached, and explicitly requires finite supported standard errors in both
+the fast and independent dense-dummy reference fits. The same seven-decimal-
+place coefficient/SE comparisons are retained. Constant-outcome residuals are
+checked directly. A separate test confirms zero and negative covariance remain
+unsupported with no fabricated standard error. No tests are skipped.
+
+The v1.0.2 fast solver, statistical estimator, covariance, tolerances, scheduler,
+launcher and checkpoint rules are byte-identical. Only test data/assertions,
+release metadata and documentation change. The existing run/configuration key
+remains cf6b3d8b4d65; completed production models are authenticated and reused.
+
+Validation: all 20 package tests pass in the assistant's environment. The Mac
+launcher runs those same checks before resuming. Production performance remains
+as described below; this repair itself adds no production computation.
+
+Previous performance release notes follow.
+
+AllTime_IV_Primary v1.0.2 -- faster last-move-hour diagnostics, 2026-10-16
+
+Why the previous run is slow
+- The primary cohort grew from 2,682,329 to 3,103,280 exposures (about 16%).
+- The sensitivity stage includes a 9,614,127-row unspaced frame and 42 jobs
+  in its first batch. The 11 GiB planning budget admits about two hour jobs.
+- Last-move-hour dummies nearly contain exposure-date and hour-of-week dummies.
+  The previous solver can spend 1,000 whole-data sweeps before sparse fallback.
+  The earlier R9b report shows 11,000 total reported iterations for each of its
+  two last-move-hour models (1,000 MAP plus a maximum 10,000 LSMR iterations).
+- The old ETA formula is elapsed/completed * remaining, then adds a fixed
+  60-minute tail. At 3/42, every minute without another completion adds 13 minutes
+  to the forecast. This is not a measured full-run completion estimate.
+
+The improvement
+- Last-move-hour models use normalized sparse contrasts for date and
+  hour-of-week effects relative to a reference within each last-move hour.
+- One cell dummy per exposure month is omitted because its span is already
+  represented by the retained cell dummies and the complete date effects.
+- This is a change of basis only. The full original fixed-effect space, rows,
+  controls, OLS/IV equations, CR0 covariance, and tolerance are retained.
+- Every projected column is checked against every ORIGINAL fixed-effect group.
+  Nonfinite results, excess residual group means, invalid nesting, or increased
+  residual sum of squares stop the fit. No ridge or automatic sample deletion.
+- The two hour models report progress by completed residualized column.
+- Model batches name active jobs and elapsed times, and suppress the misleading
+  homogeneous-task ETA. No increase in RAM reservations or worker budget.
+
+Evidence
+Independent dense-dummy tests check residuals, IV/OLS coefficients and shared-
+account-OR-date CR0 standard errors. They include sparse links, cross-month
+last-move hours, redundant dummies, singletons, and disconnected components.
+The production run/configuration key remains cf6b3d8b4d65 and prior cache keys
+are unchanged. Execution provenance records the new release and solver hash.
+
+A 40,000-row, five-column synthetic benchmark took 0.27575 seconds for the new
+FE projection versus 3.83411 seconds for the previous projection path (~13.9x).
+Maximum projected target difference: 6.59e-10. These are measurements in the
+assistant's environment, not forecasts for the Mac or the entire 42-model batch.
+The full run can still take hours for other fits, data reads and covariance work.
+
+Restart
+Press Ctrl-C once in the old running tab and wait for the shell prompt. The
+parent terminates its worker process group and writes an aggregate checkpoint.
+Completed model directories are retained; unfinished models restart. Do not
+start another writer until the old process has stopped. Use the same project,
+workers and memory arguments with RUN_ALLTIME_IV.command in this v1.0.2 package.
+Existing primary, wider-frame, score and feature checkpoints are checked/reused.
+No API requests, PGN downloads or engine work are added.
+
+The primary corrected result remains 0.3628064090 pp (SE 0.0964075152),
+N=3,103,280. Separate ordinary/entry and Patron population migrations are not
+changed by this performance patch.

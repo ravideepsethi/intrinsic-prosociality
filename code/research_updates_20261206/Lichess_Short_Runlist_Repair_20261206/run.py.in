@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Run only the revised short manuscript list, reusing valid original IV checkpoints."""
+from pathlib import Path
+import argparse, fcntl, hashlib, json, os, shutil, signal, subprocess, sys, threading, time, zipfile
+for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS'):
+    os.environ[key] = '1'
+sys.dont_write_bytecode = True
+from common_run import ROOT, completed, primary_package, read, require, save, seal, sha, verify_tree
+from repair_resume import select_run, family_completion
+
+FAMILIES = {'iv': 'Primary IV runs 4–9 and two counts', 'b': 'Run 1: three-region regression',
+            'd': 'Run 3 and badge population count', 'e': 'Run 2: full-cohort persistence',
+            'interval': 'Run 10: primary-sample matched intervals'}
+
+def changed_inputs(base, auth):
+    changed = []
+    for r in auth['files']:
+        try:
+            same = base.b.signature(r['path']) == r['signature']
+        except OSError:
+            same = False
+        if not same:
+            changed.append(r['path'])
+    return changed
+
+def invoke(command, logpath, label):
+    """Stream real progress, retain a private log, and print elapsed heartbeats."""
+    logpath.parent.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    with logpath.open('a', buffering=1) as log:
+        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                   text=True, bufsize=1, cwd=ROOT, start_new_session=True)
+        def pump():
+            for line in process.stdout:
+                log.write(line); print(line, end='', flush=True)
+        thread = threading.Thread(target=pump, daemon=True); thread.start()
+        try:
+            while True:
+                try:
+                    code = process.wait(timeout=25); break
+                except subprocess.TimeoutExpired:
+                    print('[%s] elapsed %.1f minutes; still running.' % (label, (time.monotonic()-started)/60), flush=True)
+        except KeyboardInterrupt:
+            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL); process.wait()
+            thread.join(timeout=5)
+            raise
+        thread.join()
+    return {'exit_code': code, 'seconds': time.monotonic()-started}
+
+def aggregate(run, a, status):
+    save(run / 'report/STATUS.json', status)
+    # A return represents this invocation, never leftovers from an earlier one.
+    for family in FAMILIES:
+        shutil.rmtree(run / 'report' / family, ignore_errors=True)
+    for family in a.families:
+        if status.get('families', {}).get(family) not in ('COMPLETE', 'REUSED_VERIFIED_COMPLETE', 'FAILED'):
+            continue
+        source = run / 'families' / family / 'report'
+        dest = run / 'report' / family
+        if source.is_dir():
+            for p in source.rglob('*'):
+                if p.is_file() and p.suffix.lower() in ('.json','.csv','.txt','.md','.tex','.pdf','.png'):
+                    target = dest / p.relative_to(source)
+                    target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(p, target)
+    a.result_dir.mkdir(parents=True, exist_ok=True)
+    complete = status['status'] == 'REQUESTED_CHECKS_COMPLETE'
+    target = a.result_dir / ('LICHESS_SHORT_RUNLIST_' + run.name + '_REPAIR1' + ('_COMPLETE.zip' if complete else '_PARTIAL.zip'))
+    temp = target.with_suffix('.writing')
+    with zipfile.ZipFile(temp, 'w', zipfile.ZIP_DEFLATED, 6) as z:
+        for p in sorted((run / 'report').rglob('*')):
+            if p.is_file():
+                z.write(p, 'report/' + p.relative_to(run / 'report').as_posix())
+        for name in ('README_FIRST.txt','SPECIFICATION.json','VALIDATION.json','RUNTIME_ESTIMATES.json','USER_RUN_LIST.md','REPAIR_NOTES.txt','CHECKSUMS.sha256'):
+            if (ROOT / name).exists():
+                z.write(ROOT / name, 'package/' + name)
+        reserve = run / 'reserve/REFEREE_RESERVE.zip'
+        if reserve.is_file() and (run / 'report/RESERVE_INDEX.json').is_file():
+            z.write(reserve, 'reserve/REFEREE_RESERVE.zip')
+    os.replace(temp, target)
+    Path(str(target) + '.sha256').write_text(sha(target) + '  ' + target.name + '\n')
+    print('\nRETURN THIS ZIP: ' + str(target), flush=True)
+    return target
+
+def original_report(base, auth, project):
+    from a_additions import original_identity
+    identity = original_identity(base, auth)
+    return project / 'derived/replication/primary_companions_v100_PRIVATE' / base.b.c.key(identity)[:16] / 'report'
+
+def reserve_prior_reports(run, a, base, auth):
+    """Archive prior aggregate reports separately without refitting cut variants."""
+    roots = {'reviewed_predecessor': a.parent / 'report',
+             'previous_primary_companions': original_report(base, auth, a.project)}
+    destination = run / 'reserve'; destination.mkdir(parents=True, exist_ok=True)
+    target = destination / 'REFEREE_RESERVE.zip'
+    records = []
+    with zipfile.ZipFile(target.with_suffix('.writing'), 'w', zipfile.ZIP_DEFLATED, 6) as z:
+        for label, source in roots.items():
+            if not source.is_dir():
+                records.append({'source': label, 'status': 'NOT_PRESENT'}); continue
+            for p in sorted(source.rglob('*')):
+                if p.is_file() and not p.is_symlink() and p.suffix.lower() in ('.json','.csv','.txt','.md','.tex','.pdf','.png'):
+                    name = label + '/' + p.relative_to(source).as_posix()
+                    z.write(p, name)
+                    records.append({'source': label, 'name': name, 'sha256': sha(p), 'bytes': p.stat().st_size})
+        z.writestr('README.txt', 'Prior aggregate reports archived without rerunning. These are reserve source reports, not new primary-sample estimates. Missing historical variants remain at their original locations; this is not a claim that every earlier analysis was found.\n')
+    os.replace(target.with_suffix('.writing'), target)
+    save(run / 'report/RESERVE_INDEX.json', {'status': 'ARCHIVED_EXISTING_REPORTS_NO_REFITS',
+         'archive_sha256': sha(target), 'files': records})
+
+def main(a):
+    verify_tree(ROOT)
+    require(a.workers >= 1 and a.memory_gb >= 6, 'Use at least one worker and 6 GiB configured memory')
+    a.project = a.project.expanduser().resolve(); a.result_dir = a.result_dir.expanduser().resolve()
+    a.families = list(dict.fromkeys(a.families.split(',')))
+    require(bool(a.families) and set(a.families) <= set(FAMILIES), 'Families must be selected from iv,b,d,e,interval')
+    desktop = Path.home() / 'Desktop/Lichess_Desktop'
+    a.primary_package = primary_package(desktop)
+    from a_additions import load_frozen
+    base = load_frozen(a.primary_package)
+    a.parent = (a.parent or a.project / 'derived/replication/mating_material_iv_batch_v100_PRIVATE' / base.PARENT[:16]).expanduser().resolve()
+    require(a.project.is_dir(), 'Mount the SSD containing ' + str(a.project))
+    require(shutil.disk_usage(a.project).free >= 60 * 2**30, 'Start with at least 60 GiB free SSD space; retained checkpoints may use more.')
+    lockroot = a.project / 'derived/replication/short_runlist_v100_PRIVATE'; lockroot.mkdir(parents=True, exist_ok=True)
+    lock = (lockroot / 'RUN.lock').open('a')
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        raise RuntimeError('Another short run-list process is active. Let it finish before starting another.')
+    print('Planning estimate: 1–3 hours to finish the supplied partial runs with their caches intact. '
+          'A fresh run without those caches may take 4–12 hours. '
+          'See RUNTIME_ESTIMATES.json for measured stages and remaining uncertainty.', flush=True)
+    started = time.monotonic()
+    # This is the only full hash pass over shared data in the new families.
+    auth = base.authenticate(a)
+    identity = {'version': '1.0.0', 'package_sha256': sha(ROOT / 'CHECKSUMS.sha256'),
+                'parent': base.PARENT, 'material': base.MATERIAL,
+                'inputs': [{k: r[k] for k in ('path','bytes','sha256')} for r in auth['files']]}
+    selection = select_run(a.project, identity)
+    conf, run = selection['current_conf'], selection['run']
+    if selection['resumed_predecessor']:
+        print('Continuing verified short-list run ' + run.name + '; preserving completed B/E and private checkpoints.', flush=True)
+    else:
+        print('Using current repair run ' + run.name + '; no matching predecessor configuration was found.', flush=True)
+    shutil.rmtree(run / 'report', ignore_errors=True)
+    (run / 'report').mkdir(parents=True, exist_ok=True)
+    save(selection['config_path'], identity); save(run / 'PRIVATE/AUTHENTICATED.json', auth)
+    provenance = {k: v for k, v in identity.items() if k != 'inputs'}
+    provenance.update(repair_version='1.0.1', current_config_sha256=conf,
+                      continued_predecessor_config_sha256=selection['predecessor_conf'],
+                      original_configuration_preserved=selection['resumed_predecessor'])
+    save(run / 'report/PROVENANCE.json', provenance)
+    save(run / 'report/RESOLVED_FRAME_AUDITS.json', {'ordinary_draw_placebo': read(a.primary_package / 'FRAME_AUDIT.json'),
+        'conclusion': 'The existing three ordinary-draw rows use the corrected primary frame; no rerun.'})
+    state = {'status': 'RUNNING', 'families_requested': a.families, 'position_split_requested': not a.skip_position_split,
+             'families': {}, 'completion_origins': {}, 'timings': {'authentication_seconds': time.monotonic()-started},
+             'new_private_data_estimates_require_return_review': True}
+    if a.preflight_only:
+        state['status'] = 'PREFLIGHT_ONLY'; aggregate(run, a, state)
+        fcntl.flock(lock, fcntl.LOCK_UN); lock.close(); return 0
+    reserve_prior_reports(run, a, base, auth)
+    failed = False
+    for family in a.families:
+        out = run / 'families' / family
+        scope_optional = not a.skip_position_split if family == 'iv' else False
+        completion = family_completion(selection, family, scope_optional, root=ROOT)
+        if completion:
+            state['families'][family] = 'REUSED_VERIFIED_COMPLETE'
+            state['completion_origins'][family] = completion
+            print('Reusing verified completed family ' + family + ' (' + completion.lower() + ').', flush=True)
+            continue
+        if shutil.disk_usage(run).free < 20 * 2**30:
+            state['families'][family] = 'STOPPED_LOW_DISK'; failed = True; continue
+        shutil.rmtree(out / 'report', ignore_errors=True)
+        (out / 'COMPLETE.json').unlink(missing_ok=True)
+        arguments = {'project': str(a.project), 'parent': str(a.parent), 'primary_package': str(a.primary_package),
+                     'result_dir': str(a.result_dir), 'workers': a.workers, 'memory_gb': a.memory_gb,
+                     'skip_position_split': a.skip_position_split}
+        if family == 'interval':
+            frame = run / 'families/iv/report/PRIMARY_FRAME.json'
+            if frame.is_file() and state['families'].get('iv') in ('COMPLETE', 'REUSED_VERIFIED_COMPLETE'):
+                arguments['primary_frame'] = str(frame)
+        request = run / 'PRIVATE/requests' / (family + '.json')
+        save(request, {'family': family, 'arguments': arguments,
+                       'auth_path': str(run / 'PRIVATE/AUTHENTICATED.json'), 'out': str(out)})
+        print('\nStarting ' + FAMILIES[family], flush=True)
+        try:
+            timing = invoke([sys.executable, str(ROOT / 'worker.py'), str(request)], run / 'PRIVATE/logs' / (family + '.log'), FAMILIES[family])
+            state['timings'][family] = timing
+            require(timing['exit_code'] == 0, 'Worker failed with exit code ' + str(timing['exit_code']))
+            result = read(out / 'report/WORKER_RESULT.json')
+            require(result.get('status') == 'COMPLETE' and result.get('family') == family, 'Successful worker receipt missing')
+            changed = changed_inputs(base, auth)
+            if changed:
+                shutil.rmtree(out / 'report', ignore_errors=True)
+                raise RuntimeError('Authenticated inputs changed; rerun after restoring inputs: ' + ', '.join(changed))
+            seal(out, conf, scope_optional)
+            state['families'][family] = 'COMPLETE'
+            state['completion_origins'][family] = 'CURRENT'
+        except Exception as exc:
+            state['families'][family] = 'FAILED'; failed = True
+            save(out / 'report/DISPATCH_FAILURE.json', {'status': 'FAILED', 'error_type': type(exc).__name__, 'error': str(exc)})
+            print('Family ' + family + ' failed: ' + str(exc), flush=True)
+            if changed_inputs(base, auth):
+                for remaining in a.families[a.families.index(family)+1:]:
+                    state['families'][remaining] = 'BLOCKED_CHANGED_INPUT'
+                break
+        save(run / 'report/PROGRESS.json', state)
+    state['timings']['total_seconds'] = time.monotonic()-started
+    state['status'] = 'PARTIAL' if failed else 'REQUESTED_CHECKS_COMPLETE'
+    state['private_game_or_player_rows_exported'] = False
+    aggregate(run, a, state)
+    fcntl.flock(lock, fcntl.LOCK_UN); lock.close()
+    return 1 if failed else 0
+
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--project', type=Path, default=Path('__LOCAL_VOLUME_ROOT__/lichess_kindness'))
+    parser.add_argument('--parent', type=Path)
+    parser.add_argument('--result-dir', type=Path, default=Path.home() / 'Desktop/Lichess_Desktop')
+    parser.add_argument('--families', default='iv,b,d,e,interval')
+    parser.add_argument('--skip-position-split', action='store_true', help='Omit conditional run 9 if its implication is removed')
+    parser.add_argument('--preflight-only', action='store_true')
+    parser.add_argument('--workers', type=int, default=10)
+    parser.add_argument('--memory-gb', type=float, default=8.)
+    return parser.parse_args(argv)
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main(parse_args()))
+    except KeyboardInterrupt:
+        print('\nStopped. Completed checkpoints are retained.', file=sys.stderr); sys.exit(130)
+    except Exception:
+        import traceback
+        traceback.print_exc(); sys.exit(1)

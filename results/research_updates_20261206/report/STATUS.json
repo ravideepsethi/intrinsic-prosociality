@@ -1,0 +1,43 @@
+{
+  "status": "REQUESTED_CHECKS_COMPLETE",
+  "families_requested": [
+    "iv",
+    "b",
+    "d",
+    "e",
+    "interval"
+  ],
+  "position_split_requested": true,
+  "families": {
+    "iv": "COMPLETE",
+    "b": "REUSED_VERIFIED_COMPLETE",
+    "d": "COMPLETE",
+    "e": "REUSED_VERIFIED_COMPLETE",
+    "interval": "COMPLETE"
+  },
+  "completion_origins": {
+    "iv": "CURRENT",
+    "b": "PREDECESSOR",
+    "d": "CURRENT",
+    "e": "PREDECESSOR",
+    "interval": "CURRENT"
+  },
+  "timings": {
+    "authentication_seconds": 28.819876207970083,
+    "iv": {
+      "exit_code": 0,
+      "seconds": 563.8354223750066
+    },
+    "d": {
+      "exit_code": 0,
+      "seconds": 48.634280915837735
+    },
+    "interval": {
+      "exit_code": 0,
+      "seconds": 2306.818014416145
+    },
+    "total_seconds": 2973.170673625078
+  },
+  "new_private_data_estimates_require_return_review": true,
+  "private_game_or_player_rows_exported": false
+}

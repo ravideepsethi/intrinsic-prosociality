@@ -1,0 +1,72 @@
+{
+  "files": [
+    {
+      "reason": "Intermediate operational progress snapshot; final STATUS.json is retained.",
+      "source_archive_member": "report/PROGRESS.json",
+      "source_bytes": 819,
+      "source_sha256": "f91d9f10dc128524e0fa7e06149e21ae1bdd4bbbdd743f7e313bc5a3d5d8dc39"
+    },
+    {
+      "reason": "Index of the separate referee reserve archive, which is not part of this public aggregate result release.",
+      "source_archive_member": "report/RESERVE_INDEX.json",
+      "source_bytes": 18318,
+      "source_sha256": "a7f6775d4b507d66f3937f72ae036252236817f0d9cd8b681ccda696b2c63e24"
+    },
+    {
+      "reason": "Machine-specific execution timing, not an estimate or a methodological validation.",
+      "source_archive_member": "report/b/B1_TIMINGS.json",
+      "source_bytes": 49958,
+      "source_sha256": "0925874726ee9a0779f12dbd5a700e3a4a0de455cef342aff4970d8b7295e80f"
+    },
+    {
+      "reason": "Operational package handoff material outside the aggregate report tree; release documentation is maintained separately.",
+      "source_archive_member": "package/README_FIRST.txt",
+      "source_bytes": 6470,
+      "source_sha256": "44118b1a664e4d8753dd23cbad4e4c58bbe85c99fc4a0ed38aefcccbe29e378f"
+    },
+    {
+      "reason": "Operational package handoff material outside the aggregate report tree; release documentation is maintained separately.",
+      "source_archive_member": "package/SPECIFICATION.json",
+      "source_bytes": 1376,
+      "source_sha256": "4abe27991f3fe51a9a9cc0f2300920c9d1ab7a3a4a2cfd8fac170da75e527814"
+    },
+    {
+      "reason": "Operational package handoff material outside the aggregate report tree; release documentation is maintained separately.",
+      "source_archive_member": "package/VALIDATION.json",
+      "source_bytes": 2588,
+      "source_sha256": "4bc8eb70b7e7a647af6b57125c706211732d87c703bd9f44f3788ade2ab87d37"
+    },
+    {
+      "reason": "Operational package handoff material outside the aggregate report tree; release documentation is maintained separately.",
+      "source_archive_member": "package/RUNTIME_ESTIMATES.json",
+      "source_bytes": 3101,
+      "source_sha256": "d695557414326a052951cb1f648678c0b1120d26eb813fac285b322dcedb25f6"
+    },
+    {
+      "reason": "Operational package handoff material outside the aggregate report tree; release documentation is maintained separately.",
+      "source_archive_member": "package/USER_RUN_LIST.md",
+      "source_bytes": 2702,
+      "source_sha256": "702b70978a7cd95287a3e7b1e57cf76c915cc09f7491c463543442d7b86aca47"
+    },
+    {
+      "reason": "Operational package handoff material outside the aggregate report tree; release documentation is maintained separately.",
+      "source_archive_member": "package/REPAIR_NOTES.txt",
+      "source_bytes": 3183,
+      "source_sha256": "f41cfd557428ace4eac2e0caa698cdaa65ccf7898cf115070ad53b21f87c85ba"
+    },
+    {
+      "reason": "Operational package handoff material outside the aggregate report tree; release documentation is maintained separately.",
+      "source_archive_member": "package/CHECKSUMS.sha256",
+      "source_bytes": 4967,
+      "source_sha256": "d36f15af61f16a42a678c40030ce0d7b08efe9864bb1057b2c7e2f677f1341f6"
+    },
+    {
+      "reason": "Separate referee reserve ZIP excluded; it was not unpacked into this release.",
+      "source_archive_member": "reserve/REFEREE_RESERVE.zip",
+      "source_bytes": 199211,
+      "source_sha256": "3f31d0e0b1dcd841234c1de96f9136ad3cbecf8a1e6f3d8eea4c6c79d8f54977"
+    }
+  ],
+  "schema_version": 1,
+  "source_archive_sha256": "1f2bf0d06b4674767632fde6b831a6962a5fdbaf542666d34486b4c0aacf90e3"
+}

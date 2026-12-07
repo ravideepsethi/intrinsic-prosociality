@@ -1,0 +1,36 @@
+G3 OPTIONAL INPUTS — REVIEWED LOCAL DATA ONLY
+
+Supply --optional-manifest with an absolute path to a JSON object. Entries are
+arena_opportunities, arena_completed, and/or replay_opportunities. Each entry
+contains path and sha256. Opportunity entries additionally require
+whole_account_histories: true and source_reviewed: true. Those fields are
+provenance assertions by the verified producer, not substitutes for review.
+No optional paths are populated with guesses in this distribution.
+
+Canonical opportunity columns:
+game_id, chooser, chooser_name, opponent_name, y (0/1), vf (chooser cp),
+mate (signed UCI moves from chooser side; zero means nonmate), dr,
+mean_r, clock_f, clock_g, base, inc, stm (0: opponent to move), ply,
+speed (0..4), month_code (0..23), premium, rd_c, rd_d, board (disconnected cp),
+event_ms, archive_ordinal, group (-1,0,1,2,3), engine_sha256, api_status.
+
+arena_opportunities additionally contains arena (boolean) and berserk (true
+if either player berserked). It contains pool and arena histories in the same
+table. The code restricts to competitive after-ply-10 rows, excludes berserk,
+and retains choosers represented in both venues.
+
+arena_completed contains the G1 canonical position columns (as documented in
+g_data.py), including game_id, white, black, outcome (W=0,D=1,L=2), vf,
+mate, dr, mean_r, clock_f, clock_g, base, inc, stm, ply, speed, month_code,
+ply_bin, test, weight, ending_basis, api_status, and engine_sha256. These must
+be evaluations with the verified G0 engine, not PGN evaluation comments.
+Disconnection endings and known flags must have been excluded by its producer.
+
+replay_opportunities additionally contains opponent_own_move_gain_cp and
+chooser_own_move_loss_cp, using the reviewed replay producer's move attribution.
+Its manifest entry requires path_units: "centipawns" and own_move_only: true.
+The code excludes mate-coded focal positions from the finite +100cp margin.
+
+If these reviewed data bindings are unavailable, the runner writes explicit
+NOT_RUN_MISSING_VERIFIED_INPUT rows. Return the inventory/report ZIP to bind
+the actual arena/replay sources; do not fabricate these fields.

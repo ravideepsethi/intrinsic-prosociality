@@ -1,0 +1,113 @@
+All-time-five primary receipt IV migration, version 1.0.0
+
+READ migration_status.csv BEFORE REPLACING MANUSCRIPT TABLES.
+This runner updates the receipt IV population and its derived diagnostics. It
+does not claim that every separately constructed IV population has been rebuilt.
+Ordinary-game/entry comparison populations retain their certified Phase-100
+construction. Patron IV requires a separate population/coverage/weight migration.
+
+PRIMARY POPULATION
+3,103,280 exposures, 1,835,628 recipients. The minimum is five eligible
+grant-or-claim decisions across the observed November 2023–October 2025 donor
+panel, after removing every decision involving the focal recipient and excluding
+both author accounts in both roles. There is no pre-exposure opponent-history
+cutoff for this support screen. The adjusted score and expected rate must be finite.
+This is an observed-panel total, not lifetime history, five grants, or five distinct
+recipients. Score A uses donor-own-month state predictions with the frozen held-out
+pair-of-fold reference models and their existing deterministic fallback policy.
+
+Eligibility is applied to the authenticated 14,058,373-row pre-minimum exposure
+universe, before spacing. Greedy 90-day spacing orders recipient, start, row_id;
+the next exposure starts strictly after the last accepted anchor plus 90 days.
+Only afterward are complete 90-day follow-up and 97-day recipient-history coverage
+applied. The recipient-history controls retain their existing seven-day buffer;
+that buffer is distinct from the removed opponent eligibility screen.
+The first-exposure sensitivity retains the original first observed candidate
+flag, then applies total-five support and window restrictions. It is not first
+supported exposure. Thirty-day and unspaced sensitivities rebuild their selection
+under total-five support; they do not reuse the historical support or spacing flags.
+
+PRIMARY MODEL AND INFERENCE
+Assignment-cell (month x exact time control x 100-point mean-rating bin), exposure
+date, and hour-of-week fixed effects. X0_ENV_indicator is primary; X0 is reported
+beside it. The three opponent-history controls are rebuilt from Score A's donors.
+The other original recipient-history and opponent-environment controls remain.
+Outcome y is granting at the first eligible later competitive choice within 90 days,
+with no such choice coded zero only on complete windows. Existing outcome exclusions
+and actual chronology remain. Both author accounts are excluded from exposures,
+donors, and behavioral histories.
+Covariance: shared-account-OR-exposure-date CR0, generated scores treated as fixed.
+Intervals: 95% normal Wald. First-stage/reduced-form slopes use the fixed R9 reference
+SD 0.04979005187533171, not a relabeled new-cohort SD. Native residual SD is reported
+where calculated. 2SLS/OLS effects are percentage points per receipt. Reweighting
+the score's display scale does not alter 2SLS.
+
+MANDATORY REPRODUCTION
+The package authenticates the completed R12 cache and binds its frame/score bytes
+to the accepted cutoff-five fit. It reestimates and requires the R12 first stage,
+reduced form, 2SLS, SEs, and F to reproduce. Expected main IV: 0.36280640903671635 pp,
+SE 0.09640751522669201. A separate R9b estimator path must agree. The old certified
+2,682,329-row fit is reproduced and kept explicitly as the historical-support
+comparison; it is never substituted for the new primary result.
+
+OUTPUTS
+primary_iv.csv and same_row_ols.csv: main effects; coefficient_pp fields carry
+percentage-point units, while coefficient fields retain native probability units.
+cohort_comparison.csv: new primary and old historical-support reference.
+first_stage_ladder.csv: FE only; plus rating/gap and three donor-history controls;
+plus recipient histories and volume; plus opponent environment.
+balance_contrast.csv: seven recent-history traits jointly on receipt and y under
+primary controls, and all fifteen traits under no-history controls. Includes
+joint tests, partial R-squared and coefficients in pp per sample trait SD.
+score_balance_seven.csv and joint companion: traits on score; Holm within model
+over the seven recent traits. score_balance_fifteen and joint companion retain
+R9b's fifteen-trait family and controlled-trait markers.
+first_stage_bins.csv, Figure5_total_decisions_five.pdf/png/svg: freshly fitted
+20 equal-count bins with shared-account/date intervals. Fixed R9 SD on x axis.
+exposure_hours.csv: start-hour and last-move-hour fixed effects, with the original
+shared-account/date covariance; includes FS, RF, 2SLS and OLS.
+exposure_specifications.csv: primary variants, repeat/recipient-FE, spacing30,
+unspaced, first observed exposure, and no-recipient-history specifications.
+subgroup_first_stages.csv: original speed, rating, prior-kindness and month groups.
+complier_traits.csv: original treatment-margin weights, negative weights retained.
+donor_region_*.csv: competitive/noncompetitive donor scores and same-row A
+companions; three history controls use pooled A donors as in R9b.
+act_result_*.csv: original position/stake interaction IV, reattached to all new
+primary rows from authenticated existing engine/payoff columns; no new engine work.
+neutral_material.csv: strict -4 < material < 4 sensitivity, using verified final
+FEN and ply; invalid material is excluded only from that sensitivity.
+timing_scores.csv: A/B on the before-supported subset and A/B/C on the subset
+with at least five before and five after decisions. B strictly precedes game start;
+C strictly follows the exposure anchor. Each uses its own three history controls.
+The main A sample is never restricted to B/C support. timing_contrasts.csv uses
+stacked actual accounts/dates and also includes experienced/new learning contrasts.
+learning_splits.csv: prior competitive chooser experience from full observed
+chronology and the separate 90-day-history flag.
+history_calibration.csv: original generated-history-index calibration and its
+prediction-rule uncertainty, reestimated on the new primary rows.
+R12_cutoff_robustness.csv: accepted rebuilt 3/5/10/20 cutoffs carried forward,
+with its distinct certified frozen-R9 reference preserved.
+
+SEPARATE POPULATIONS AND REMAINING WORK
+receipt_minus_ordinary100.csv recomputes the contrast between the NEW receipt
+population and the EXISTING 9,528,012-row O100 comparator, using stored O100
+influences and a newly fitted receipt influence with joint account/date covariance.
+legacy_comparison100_ordinary.csv and legacy_comparison100_entry.csv are clearly
+labeled existing results. Their historical eligibility/cooldown population has
+NOT been rebuilt. Changing that comparison population requires returning to its
+pre-eligibility queries, rebuilding the global cooldown stream, and reconstructing
+histories/outcomes omitted by early screening. Do not describe this diagnostic as
+a total-five rebuild of both sides.
+The Patron IV sample also originated in old S0. Its observed badge coverage and
+design weights need their own migration; do not relabel its old estimates as
+results for the new receipt cohort. Matched receipt and Section 4/R13a are separate
+designs and are unaffected by this opponent eligibility correction.
+
+AUTHENTICATION AND REUSE
+Upstream caches are read-only. Completed R12 primary frame/scores and verified
+R12/R9b histories, outcomes, playing volumes and ENV rates are reused. Only missing
+wider-row features are built. All downstream models write to a new configuration.
+Changing inputs causes rejection of a stale checkpoint. Every fitted table
+records actual n and, where supplied by the inherited estimator, its row-set digest.
+Only aggregate tables/figures and the log are exported. Private rows, scores,
+identities, FENs and influence vectors remain on XT_Pro.

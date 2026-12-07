@@ -1,0 +1,153 @@
+PRIMARY-SAMPLE COMPANIONS — 5 December 2026
+
+Purpose
+=======
+Rerun the requested supporting analyses on the paper's primary design:
+every eligible exposure; immediate 90-day pre-exposure histories and volume;
+primary assignment cells, date and hour-of-week effects; primary controls;
+shared-player-or-exposure-date CR0 inference; the historical common score
+unit 0.04979005187533171, displayed as 0.0498. No subgroup-specific SD scaling.
+
+These NEW results have NOT been computed on your private data here.
+The package has synthetic tests and a mandatory on-machine replay gate.
+The source data and existing results are never overwritten. No Lichess API,
+Stockfish search, rating replay or external analytical data request is made.
+
+Run
+===
+Extract Lichess_Primary_Companions_20261205 into:
+  ~/Desktop/Lichess_Desktop
+Mount the SSD containing __LOCAL_VOLUME_ROOT__/lichess_kindness, then run:
+
+cd "$HOME/Desktop/Lichess_Desktop/Lichess_Primary_Companions_20261205"
+bash RUN.command
+
+The default runs items 1–7, including the within-recipient comparison.
+To also retain and compute all four optional analyses (8–11), use:
+
+bash RUN.command --include-optional
+
+Both commands use the same checkpoints. You can run the optional items
+later without starting the completed default computations again:
+
+bash RUN.command --items 8,9,10,11
+
+For an interrupted/failed item, rerun the original command or select it:
+  bash RUN.command --items 2,6
+
+Return the LICHESS_PRIMARY_COMPANIONS_*_COMPLETE.zip printed at completion
+and its .sha256 file. These are written directly to Lichess_Desktop.
+If an item fails, send the PARTIAL.zip and the terminal error. Authentication
+or primary-replay failures stop before any new estimates; send their terminal
+error. Never edit a count/hash gate to make a failed run pass.
+
+Environment and resource use
+============================
+RUN.command checks existing Python 3.12 environments, including those under
+Lichess_Desktop. If no environment matches all package versions, it creates
+a separate Lichess_Primary_Environment inside that folder and installs the
+pinned requirements. It does not downgrade Conda base or any other environment.
+Only this setup step needs Internet access. Analyses disable network access.
+
+Default: 10 workers for supported tasks; heavy fits run sequentially with an
+8-GiB configured memory budget. Some numerical operations allocate additional
+arrays, so this is not a total-process hard memory cap. Start with at least
+40 GiB free on the SSD; multiple model checkpoints may require substantially
+more. The runner checks free disk again before each item. Source authentication
+reads all 24 main-panel files once. Expect a substantial run rather than the
+short November checklist: no empirical wall-clock benchmark is available.
+Progress and 25-second heartbeat messages are printed during long stages.
+
+Optional controls:
+  bash RUN.command --workers 6 --memory-gb 6
+  bash RUN.command --preflight-only
+  bash RUN.command --project "/Volumes/OTHER/lichess_kindness"
+  bash RUN.command --parent "/exact/completed/12093d55b7ee9f73"
+
+An overridden root does not silently rewrite absolute paths inside authenticated
+manifests. Their referenced files must still be accessible and pass their hashes.
+
+What runs
+=========
+1. Absolute final material difference strictly below four points, using the
+   authenticated final FEN and original piece values. Strictly -4 < W-B < 4.
+2. Before-only score with at least five prior donors; all-time score on exactly
+   those same primary rows; paired difference under the joint covariance.
+3. Environment controls included/omitted: IV, first stage, reduced form, reach,
+   and the independent eight-trait 90-day balance tests.
+4. Speed, rating, prior-90-day-choice and month first stages. Empty/unsupported
+   groups are reported; the old count of 30 is not imposed on a new sample.
+5. Prior competitive chooser experience, ever in the observed panel and in the
+   immediate 90-day window; two subgroup estimates and their shared-covariance
+   difference. No arbitrary independence assumption between the two estimates.
+6. The original four position bands and two centered-stake interactions in one
+   multivariate IV system, now on primary rows with primary nuisance controls.
+   Includes band estimates, conditional first stages and the joint contrast.
+7. Recipients with two or more PRIMARY exposures: pooled and recipient-FE fits
+   on identical rows, plus their joint-covariance difference.
+8. Optional: competitive-only (minimum 5 and 3 donors), noncompetitive-only
+   (minimum 5), pooled same-row comparators, and paired differences. Alternative
+   score construction retains its own donor-count/expected-rate controls.
+9. Optional: complier characteristics with shared-player/date uncertainty and
+   negative weights retained. Activity is measured over the preceding 90 days,
+   consistently with the primary history rule; label this explicitly in D.7.
+10. Optional: generated-index bias calibration from the eight immediate-90-day
+    traits, including estimation uncertainty in the fitted index and the ratio.
+11. Optional: donor-count median/mean; exposure-average, median and pooled
+    shares of donor links after the exposure; before/after/during counts.
+
+Necessary specification exceptions
+==================================
+Balance tests cannot condition on the very eight history traits being tested.
+Both item-3 balance regressions omit those eight controls, as in the primary
+balance test, and otherwise retain their specified environment/nonhistory
+controls and fixed effects. The main IV fits keep the primary history controls.
+
+The same issue affects item 10: with all eight traits already controlled, their
+fitted component's score association is zero by construction. The new meaningful
+calibration omits the eight history controls from the score association and its
+RF denominator, retaining all other primary controls and fixed effects. It
+therefore describes observed selection BEFORE history adjustment. It is not
+residual confounding after full adjustment, and is not a bound on unobservables.
+The old 2.0% calculation used a different, fifteen-trait specification; do not
+carry that percentage forward or treat it as a target for this new calculation.
+
+Material restriction and position heterogeneity condition on post-assignment
+states. They are sensitivities with their own assumptions, not automatic new
+causal effects inherited from the unrestricted headline design.
+
+Ordinary-draw frame: already primary
+===================================
+The saved ordinary-draw-versus-loss producer uses the corrected primary F frame,
+all-time supported scores, no spacing and immediate 90-day histories/volume.
+Its 11,432,259 candidates and 11,398,826 overlap-supported games arise after
+restricting to draws/losses. They are not the old 11,410,402-game spaced
+ordinary-ending frame. No frame rebuild is warranted. FRAME_AUDIT.json gives
+the code and result provenance. The existing observational placebo covariance
+remains its own shared-account HC1 method; it is not relabelled as the IV's CR0.
+The separate question of identifying agreed draws remains unresolved by the
+coarse status data and is not claimed as solved by this package.
+
+Dropped analyses are not rerun
+=============================
+No bridge table, spaced balance table, spacing/first-exposure rows, before/after
+score splits, donor-threshold grid beyond retained F.8, jackknife Panel C or
+hour-fixed-effect variants are added. The previously computed spaced result
+0.358 (0.096) can remain one explicitly labelled robustness row.
+
+Gates and return contents
+========================
+The run authenticates the completed material IV parent 12093d55b7ee9f73,
+the material manifest and all 24 main-panel files. It then reproduces the exact
+9,736,412 primary row IDs and the saved first stage, reduced forms, IV estimate
+and standard errors. Expected headline: 0.321761508 (0.056367955). A disagreement
+stops the new analyses. Estimates are not forced to match the spaced results.
+
+Only aggregate report JSON/CSV/text files are exported. Private row-level
+features and influence records stay in:
+  derived/replication/primary_companions_v100_PRIVATE
+
+Retain the returned full-precision estimates and joint contrasts for the paper.
+Round once from full precision. Do not reconstruct a difference SE from the two
+marginal SEs. STATUS.json distinguishes requested completion from optional items
+not requested; it is not a claim that the whole manuscript has been edited.

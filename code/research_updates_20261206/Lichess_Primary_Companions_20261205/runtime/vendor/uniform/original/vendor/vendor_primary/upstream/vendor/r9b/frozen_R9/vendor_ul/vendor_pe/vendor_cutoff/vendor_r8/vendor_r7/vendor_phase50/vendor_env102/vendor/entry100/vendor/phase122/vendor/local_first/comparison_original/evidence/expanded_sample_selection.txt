@@ -1,0 +1,21 @@
+def model(root,conf,spec):
+    def build(tmp):
+        if spec['family']=='iv':
+            path=root/'analysis'/('spaced90_repeat.parquet' if spec['repeat'] else spec['candidate']+'.parquet')
+            d=arrays(io.read(path));flow=[dict(step='frozen_exposure_rows',rows=len(d['row_id']))]
+        else:
+            d=arrays(io.read(root/'comparison/comparison.parquet'))
+            keep,flow=logic.entry_mask(d,spec['gap'])
+            if spec['family']=='ordinary':
+                keep &= np.asarray(d['ordinary_narrow'],bool)&np.asarray(d['complete90'],bool)
+                flow.append(dict(step='ordinary_ending_and_complete_anchor_followup',rows=int(keep.sum())))
+            if spec['repeat']:
+                selected=np.flatnonzero(keep);repeated=logic.repeat_mask(d['recipient_id'][selected]);keep[:]=False;keep[selected[repeated]]=True
+                flow.append(dict(step='repeat_recipients_in_risk_denominator',rows=int(keep.sum())))
+            d={n:a[keep] for n,a in d.items()}
+        with io.heartbeat('Estimating '+spec['name']):r=stats.estimate(d,spec)
+        r['sample_flow']=flow;r['sample_accounting']=stats.describe(d)
+        io.js(tmp/'result.json',r);return dict(rows=len(d['row_id']))
+    return io.stage(root/'models'/spec['name'],conf,build)
+
+

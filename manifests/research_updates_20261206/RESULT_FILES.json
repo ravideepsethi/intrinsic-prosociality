@@ -1,0 +1,1886 @@
+{
+  "files": [
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 0,
+        "primitive_fields": 8,
+        "string_fields": 7
+      },
+      "public_bytes": 552,
+      "public_path": "results/research_updates_20261206/report/PROVENANCE.json",
+      "public_sha256": "4f32f0e335c676d78d41bfbc31ff47dcca677a44f31df7ebeee1e8029104cafe",
+      "source_archive_member": "report/PROVENANCE.json",
+      "source_bytes": 552,
+      "source_relative_path": "report/PROVENANCE.json",
+      "source_sha256": "4f32f0e335c676d78d41bfbc31ff47dcca677a44f31df7ebeee1e8029104cafe",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 4,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 15,
+        "primitive_fields": 39,
+        "string_fields": 20
+      },
+      "public_bytes": 3027,
+      "public_path": "results/research_updates_20261206/report/RESOLVED_FRAME_AUDITS.json",
+      "public_sha256": "3efb3f60f1163f9b387d4375d6b3e2de41dae4b003e320714950f99e2c3435d3",
+      "source_archive_member": "report/RESOLVED_FRAME_AUDITS.json",
+      "source_bytes": 3027,
+      "source_relative_path": "report/RESOLVED_FRAME_AUDITS.json",
+      "source_sha256": "3efb3f60f1163f9b387d4375d6b3e2de41dae4b003e320714950f99e2c3435d3",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 3,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 8,
+        "primitive_fields": 27,
+        "string_fields": 16
+      },
+      "public_bytes": 926,
+      "public_path": "results/research_updates_20261206/report/STATUS.json",
+      "public_sha256": "a0c0d7e7d20028b61eeb77f20e569dddd719d3ad1bf5b7b795d7cec46f4c6332",
+      "source_archive_member": "report/STATUS.json",
+      "source_bytes": 926,
+      "source_relative_path": "report/STATUS.json",
+      "source_sha256": "a0c0d7e7d20028b61eeb77f20e569dddd719d3ad1bf5b7b795d7cec46f4c6332",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 100,
+        "format": "CSV",
+        "total_cells": 1100
+      },
+      "public_bytes": 16670,
+      "public_path": "results/research_updates_20261206/report/b/B1_ALL_COEFFICIENTS.csv",
+      "public_sha256": "b68efc3d1cbb7e05b2982895e02550da3db64fc9de835344c87b8f7ce0013057",
+      "source_archive_member": "report/b/B1_ALL_COEFFICIENTS.csv",
+      "source_bytes": 16670,
+      "source_relative_path": "report/b/B1_ALL_COEFFICIENTS.csv",
+      "source_sha256": "b68efc3d1cbb7e05b2982895e02550da3db64fc9de835344c87b8f7ce0013057",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 148,
+        "format": "CSV",
+        "total_cells": 1628
+      },
+      "public_bytes": 26502,
+      "public_path": "results/research_updates_20261206/report/b/B1_ALL_CONTRASTS.csv",
+      "public_sha256": "535b0f1b6343b4c1818acf72636a5e025453b8cec0767819e9a7bd965c9f38ed",
+      "source_archive_member": "report/b/B1_ALL_CONTRASTS.csv",
+      "source_bytes": 26502,
+      "source_relative_path": "report/b/B1_ALL_CONTRASTS.csv",
+      "source_sha256": "535b0f1b6343b4c1818acf72636a5e025453b8cec0767819e9a7bd965c9f38ed",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 5,
+        "primitive_fields": 7,
+        "string_fields": 2
+      },
+      "public_bytes": 293,
+      "public_path": "results/research_updates_20261206/report/b/B1_BASELINE_REPLAY.json",
+      "public_sha256": "7d904077f7d47dfce453125225006ad0519a7da875d3fd56300d650b4fca0ed7",
+      "source_archive_member": "report/b/B1_BASELINE_REPLAY.json",
+      "source_bytes": 293,
+      "source_relative_path": "report/b/B1_BASELINE_REPLAY.json",
+      "source_sha256": "7d904077f7d47dfce453125225006ad0519a7da875d3fd56300d650b4fca0ed7",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 4,
+        "format": "CSV",
+        "total_cells": 44
+      },
+      "public_bytes": 825,
+      "public_path": "results/research_updates_20261206/report/b/B1_CLOCKS.csv",
+      "public_sha256": "d698dd40d2ba5d323e32aada88dbd8fb92de76d67e20d3728192bd2bb00262ac",
+      "source_archive_member": "report/b/B1_CLOCKS.csv",
+      "source_bytes": 825,
+      "source_relative_path": "report/b/B1_CLOCKS.csv",
+      "source_sha256": "d698dd40d2ba5d323e32aada88dbd8fb92de76d67e20d3728192bd2bb00262ac",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 36594,
+        "primitive_fields": 36783,
+        "string_fields": 189
+      },
+      "public_bytes": 973783,
+      "public_path": "results/research_updates_20261206/report/b/B1_COVARIANCE_baseline.json",
+      "public_sha256": "9ffd1ba817809380bb523c6b9a63225b11baaa133b6d9cd1cf466769be5f8a7b",
+      "source_archive_member": "report/b/B1_COVARIANCE_baseline.json",
+      "source_bytes": 973783,
+      "source_relative_path": "report/b/B1_COVARIANCE_baseline.json",
+      "source_sha256": "9ffd1ba817809380bb523c6b9a63225b11baaa133b6d9cd1cf466769be5f8a7b",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 46982,
+        "primitive_fields": 47195,
+        "string_fields": 213
+      },
+      "public_bytes": 1253068,
+      "public_path": "results/research_updates_20261206/report/b/B1_COVARIANCE_three_regions.json",
+      "public_sha256": "0947838f3903729289df9cabd9f32da657cdc5ed0ca646402a84eff04df4385a",
+      "source_archive_member": "report/b/B1_COVARIANCE_three_regions.json",
+      "source_bytes": 1253068,
+      "source_relative_path": "report/b/B1_COVARIANCE_three_regions.json",
+      "source_sha256": "0947838f3903729289df9cabd9f32da657cdc5ed0ca646402a84eff04df4385a",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 98,
+        "format": "CSV",
+        "total_cells": 1078
+      },
+      "public_bytes": 17776,
+      "public_path": "results/research_updates_20261206/report/b/B1_GAP_CURVES.csv",
+      "public_sha256": "91cb95108fa2b6df214d50197e3bec2266790176730e6a5087a3cac98b62b58d",
+      "source_archive_member": "report/b/B1_GAP_CURVES.csv",
+      "source_bytes": 17776,
+      "source_relative_path": "report/b/B1_GAP_CURVES.csv",
+      "source_sha256": "91cb95108fa2b6df214d50197e3bec2266790176730e6a5087a3cac98b62b58d",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 5,
+        "primitive_fields": 26,
+        "string_fields": 21
+      },
+      "public_bytes": 1732,
+      "public_path": "results/research_updates_20261206/report/b/B1_METHOD.json",
+      "public_sha256": "5f490b40e53eb2d0163ab102a96d5da62536a4fb4312740486a078c6312010a5",
+      "source_archive_member": "report/b/B1_METHOD.json",
+      "source_bytes": 1732,
+      "source_relative_path": "report/b/B1_METHOD.json",
+      "source_sha256": "5f490b40e53eb2d0163ab102a96d5da62536a4fb4312740486a078c6312010a5",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "clock_c_invalid",
+          "clock_d_invalid",
+          "premium_invalid",
+          "rd_c_invalid",
+          "rd_d_invalid"
+        ],
+        "data_rows": 1,
+        "format": "CSV",
+        "total_cells": 5
+      },
+      "public_bytes": 84,
+      "public_path": "results/research_updates_20261206/report/b/B1_MISSINGNESS.csv",
+      "public_sha256": "78a079fb192ab622ab0f4266a26e87d39727c564b95369dc0eec4f4ac39e573b",
+      "source_archive_member": "report/b/B1_MISSINGNESS.csv",
+      "source_bytes": 84,
+      "source_relative_path": "report/b/B1_MISSINGNESS.csv",
+      "source_sha256": "78a079fb192ab622ab0f4266a26e87d39727c564b95369dc0eec4f4ac39e573b",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "rows",
+          "choosers",
+          "columns",
+          "rank",
+          "normal_equation_error"
+        ],
+        "data_rows": 2,
+        "format": "CSV",
+        "total_cells": 12
+      },
+      "public_bytes": 170,
+      "public_path": "results/research_updates_20261206/report/b/B1_MODEL_SUMMARY.csv",
+      "public_sha256": "991b38e86f4926f197e65de231066dea6bce0db7e3cc4dbe81c7088deb478c66",
+      "source_archive_member": "report/b/B1_MODEL_SUMMARY.csv",
+      "source_bytes": 170,
+      "source_relative_path": "report/b/B1_MODEL_SUMMARY.csv",
+      "source_sha256": "991b38e86f4926f197e65de231066dea6bce0db7e3cc4dbe81c7088deb478c66",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 10,
+        "format": "CSV",
+        "total_cells": 110
+      },
+      "public_bytes": 1591,
+      "public_path": "results/research_updates_20261206/report/b/B1_PANEL_A.csv",
+      "public_sha256": "3e3bac156247b21421c398300dd9cc1ae266843e89d9946c3ec837fc834c8987",
+      "source_archive_member": "report/b/B1_PANEL_A.csv",
+      "source_bytes": 1591,
+      "source_relative_path": "report/b/B1_PANEL_A.csv",
+      "source_sha256": "3e3bac156247b21421c398300dd9cc1ae266843e89d9946c3ec837fc834c8987",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 21,
+        "format": "CSV",
+        "total_cells": 231
+      },
+      "public_bytes": 3725,
+      "public_path": "results/research_updates_20261206/report/b/B1_PANEL_B.csv",
+      "public_sha256": "b1c5a257385da4eb3ddaecbb64a00f0b2b0188fe77a515a4706907ae983bda41",
+      "source_archive_member": "report/b/B1_PANEL_B.csv",
+      "source_bytes": 3725,
+      "source_relative_path": "report/b/B1_PANEL_B.csv",
+      "source_sha256": "b1c5a257385da4eb3ddaecbb64a00f0b2b0188fe77a515a4706907ae983bda41",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 15,
+        "format": "CSV",
+        "total_cells": 165
+      },
+      "public_bytes": 2901,
+      "public_path": "results/research_updates_20261206/report/b/B1_PANEL_C.csv",
+      "public_sha256": "4a45ff7b51fdb1de5e23471cffab2c8809d60fad1ee52182f0fc80a10a73c726",
+      "source_archive_member": "report/b/B1_PANEL_C.csv",
+      "source_bytes": 2901,
+      "source_relative_path": "report/b/B1_PANEL_C.csv",
+      "source_sha256": "4a45ff7b51fdb1de5e23471cffab2c8809d60fad1ee52182f0fc80a10a73c726",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "position",
+          "stage",
+          "opportunities",
+          "concessions",
+          "rate_percent"
+        ],
+        "data_rows": 40,
+        "format": "CSV",
+        "total_cells": 200
+      },
+      "public_bytes": 1436,
+      "public_path": "results/research_updates_20261206/report/b/B1_RAW_POSITION_STAGE.csv",
+      "public_sha256": "7e17fe8983c4e6ad99393c30b55ff7e6a0dd5f50bed94cbef08ae58dd7c6869e",
+      "source_archive_member": "report/b/B1_RAW_POSITION_STAGE.csv",
+      "source_bytes": 1436,
+      "source_relative_path": "report/b/B1_RAW_POSITION_STAGE.csv",
+      "source_sha256": "7e17fe8983c4e6ad99393c30b55ff7e6a0dd5f50bed94cbef08ae58dd7c6869e",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 76,
+        "format": "CSV",
+        "total_cells": 836
+      },
+      "public_bytes": 12319,
+      "public_path": "results/research_updates_20261206/report/b/RESERVE/B1_BASELINE_COEFFICIENTS.csv",
+      "public_sha256": "74a858c25291d0076fe576038f4449aad3cebb2c9eb2ab0644c77c60415f45f9",
+      "source_archive_member": "report/b/RESERVE/B1_BASELINE_COEFFICIENTS.csv",
+      "source_bytes": 12319,
+      "source_relative_path": "report/b/RESERVE/B1_BASELINE_COEFFICIENTS.csv",
+      "source_sha256": "74a858c25291d0076fe576038f4449aad3cebb2c9eb2ab0644c77c60415f45f9",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 144,
+        "format": "CSV",
+        "total_cells": 1584
+      },
+      "public_bytes": 25109,
+      "public_path": "results/research_updates_20261206/report/b/RESERVE/B1_BASELINE_CONTRASTS.csv",
+      "public_sha256": "4796ec57c9d6c63e73811d6aed67b482722d794bff727ddc1253bf17d2bf17d7",
+      "source_archive_member": "report/b/RESERVE/B1_BASELINE_CONTRASTS.csv",
+      "source_bytes": 25109,
+      "source_relative_path": "report/b/RESERVE/B1_BASELINE_CONTRASTS.csv",
+      "source_sha256": "4796ec57c9d6c63e73811d6aed67b482722d794bff727ddc1253bf17d2bf17d7",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "model",
+          "panel",
+          "contrast",
+          "region",
+          "unit",
+          "status",
+          "estimate",
+          "se",
+          "ci95_low",
+          "ci95_high",
+          "p_value"
+        ],
+        "data_rows": 66,
+        "format": "CSV",
+        "total_cells": 726
+      },
+      "public_bytes": 12133,
+      "public_path": "results/research_updates_20261206/report/b/RESERVE/B1_MODESTLY_WORSE.csv",
+      "public_sha256": "2b753a45e98512bbc645154fd53a22fd8503e171803af06d44580a8703668ea7",
+      "source_archive_member": "report/b/RESERVE/B1_MODESTLY_WORSE.csv",
+      "source_bytes": 12133,
+      "source_relative_path": "report/b/RESERVE/B1_MODESTLY_WORSE.csv",
+      "source_sha256": "2b753a45e98512bbc645154fd53a22fd8503e171803af06d44580a8703668ea7",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 2,
+        "primitive_fields": 7,
+        "string_fields": 5
+      },
+      "public_bytes": 210,
+      "public_path": "results/research_updates_20261206/report/b/WORKER_RESULT.json",
+      "public_sha256": "2cb0996c8c8371c260e41d19e8f37ed6112d530f1c6a6f04ae6755e4e59840ea",
+      "source_archive_member": "report/b/WORKER_RESULT.json",
+      "source_bytes": 316,
+      "source_relative_path": "report/b/WORKER_RESULT.json",
+      "source_sha256": "0cb5c01d98f31cb2b65134cdf1fc053376de01b7c76b83bc3d973120c911ab4e",
+      "substitutions": [
+        {
+          "json_pointer": "/summary/report",
+          "public_span_utf8_end": 202,
+          "public_span_utf8_start": 194,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "report/b",
+          "source_span_sha256": "d66d91fc2c3b7a6cfd09d2ba604fb676ba1cc0367d6724f4e98ce6bc7142ee12",
+          "source_span_utf8_end": 308,
+          "source_span_utf8_start": 194
+        }
+      ],
+      "transformation": "privacy_path_substitution"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 23,
+        "primitive_fields": 25,
+        "string_fields": 2
+      },
+      "public_bytes": 1409,
+      "public_path": "results/research_updates_20261206/report/d/D1_BADGE_POPULATION.json",
+      "public_sha256": "5af5e97739546a85f3806ee82a3923ce30e985fa651517573b6e6399cdf33e4e",
+      "source_archive_member": "report/d/D1_BADGE_POPULATION.json",
+      "source_bytes": 1409,
+      "source_relative_path": "report/d/D1_BADGE_POPULATION.json",
+      "source_sha256": "5af5e97739546a85f3806ee82a3923ce30e985fa651517573b6e6399cdf33e4e",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "in_original_universe",
+          "originally_selected",
+          "profile_returned",
+          "positive_support",
+          "accounts",
+          "observed_patrons"
+        ],
+        "data_rows": 4,
+        "format": "CSV",
+        "total_cells": 24
+      },
+      "public_bytes": 219,
+      "public_path": "results/research_updates_20261206/report/d/D1_COVERAGE.csv",
+      "public_sha256": "94f43b6b6c65bbbf9acf267626b159cfb7674709300ee7fe411193b7f3d34533",
+      "source_archive_member": "report/d/D1_COVERAGE.csv",
+      "source_bytes": 219,
+      "source_relative_path": "report/d/D1_COVERAGE.csv",
+      "source_sha256": "94f43b6b6c65bbbf9acf267626b159cfb7674709300ee7fe411193b7f3d34533",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "match_cell",
+          "n_kind",
+          "n_control_reservoir",
+          "n_control_selected",
+          "missing_kind"
+        ],
+        "data_rows": 44,
+        "format": "CSV",
+        "total_cells": 220
+      },
+      "public_bytes": 1474,
+      "public_path": "results/research_updates_20261206/report/d/D1_ORIGINAL_SAMPLING_CELLS.csv",
+      "public_sha256": "4accf954a76688580cc0b9a198d2d2aac1db7c5d257593358357d5f272fadf03",
+      "source_archive_member": "report/d/D1_ORIGINAL_SAMPLING_CELLS.csv",
+      "source_bytes": 1474,
+      "source_relative_path": "report/d/D1_ORIGINAL_SAMPLING_CELLS.csv",
+      "source_sha256": "4accf954a76688580cc0b9a198d2d2aac1db7c5d257593358357d5f272fadf03",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 386,
+        "numeric_fields": 3867,
+        "primitive_fields": 5326,
+        "string_fields": 1073
+      },
+      "public_bytes": 213072,
+      "public_path": "results/research_updates_20261206/report/d/D2_FULL_CONTROLS.json",
+      "public_sha256": "57e33250f3bdf6d8781ad4286bfb1a888b6eb260a62cac931679a28460245939",
+      "source_archive_member": "report/d/D2_FULL_CONTROLS.json",
+      "source_bytes": 213072,
+      "source_relative_path": "report/d/D2_FULL_CONTROLS.json",
+      "source_sha256": "57e33250f3bdf6d8781ad4286bfb1a888b6eb260a62cac931679a28460245939",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 38,
+        "primitive_fields": 54,
+        "string_fields": 15
+      },
+      "public_bytes": 2518,
+      "public_path": "results/research_updates_20261206/report/d/D2_REDUCED_REPLAY.json",
+      "public_sha256": "291b024865be66dc03d28c840261ff70ab3a7cefc34c2c96b453f42df2b81e1a",
+      "source_archive_member": "report/d/D2_REDUCED_REPLAY.json",
+      "source_bytes": 2518,
+      "source_relative_path": "report/d/D2_REDUCED_REPLAY.json",
+      "source_sha256": "291b024865be66dc03d28c840261ff70ab3a7cefc34c2c96b453f42df2b81e1a",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 5,
+        "primitive_fields": 15,
+        "string_fields": 10
+      },
+      "public_bytes": 696,
+      "public_path": "results/research_updates_20261206/report/d/D_PROFILE_AUTHORITY.json",
+      "public_sha256": "f743e4711e52b7dc519adae11af7bccfe5ae4f0b5d1867d2e09e7be543e055c8",
+      "source_archive_member": "report/d/D_PROFILE_AUTHORITY.json",
+      "source_bytes": 696,
+      "source_relative_path": "report/d/D_PROFILE_AUTHORITY.json",
+      "source_sha256": "f743e4711e52b7dc519adae11af7bccfe5ae4f0b5d1867d2e09e7be543e055c8",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 0,
+        "primitive_fields": 2,
+        "string_fields": 2
+      },
+      "public_bytes": 43,
+      "public_path": "results/research_updates_20261206/report/d/D_STATUS.json",
+      "public_sha256": "6d636b9263d6f9f80e1e05a5647f0e83626b04655043c86cbda94f40a11fac5c",
+      "source_archive_member": "report/d/D_STATUS.json",
+      "source_bytes": 43,
+      "source_relative_path": "report/d/D_STATUS.json",
+      "source_sha256": "6d636b9263d6f9f80e1e05a5647f0e83626b04655043c86cbda94f40a11fac5c",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 2,
+        "primitive_fields": 8,
+        "string_fields": 5
+      },
+      "public_bytes": 265,
+      "public_path": "results/research_updates_20261206/report/d/WORKER_RESULT.json",
+      "public_sha256": "ab64d49cb1eee52528cdeb6fff2b46e75de58fd6b5c0c34010c98348a49f4d4f",
+      "source_archive_member": "report/d/WORKER_RESULT.json",
+      "source_bytes": 265,
+      "source_relative_path": "report/d/WORKER_RESULT.json",
+      "source_sha256": "ab64d49cb1eee52528cdeb6fff2b46e75de58fd6b5c0c34010c98348a49f4d4f",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 3,
+        "primitive_fields": 4,
+        "string_fields": 1
+      },
+      "public_bytes": 210,
+      "public_path": "results/research_updates_20261206/report/e/CELL_SUPPORT.json",
+      "public_sha256": "d540a5fec26b19041b64eff28989eb6f8ced0c3ab62cd459ebb271a07f14e1ee",
+      "source_archive_member": "report/e/CELL_SUPPORT.json",
+      "source_bytes": 210,
+      "source_relative_path": "report/e/CELL_SUPPORT.json",
+      "source_sha256": "d540a5fec26b19041b64eff28989eb6f8ced0c3ab62cd459ebb271a07f14e1ee",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 12,
+        "primitive_fields": 12,
+        "string_fields": 0
+      },
+      "public_bytes": 429,
+      "public_path": "results/research_updates_20261206/report/e/COHORT_AUDIT.json",
+      "public_sha256": "3bb7bda726717ef0c6c55618bfd80dec26f78e700985487d944a8d5e0d24d259",
+      "source_archive_member": "report/e/COHORT_AUDIT.json",
+      "source_bytes": 429,
+      "source_relative_path": "report/e/COHORT_AUDIT.json",
+      "source_sha256": "3bb7bda726717ef0c6c55618bfd80dec26f78e700985487d944a8d5e0d24d259",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "weighting",
+          "unadjusted",
+          "adjusted",
+          "adjusted_minus_unadjusted",
+          "accounts"
+        ],
+        "data_rows": 2,
+        "format": "CSV",
+        "total_cells": 10
+      },
+      "public_bytes": 259,
+      "public_path": "results/research_updates_20261206/report/e/E1_PERSISTENCE.csv",
+      "public_sha256": "88d4d311711d16d912ff98fdb408e8a1985a2e0d7dc16e7165ebd4edda43d1b9",
+      "source_archive_member": "report/e/E1_PERSISTENCE.csv",
+      "source_bytes": 259,
+      "source_relative_path": "report/e/E1_PERSISTENCE.csv",
+      "source_sha256": "88d4d311711d16d912ff98fdb408e8a1985a2e0d7dc16e7165ebd4edda43d1b9",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 5,
+        "primitive_fields": 5,
+        "string_fields": 0
+      },
+      "public_bytes": 146,
+      "public_path": "results/research_updates_20261206/report/e/INPUT_AUDIT.json",
+      "public_sha256": "73f78d18e6f617df10a218761697774dca377fcdd6a640cdecba20aa97f2038a",
+      "source_archive_member": "report/e/INPUT_AUDIT.json",
+      "source_bytes": 146,
+      "source_relative_path": "report/e/INPUT_AUDIT.json",
+      "source_sha256": "73f78d18e6f617df10a218761697774dca377fcdd6a640cdecba20aa97f2038a",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 3,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 0,
+        "primitive_fields": 25,
+        "string_fields": 22
+      },
+      "public_bytes": 1845,
+      "public_path": "results/research_updates_20261206/report/e/METHOD.json",
+      "public_sha256": "a892e4c525849eb2438cf762b1bff94897ad7360e00a74e5d596c889a2fa8812",
+      "source_archive_member": "report/e/METHOD.json",
+      "source_bytes": 1845,
+      "source_relative_path": "report/e/METHOD.json",
+      "source_sha256": "a892e4c525849eb2438cf762b1bff94897ad7360e00a74e5d596c889a2fa8812",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 4,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 25,
+        "primitive_fields": 33,
+        "string_fields": 4
+      },
+      "public_bytes": 1426,
+      "public_path": "results/research_updates_20261206/report/e/RESULTS.json",
+      "public_sha256": "f3ff115f9481476f670c95e3a13b0e0ba418b7cafe23857876cdb9ea822d5d4d",
+      "source_archive_member": "report/e/RESULTS.json",
+      "source_bytes": 1426,
+      "source_relative_path": "report/e/RESULTS.json",
+      "source_sha256": "f3ff115f9481476f670c95e3a13b0e0ba418b7cafe23857876cdb9ea822d5d4d",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 4,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 26,
+        "primitive_fields": 36,
+        "string_fields": 6
+      },
+      "public_bytes": 1613,
+      "public_path": "results/research_updates_20261206/report/e/WORKER_RESULT.json",
+      "public_sha256": "ed8f3bc21398da48edd4490bb335e2411c99109563ff66c32724ee7f908c2440",
+      "source_archive_member": "report/e/WORKER_RESULT.json",
+      "source_bytes": 1613,
+      "source_relative_path": "report/e/WORKER_RESULT.json",
+      "source_sha256": "ed8f3bc21398da48edd4490bb335e2411c99109563ff66c32724ee7f908c2440",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 3,
+        "primitive_fields": 5,
+        "string_fields": 1
+      },
+      "public_bytes": 166,
+      "public_path": "results/research_updates_20261206/report/interval/CEM_REPLAY.json",
+      "public_sha256": "7352ff1f4850f3c476eb8e56875c55bd19ca3a9a04cb62334a311c1361add1c1",
+      "source_archive_member": "report/interval/CEM_REPLAY.json",
+      "source_bytes": 166,
+      "source_relative_path": "report/interval/CEM_REPLAY.json",
+      "source_sha256": "7352ff1f4850f3c476eb8e56875c55bd19ca3a9a04cb62334a311c1361add1c1",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 17,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 17,
+        "primitive_fields": 131,
+        "string_fields": 97
+      },
+      "public_bytes": 3624,
+      "public_path": "results/research_updates_20261206/report/interval/CHRONOLOGY_REPLAY.json",
+      "public_sha256": "fda862ad8f7fc8707098cfb27e840bf82cde4e69f7635ff299da4d5f7842d61c",
+      "source_archive_member": "report/interval/CHRONOLOGY_REPLAY.json",
+      "source_bytes": 3624,
+      "source_relative_path": "report/interval/CHRONOLOGY_REPLAY.json",
+      "source_sha256": "fda862ad8f7fc8707098cfb27e840bf82cde4e69f7635ff299da4d5f7842d61c",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 3,
+        "primitive_fields": 4,
+        "string_fields": 0
+      },
+      "public_bytes": 122,
+      "public_path": "results/research_updates_20261206/report/interval/EVENT_INDEX.json",
+      "public_sha256": "ea4bc2230a0536f0e1d55b554b72ec1dcd66f3a10755071e5a4821d0aa2fa93e",
+      "source_archive_member": "report/interval/EVENT_INDEX.json",
+      "source_bytes": 122,
+      "source_relative_path": "report/interval/EVENT_INDEX.json",
+      "source_sha256": "ea4bc2230a0536f0e1d55b554b72ec1dcd66f3a10755071e5a4821d0aa2fa93e",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 3,
+        "primitive_fields": 14,
+        "string_fields": 11
+      },
+      "public_bytes": 816,
+      "public_path": "results/research_updates_20261206/report/interval/PRIMARY_FRAME.json",
+      "public_sha256": "d4e823562f08f25528d4dec417574f41678b0ec5bfca4e5c4f07a6415f106ea6",
+      "source_archive_member": "report/interval/PRIMARY_FRAME.json",
+      "source_bytes": 1046,
+      "source_relative_path": "report/interval/PRIMARY_FRAME.json",
+      "source_sha256": "fa52e90d04be7d13628a32c09e7c027ee53558c4fb8b4d7960eceda21648d70c",
+      "substitutions": [
+        {
+          "json_pointer": "/scores",
+          "public_span_utf8_end": 558,
+          "public_span_utf8_start": 516,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "PRIVATE_INPUTS/primary_main/scores.parquet",
+          "source_span_sha256": "60c186fccb75dd131296e4536c22c7a178d7a20650ce02686765671c9556290c",
+          "source_span_utf8_end": 673,
+          "source_span_utf8_start": 516
+        },
+        {
+          "json_pointer": "/source",
+          "public_span_utf8_end": 703,
+          "public_span_utf8_start": 661,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "PRIVATE_INPUTS/primary_main/source.parquet",
+          "source_span_sha256": "102a29cc8b51c5cf1e6538e60bd0a267768f6d96effbe7a2c529bc14bd9659fa",
+          "source_span_utf8_end": 933,
+          "source_span_utf8_start": 776
+        }
+      ],
+      "transformation": "privacy_path_substitution"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "ci95_high",
+          "ci95_low",
+          "coefficient",
+          "control_weight_max",
+          "estimand",
+          "explicit_weight_cap",
+          "later_concessions",
+          "matched_control_mean_percent",
+          "overlap_cells",
+          "overlap_rows",
+          "p_value",
+          "rows",
+          "standard_error",
+          "term",
+          "treated_mean_percent",
+          "treated_overlap",
+          "treated_total",
+          "units"
+        ],
+        "data_rows": 1,
+        "format": "CSV",
+        "total_cells": 18
+      },
+      "public_bytes": 491,
+      "public_path": "results/research_updates_20261206/report/interval/PRIMARY_MATCHED_REPLAY.csv",
+      "public_sha256": "db2ee99d4380587fef6f9b1664a165ce6a49313349cfdd09f61794c54d530f84",
+      "source_archive_member": "report/interval/PRIMARY_MATCHED_REPLAY.csv",
+      "source_bytes": 491,
+      "source_relative_path": "report/interval/PRIMARY_MATCHED_REPLAY.csv",
+      "source_sha256": "db2ee99d4380587fef6f9b1664a165ce6a49313349cfdd09f61794c54d530f84",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 25,
+        "primitive_fields": 32,
+        "string_fields": 7
+      },
+      "public_bytes": 1047,
+      "public_path": "results/research_updates_20261206/report/interval/RUN10_INTERVAL_COVARIANCE.json",
+      "public_sha256": "ac314a96c6d259d781b261f8e47a86628a7ea8272bfd79865501e6e5e4800f42",
+      "source_archive_member": "report/interval/RUN10_INTERVAL_COVARIANCE.json",
+      "source_bytes": 1047,
+      "source_relative_path": "report/interval/RUN10_INTERVAL_COVARIANCE.json",
+      "source_sha256": "ac314a96c6d259d781b261f8e47a86628a7ea8272bfd79865501e6e5e4800f42",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "ci95_high",
+          "ci95_low",
+          "claimed_reach_percent",
+          "claimed_reached",
+          "coefficient",
+          "control_weight_max",
+          "estimand",
+          "explicit_weight_cap",
+          "full_exposures",
+          "interval",
+          "later_concessions",
+          "lower_days",
+          "matched_control_mean_percent",
+          "overlap_cells",
+          "overlap_rows",
+          "p_value",
+          "reached_exposures",
+          "reached_recipients",
+          "received_reach_percent",
+          "received_reached",
+          "rows",
+          "standard_error",
+          "treated_mean_percent",
+          "treated_overlap",
+          "treated_total",
+          "units",
+          "upper_days"
+        ],
+        "data_rows": 5,
+        "format": "CSV",
+        "total_cells": 135
+      },
+      "public_bytes": 2197,
+      "public_path": "results/research_updates_20261206/report/interval/RUN10_INTERVAL_PROFILE.csv",
+      "public_sha256": "1c70ef8ba6c8b01d6593df366be1369cf451f94307a171d3a268c36432534bb7",
+      "source_archive_member": "report/interval/RUN10_INTERVAL_PROFILE.csv",
+      "source_bytes": 2197,
+      "source_relative_path": "report/interval/RUN10_INTERVAL_PROFILE.csv",
+      "source_sha256": "1c70ef8ba6c8b01d6593df366be1369cf451f94307a171d3a268c36432534bb7",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 2,
+        "primitive_fields": 23,
+        "string_fields": 21
+      },
+      "public_bytes": 1718,
+      "public_path": "results/research_updates_20261206/report/interval/SPECIFICATION.json",
+      "public_sha256": "a6703d3ac03fddaf0d0db821a1a75e16369dd6d2b826aa765ebda525d0cd3fe4",
+      "source_archive_member": "report/interval/SPECIFICATION.json",
+      "source_bytes": 1718,
+      "source_relative_path": "report/interval/SPECIFICATION.json",
+      "source_sha256": "a6703d3ac03fddaf0d0db821a1a75e16369dd6d2b826aa765ebda525d0cd3fe4",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 2,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 3,
+        "primitive_fields": 10,
+        "string_fields": 5
+      },
+      "public_bytes": 353,
+      "public_path": "results/research_updates_20261206/report/interval/WORKER_RESULT.json",
+      "public_sha256": "938d67c380eb3dabfb0bcb40a2bbd690599df39cdc1a1b59919cf743ba819968",
+      "source_archive_member": "report/interval/WORKER_RESULT.json",
+      "source_bytes": 459,
+      "source_relative_path": "report/interval/WORKER_RESULT.json",
+      "source_sha256": "c01fa7a777e1018d1022f198cd2251ed5f189e282465085ae58ef8db621698fd",
+      "substitutions": [
+        {
+          "json_pointer": "/summary/report",
+          "public_span_utf8_end": 345,
+          "public_span_utf8_start": 303,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "report/interval/RUN10_INTERVAL_PROFILE.csv",
+          "source_span_sha256": "b0556704daf6e2155f2e7fcf64c328ab8362a3c518b572d71f0288a63a797a60",
+          "source_span_utf8_end": 451,
+          "source_span_utf8_start": 303
+        }
+      ],
+      "transformation": "privacy_path_substitution"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 6,
+        "primitive_fields": 9,
+        "string_fields": 2
+      },
+      "public_bytes": 344,
+      "public_path": "results/research_updates_20261206/report/iv/A3_ENVIRONMENT_SUPPORT.json",
+      "public_sha256": "95ff3d05b638b538f976fa09897a03ae997049effe40c52fb2207a853f5c85e1",
+      "source_archive_member": "report/iv/A3_ENVIRONMENT_SUPPORT.json",
+      "source_bytes": 344,
+      "source_relative_path": "report/iv/A3_ENVIRONMENT_SUPPORT.json",
+      "source_sha256": "95ff3d05b638b538f976fa09897a03ae997049effe40c52fb2207a853f5c85e1",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 11,
+        "primitive_fields": 14,
+        "string_fields": 3
+      },
+      "public_bytes": 645,
+      "public_path": "results/research_updates_20261206/report/iv/COUNTS_OPPONENT_SCORE_HISTORY.json",
+      "public_sha256": "a37a3057ba6f5496ba8267bf0c04e0dc04cefe54e797e6d1dea095b57fcf2d42",
+      "source_archive_member": "report/iv/COUNTS_OPPONENT_SCORE_HISTORY.json",
+      "source_bytes": 645,
+      "source_relative_path": "report/iv/COUNTS_OPPONENT_SCORE_HISTORY.json",
+      "source_sha256": "a37a3057ba6f5496ba8267bf0c04e0dc04cefe54e797e6d1dea095b57fcf2d42",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "ci95_high",
+          "ci95_low",
+          "coefficient",
+          "exposure_type",
+          "n",
+          "p_value",
+          "standard_error",
+          "supported",
+          "term",
+          "units",
+          "positive_first_stage",
+          "wald_F",
+          "weak_first_stage_flag",
+          "provenance",
+          "source_sha256",
+          "refit"
+        ],
+        "data_rows": 1,
+        "format": "CSV",
+        "total_cells": 16
+      },
+      "public_bytes": 456,
+      "public_path": "results/research_updates_20261206/report/iv/EXISTING_PRIMARY_OLS.csv",
+      "public_sha256": "6130be7a034692507cb2ac056bda142d11f16a77f2f9d4e9c0fc2d650c67019a",
+      "source_archive_member": "report/iv/EXISTING_PRIMARY_OLS.csv",
+      "source_bytes": 456,
+      "source_relative_path": "report/iv/EXISTING_PRIMARY_OLS.csv",
+      "source_sha256": "6130be7a034692507cb2ac056bda142d11f16a77f2f9d4e9c0fc2d650c67019a",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 11,
+        "primitive_fields": 14,
+        "string_fields": 3
+      },
+      "public_bytes": 645,
+      "public_path": "results/research_updates_20261206/report/iv/ITEM11_DONOR_SUMMARY.json",
+      "public_sha256": "a37a3057ba6f5496ba8267bf0c04e0dc04cefe54e797e6d1dea095b57fcf2d42",
+      "source_archive_member": "report/iv/ITEM11_DONOR_SUMMARY.json",
+      "source_bytes": 645,
+      "source_relative_path": "report/iv/ITEM11_DONOR_SUMMARY.json",
+      "source_sha256": "a37a3057ba6f5496ba8267bf0c04e0dc04cefe54e797e6d1dea095b57fcf2d42",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "traits",
+          "supported",
+          "chi2",
+          "df",
+          "p_value",
+          "checkpoint_origin"
+        ],
+        "data_rows": 2,
+        "format": "CSV",
+        "total_cells": 46
+      },
+      "public_bytes": 1922,
+      "public_path": "results/research_updates_20261206/report/iv/IV_BALANCE_JOINT.csv",
+      "public_sha256": "74dc0bd88d763920a9c00e76f78bfcd4c50b1fa25c35029f4b6cecb2fa718a59",
+      "source_archive_member": "report/iv/IV_BALANCE_JOINT.csv",
+      "source_bytes": 1922,
+      "source_relative_path": "report/iv/IV_BALANCE_JOINT.csv",
+      "source_sha256": "74dc0bd88d763920a9c00e76f78bfcd4c50b1fa25c35029f4b6cecb2fa718a59",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "term",
+          "outcome",
+          "units",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported",
+          "events",
+          "mean_pp",
+          "wald_F",
+          "checkpoint_origin",
+          "p_Holm_8",
+          "common_score_unit",
+          "common_unit_columns_available",
+          "common_unit_units",
+          "common_unit_coefficient",
+          "common_unit_standard_error",
+          "common_unit_ci95_low",
+          "common_unit_ci95_high"
+        ],
+        "data_rows": 83,
+        "format": "CSV",
+        "total_cells": 3154
+      },
+      "public_bytes": 84452,
+      "public_path": "results/research_updates_20261206/report/iv/IV_MODEL_ESTIMATES.csv",
+      "public_sha256": "4264e79ff336d472da50bebdca22069df82e80e4d74dcd1c25954579c9cf5b01",
+      "source_archive_member": "report/iv/IV_MODEL_ESTIMATES.csv",
+      "source_bytes": 84452,
+      "source_relative_path": "report/iv/IV_MODEL_ESTIMATES.csv",
+      "source_sha256": "4264e79ff336d472da50bebdca22069df82e80e4d74dcd1c25954579c9cf5b01",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 8,
+        "primitive_fields": 59,
+        "string_fields": 50
+      },
+      "public_bytes": 3839,
+      "public_path": "results/research_updates_20261206/report/iv/IV_SHORT_STATUS.json",
+      "public_sha256": "a19967eb6d00e0d52dfcbad3f399739edc73bca0956a0b67b4600ce67bbefb48",
+      "source_archive_member": "report/iv/IV_SHORT_STATUS.json",
+      "source_bytes": 3945,
+      "source_relative_path": "report/iv/IV_SHORT_STATUS.json",
+      "source_sha256": "5b5489a6f203648331b1e7596c75b7933db4669d003a88b6cc57ad95e3170ebf",
+      "substitutions": [
+        {
+          "json_pointer": "/primary_frame_report",
+          "public_span_utf8_end": 3711,
+          "public_span_utf8_start": 3683,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "report/iv/PRIMARY_FRAME.json",
+          "source_span_sha256": "4a912d00ab00835a967ec2da490d49ed9b963b83ce0a072d9811ac02c8bc248c",
+          "source_span_utf8_end": 3817,
+          "source_span_utf8_start": 3683
+        }
+      ],
+      "transformation": "privacy_path_substitution"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 0,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 3,
+        "primitive_fields": 14,
+        "string_fields": 11
+      },
+      "public_bytes": 816,
+      "public_path": "results/research_updates_20261206/report/iv/PRIMARY_FRAME.json",
+      "public_sha256": "d4e823562f08f25528d4dec417574f41678b0ec5bfca4e5c4f07a6415f106ea6",
+      "source_archive_member": "report/iv/PRIMARY_FRAME.json",
+      "source_bytes": 1046,
+      "source_relative_path": "report/iv/PRIMARY_FRAME.json",
+      "source_sha256": "fa52e90d04be7d13628a32c09e7c027ee53558c4fb8b4d7960eceda21648d70c",
+      "substitutions": [
+        {
+          "json_pointer": "/scores",
+          "public_span_utf8_end": 558,
+          "public_span_utf8_start": 516,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "PRIVATE_INPUTS/primary_main/scores.parquet",
+          "source_span_sha256": "60c186fccb75dd131296e4536c22c7a178d7a20650ce02686765671c9556290c",
+          "source_span_utf8_end": 673,
+          "source_span_utf8_start": 516
+        },
+        {
+          "json_pointer": "/source",
+          "public_span_utf8_end": 703,
+          "public_span_utf8_start": 661,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "PRIVATE_INPUTS/primary_main/source.parquet",
+          "source_span_sha256": "102a29cc8b51c5cf1e6538e60bd0a267768f6d96effbe7a2c529bc14bd9659fa",
+          "source_span_utf8_end": 933,
+          "source_span_utf8_start": 776
+        }
+      ],
+      "transformation": "privacy_path_substitution"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 12,
+        "format": "JSON",
+        "null_fields": 4,
+        "numeric_fields": 60,
+        "primitive_fields": 207,
+        "string_fields": 131
+      },
+      "public_bytes": 7851,
+      "public_path": "results/research_updates_20261206/report/iv/PRIMARY_REPLAY.json",
+      "public_sha256": "f4a3e7a3c1ac4ce632843f8a5591d6171273ca675be364411f84608a133882ff",
+      "source_archive_member": "report/iv/PRIMARY_REPLAY.json",
+      "source_bytes": 8081,
+      "source_relative_path": "report/iv/PRIMARY_REPLAY.json",
+      "source_sha256": "b1c21d669aeb101ace2d0cdfd07c2db4e3fccff25fefe6c3e5baa5afcd4ae4e4",
+      "substitutions": [
+        {
+          "json_pointer": "/scores",
+          "public_span_utf8_end": 7593,
+          "public_span_utf8_start": 7551,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "PRIVATE_INPUTS/primary_main/scores.parquet",
+          "source_span_sha256": "60c186fccb75dd131296e4536c22c7a178d7a20650ce02686765671c9556290c",
+          "source_span_utf8_end": 7708,
+          "source_span_utf8_start": 7551
+        },
+        {
+          "json_pointer": "/source",
+          "public_span_utf8_end": 7738,
+          "public_span_utf8_start": 7696,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "PRIVATE_INPUTS/primary_main/source.parquet",
+          "source_span_sha256": "102a29cc8b51c5cf1e6538e60bd0a267768f6d96effbe7a2c529bc14bd9659fa",
+          "source_span_utf8_end": 7968,
+          "source_span_utf8_start": 7811
+        }
+      ],
+      "transformation": "privacy_path_substitution"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "term",
+          "outcome",
+          "units",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported",
+          "events",
+          "mean_pp",
+          "wald_F",
+          "checkpoint_origin"
+        ],
+        "data_rows": 8,
+        "format": "CSV",
+        "total_cells": 240
+      },
+      "public_bytes": 7938,
+      "public_path": "results/research_updates_20261206/report/iv/RUN4_ENVIRONMENT_COMPARISON.csv",
+      "public_sha256": "568fbad56acb5d20ac35f3d08a54e2e83aae10a39694e1c602ccfb7aa72eec9b",
+      "source_archive_member": "report/iv/RUN4_ENVIRONMENT_COMPARISON.csv",
+      "source_bytes": 7938,
+      "source_relative_path": "report/iv/RUN4_ENVIRONMENT_COMPARISON.csv",
+      "source_sha256": "568fbad56acb5d20ac35f3d08a54e2e83aae10a39694e1c602ccfb7aa72eec9b",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "contrast",
+          "term",
+          "units",
+          "left_n",
+          "right_n",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported"
+        ],
+        "data_rows": 3,
+        "format": "CSV",
+        "total_cells": 33
+      },
+      "public_bytes": 769,
+      "public_path": "results/research_updates_20261206/report/iv/RUN4_ENVIRONMENT_CONTRASTS.csv",
+      "public_sha256": "9ff294729b67921a93232a178564fdbc311fc3e5cdc36041d7cd6dfd8e315475",
+      "source_archive_member": "report/iv/RUN4_ENVIRONMENT_CONTRASTS.csv",
+      "source_bytes": 769,
+      "source_relative_path": "report/iv/RUN4_ENVIRONMENT_CONTRASTS.csv",
+      "source_sha256": "9ff294729b67921a93232a178564fdbc311fc3e5cdc36041d7cd6dfd8e315475",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "term",
+          "outcome",
+          "units",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported",
+          "events",
+          "mean_pp",
+          "wald_F",
+          "checkpoint_origin"
+        ],
+        "data_rows": 8,
+        "format": "CSV",
+        "total_cells": 240
+      },
+      "public_bytes": 8514,
+      "public_path": "results/research_updates_20261206/report/iv/RUN5_EARLIER_SCORE.csv",
+      "public_sha256": "341beddacc4163ae166d1dda6d50d613eced746cc920300a71b610b00a2aefcc",
+      "source_archive_member": "report/iv/RUN5_EARLIER_SCORE.csv",
+      "source_bytes": 8514,
+      "source_relative_path": "report/iv/RUN5_EARLIER_SCORE.csv",
+      "source_sha256": "341beddacc4163ae166d1dda6d50d613eced746cc920300a71b610b00a2aefcc",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "contrast",
+          "term",
+          "units",
+          "left_n",
+          "right_n",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported"
+        ],
+        "data_rows": 3,
+        "format": "CSV",
+        "total_cells": 33
+      },
+      "public_bytes": 693,
+      "public_path": "results/research_updates_20261206/report/iv/RUN5_EARLIER_SCORE_CONTRASTS.csv",
+      "public_sha256": "a15bc83d62ce636d1c7e33694f9016a32ae86fc691be20fc2944382900b02522",
+      "source_archive_member": "report/iv/RUN5_EARLIER_SCORE_CONTRASTS.csv",
+      "source_bytes": 693,
+      "source_relative_path": "report/iv/RUN5_EARLIER_SCORE_CONTRASTS.csv",
+      "source_sha256": "a15bc83d62ce636d1c7e33694f9016a32ae86fc691be20fc2944382900b02522",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "term",
+          "outcome",
+          "units",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported",
+          "events",
+          "mean_pp",
+          "wald_F",
+          "checkpoint_origin"
+        ],
+        "data_rows": 4,
+        "format": "CSV",
+        "total_cells": 120
+      },
+      "public_bytes": 4445,
+      "public_path": "results/research_updates_20261206/report/iv/RUN6_MATERIAL_LT4.csv",
+      "public_sha256": "55de3e78c17fb48c05bb7bf63a0611e27fed1a512de9643bd48d1a94fcc1a3c4",
+      "source_archive_member": "report/iv/RUN6_MATERIAL_LT4.csv",
+      "source_bytes": 4445,
+      "source_relative_path": "report/iv/RUN6_MATERIAL_LT4.csv",
+      "source_sha256": "55de3e78c17fb48c05bb7bf63a0611e27fed1a512de9643bd48d1a94fcc1a3c4",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "family",
+          "subgroup",
+          "n",
+          "receipts",
+          "status"
+        ],
+        "data_rows": 35,
+        "format": "CSV",
+        "total_cells": 175
+      },
+      "public_bytes": 1597,
+      "public_path": "results/research_updates_20261206/report/iv/RUN7_SUBGROUP_COUNTS.csv",
+      "public_sha256": "430ae2d318737afe617beb89d92b36f66bcd3d5a997fe0fb2bed3b1db62e2e22",
+      "source_archive_member": "report/iv/RUN7_SUBGROUP_COUNTS.csv",
+      "source_bytes": 1597,
+      "source_relative_path": "report/iv/RUN7_SUBGROUP_COUNTS.csv",
+      "source_sha256": "430ae2d318737afe617beb89d92b36f66bcd3d5a997fe0fb2bed3b1db62e2e22",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "term",
+          "outcome",
+          "units",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported",
+          "events",
+          "mean_pp",
+          "wald_F",
+          "family",
+          "subgroup",
+          "raw_first_stage_pp",
+          "raw_minus_adjusted_pp",
+          "checkpoint_origin"
+        ],
+        "data_rows": 31,
+        "format": "CSV",
+        "total_cells": 1054
+      },
+      "public_bytes": 34143,
+      "public_path": "results/research_updates_20261206/report/iv/RUN7_SUBGROUP_FIRST_STAGES.csv",
+      "public_sha256": "0e8f9c24dd5ee3841364313663d216354cbbdc3771f4b279efa94a83b1112d4e",
+      "source_archive_member": "report/iv/RUN7_SUBGROUP_FIRST_STAGES.csv",
+      "source_bytes": 34143,
+      "source_relative_path": "report/iv/RUN7_SUBGROUP_FIRST_STAGES.csv",
+      "source_sha256": "0e8f9c24dd5ee3841364313663d216354cbbdc3771f4b279efa94a83b1112d4e",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 4,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 2,
+        "primitive_fields": 6,
+        "string_fields": 0
+      },
+      "public_bytes": 202,
+      "public_path": "results/research_updates_20261206/report/iv/RUN7_SUMMARY.json",
+      "public_sha256": "ae3aedaa7d987a01e39fb68067915b4cc5f8fceda5eb142fb7c2ba13b0e7e9db",
+      "source_archive_member": "report/iv/RUN7_SUMMARY.json",
+      "source_bytes": 202,
+      "source_relative_path": "report/iv/RUN7_SUMMARY.json",
+      "source_sha256": "ae3aedaa7d987a01e39fb68067915b4cc5f8fceda5eb142fb7c2ba13b0e7e9db",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "contrast",
+          "term",
+          "units",
+          "left_n",
+          "right_n",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported"
+        ],
+        "data_rows": 3,
+        "format": "CSV",
+        "total_cells": 33
+      },
+      "public_bytes": 713,
+      "public_path": "results/research_updates_20261206/report/iv/RUN8_EVER_PRIOR_CONTRASTS.csv",
+      "public_sha256": "d32748c92be214398d00530de8ad8ce25af8aa119ab52fbd5b046ce61ab6aecb",
+      "source_archive_member": "report/iv/RUN8_EVER_PRIOR_CONTRASTS.csv",
+      "source_bytes": 713,
+      "source_relative_path": "report/iv/RUN8_EVER_PRIOR_CONTRASTS.csv",
+      "source_sha256": "d32748c92be214398d00530de8ad8ce25af8aa119ab52fbd5b046ce61ab6aecb",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "term",
+          "outcome",
+          "units",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported",
+          "events",
+          "mean_pp",
+          "group_definition",
+          "later_concession_rate_percent",
+          "later_concessions",
+          "first_stage",
+          "first_stage_standard_error"
+        ],
+        "data_rows": 2,
+        "format": "CSV",
+        "total_cells": 66
+      },
+      "public_bytes": 2604,
+      "public_path": "results/research_updates_20261206/report/iv/RUN8_EVER_PRIOR_EXPERIENCE.csv",
+      "public_sha256": "947d776b0b6612eff730ac4ddfc1f9b2f16f0aa548bbfec00542690eada80c4f",
+      "source_archive_member": "report/iv/RUN8_EVER_PRIOR_EXPERIENCE.csv",
+      "source_bytes": 2604,
+      "source_relative_path": "report/iv/RUN8_EVER_PRIOR_EXPERIENCE.csv",
+      "source_sha256": "947d776b0b6612eff730ac4ddfc1f9b2f16f0aa548bbfec00542690eada80c4f",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 3,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 0,
+        "primitive_fields": 7,
+        "string_fields": 4
+      },
+      "public_bytes": 382,
+      "public_path": "results/research_updates_20261206/report/iv/RUN9_DEFINITION.json",
+      "public_sha256": "bce865136371ae99d4be18e52735ee00044516cb74d00663547ae0894d8f7015",
+      "source_archive_member": "report/iv/RUN9_DEFINITION.json",
+      "source_bytes": 382,
+      "source_relative_path": "report/iv/RUN9_DEFINITION.json",
+      "source_sha256": "bce865136371ae99d4be18e52735ee00044516cb74d00663547ae0894d8f7015",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "contrast",
+          "term",
+          "units",
+          "left_n",
+          "right_n",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported"
+        ],
+        "data_rows": 3,
+        "format": "CSV",
+        "total_cells": 33
+      },
+      "public_bytes": 707,
+      "public_path": "results/research_updates_20261206/report/iv/RUN9_POSITION_CONTRASTS.csv",
+      "public_sha256": "f39628a503f34e897a2526fc122b5e1b314d825265fd2992377c365da87c5277",
+      "source_archive_member": "report/iv/RUN9_POSITION_CONTRASTS.csv",
+      "source_bytes": 707,
+      "source_relative_path": "report/iv/RUN9_POSITION_CONTRASTS.csv",
+      "source_sha256": "f39628a503f34e897a2526fc122b5e1b314d825265fd2992377c365da87c5277",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "columns": [
+          "sample",
+          "n",
+          "recipients",
+          "control_level",
+          "controls",
+          "history",
+          "balance_without_recipient_history_controls",
+          "row_set_sha256",
+          "score_sd",
+          "covariance",
+          "fixed_effects",
+          "recipient_fe",
+          "clock_hour",
+          "minimum",
+          "control_rank",
+          "native_residual_score_sd",
+          "absorb_iterations",
+          "term",
+          "outcome",
+          "units",
+          "coefficient",
+          "standard_error",
+          "p_value",
+          "ci95_low",
+          "ci95_high",
+          "supported",
+          "events",
+          "mean_pp",
+          "group_definition",
+          "later_concession_rate_percent",
+          "later_concessions",
+          "first_stage",
+          "first_stage_standard_error"
+        ],
+        "data_rows": 2,
+        "format": "CSV",
+        "total_cells": 66
+      },
+      "public_bytes": 2557,
+      "public_path": "results/research_updates_20261206/report/iv/RUN9_POSITION_GROUPS.csv",
+      "public_sha256": "2570d24144e34c0ec4d8cdd7bbb13ac4d290ada9e1a1811d6300ba626e1fd522",
+      "source_archive_member": "report/iv/RUN9_POSITION_GROUPS.csv",
+      "source_bytes": 2557,
+      "source_relative_path": "report/iv/RUN9_POSITION_GROUPS.csv",
+      "source_sha256": "2570d24144e34c0ec4d8cdd7bbb13ac4d290ada9e1a1811d6300ba626e1fd522",
+      "substitutions": [],
+      "transformation": "byte_identical"
+    },
+    {
+      "content_summary": {
+        "boolean_fields": 1,
+        "format": "JSON",
+        "null_fields": 0,
+        "numeric_fields": 9,
+        "primitive_fields": 62,
+        "string_fields": 52
+      },
+      "public_bytes": 4070,
+      "public_path": "results/research_updates_20261206/report/iv/WORKER_RESULT.json",
+      "public_sha256": "928d23de42442ea1295a44ae81813310f368d78c458a371a24fa00eee224d0e0",
+      "source_archive_member": "report/iv/WORKER_RESULT.json",
+      "source_bytes": 4176,
+      "source_relative_path": "report/iv/WORKER_RESULT.json",
+      "source_sha256": "b85251be466969ea4427901c5782f3fa279776ba95cb7a23c5a7d2f15245ef3f",
+      "substitutions": [
+        {
+          "json_pointer": "/summary/primary_frame_report",
+          "public_span_utf8_end": 334,
+          "public_span_utf8_start": 306,
+          "reason": "Private local filesystem location replaced by a logical input label or release-relative report path.",
+          "replacement": "report/iv/PRIMARY_FRAME.json",
+          "source_span_sha256": "4a912d00ab00835a967ec2da490d49ed9b963b83ce0a072d9811ac02c8bc248c",
+          "source_span_utf8_end": 440,
+          "source_span_utf8_start": 306
+        }
+      ],
+      "transformation": "privacy_path_substitution"
+    }
+  ],
+  "privacy_notes": [
+    "All CSV cells and every JSON primitive were inspected by field/schema and string value. Numeric results were preserved exactly.",
+    "Aggregate source/cohort/row-set hashes are retained for reproducibility; these are not account or game records.",
+    "PRIVATE_INPUTS paths are logical labels for unavailable private local inputs, not downloadable files.",
+    "Worker summaries and final statuses are retained as completion evidence; transient PROGRESS and machine timings are omitted."
+  ],
+  "result_root": "results/research_updates_20261206",
+  "schema_version": 1,
+  "scope": "Aggregate reports from the completed repaired short run list, including Run 10 and the strict primary sample. No microdata, account/game rows, original private absolute locations, or separate referee reserve ZIP.",
+  "source_archive_name": "LICHESS_SHORT_RUNLIST_cb48ee47fd1da35d_REPAIR1_COMPLETE.zip",
+  "source_archive_sha256": "1f2bf0d06b4674767632fde6b831a6962a5fdbaf542666d34486b4c0aacf90e3",
+  "source_report_root": "report"
+}

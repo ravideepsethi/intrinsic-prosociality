@@ -1,0 +1,31 @@
+{
+  "cohort": "At least one competitive opportunity in each year and at least four total; includes never-conceders.",
+  "periods": [
+    "2023-11 through 2024-10",
+    "2024-11 through 2025-10"
+  ],
+  "conditioning_cells": "Year by five-bin position category by eight-stage category by speed. Only the three competitive position categories enter E1.",
+  "stage_labels": [
+    "2-4",
+    "5-6",
+    "7-8",
+    "9-10",
+    "11-20",
+    "21-40",
+    "41-80",
+    "81+"
+  ],
+  "original_stage_rule": "The first stage uses ply<=4, exactly as the original producer; current eligible pool games have no 0- or 1-ply observations.",
+  "reference": "All competitive main-panel opportunities, including players outside the returning cohort.",
+  "adjustment": "For each account/cell remove ALL of that account's opportunities and concessions from the reference. Subtract the resulting other-account cell rate from each own outcome, then average residuals by account/year.",
+  "weights": "Primary: equal accounts. Companion: n1+n2 competitive opportunities, matching Table 3A.",
+  "unsupported_cells": "No adjusted result is produced if any cohort account/cell has no other-account reference.",
+  "rate_clipping": false,
+  "game_conditions_adjustment": "Descriptive adjustment; not a causal model or unique identification of stable traits.",
+  "uncertainty": "Requested point correlations only. The old bootstrap SE is not reused for the new adjusted correlation.",
+  "frozen_material_parent": "aa7e95f275c18f43d9ad95af523b9b0d769704ddebf4aea4d3655a2e1b07ef5d",
+  "raw_persistence_parent": "2843954ece49b1447ceb314e1dae06160f3471ce173700efe0ea6ee719b467db",
+  "private_data_rerun": true,
+  "new_engine_work": false,
+  "runtime": "One narrow panel scan and account/cell aggregations; authenticated cell checkpoints are reused. No 1,999-resample bootstrap."
+}

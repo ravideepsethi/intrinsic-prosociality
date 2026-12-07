@@ -1,0 +1,39 @@
+CHECKPOINT REVIEW — 2026-10-14
+Source ZIP: R12_R13_4df83f1178f3_CHECKPOINT.zip
+Verified SHA256: 798d136e6894abc7ca52b0119a69663e1908c5c9fa67d48f917b65f80780a68b
+
+Completed: R13(a), R12 clocks, matched baseline and start-hour rows.
+Incomplete: matched last-move hour and censoring; IV ladder/balance/cutoffs.
+Archive quantiles: November 2023 only, not 24 months. 22 files rejected; June 2025 not found.
+R13(b): no result in this checkpoint; live process state cannot be inferred from this saved snapshot.
+
+POSITION COUNTS (all 41,534,331 opportunities)
+Clearly worse: 22,664,818 opportunities; 106,556 grants; 0.470138% raw grant rate
+Modestly worse: 3,662,090 opportunities; 44,072 grants; 1.203466% raw grant rate
+Roughly equal: 9,244,704 opportunities; 240,825 grants; 2.605005% raw grant rate
+Better: 2,919,470 opportunities; 69,801 grants; 2.390879% raw grant rate
+Clearly better: 3,043,249 opportunities; 108,837 grants; 3.576342% raw grant rate
+
+R13(a), requested small step: E=[50,100] minus [-50,0); R=h(+100)-h(-100).
+Ratios use those unequal step widths exactly as requested; they are not normalized per rating point.
+pooled: E=0.265885 pp, R=0.944076 pp; R/E=3.550692, SE=0.187742
+rating_below1600: E=0.254453 pp, R=0.700624 pp; R/E=2.753456, SE=0.210800
+rating_1600_1999: E=0.261031 pp, R=1.345154 pp; R/E=5.153242, SE=0.454584
+rating_2000plus: E=0.351546 pp, R=1.865873 pp; R/E=5.307614, SE=0.675114
+speed_bullet: E=0.199001 pp, R=1.046730 pp; R/E=5.259937, SE=1.101925
+speed_blitz: E=0.276406 pp, R=1.013898 pp; R/E=3.668144, SE=0.238078
+speed_rapid_classical: E=0.245033 pp, R=0.807030 pp; R/E=3.293557, SE=0.374890
+intensity_low: E=0.069719 pp, R=0.259304 pp; R/E=3.719263, SE=0.604273
+intensity_high: E=1.707215 pp, R=6.770359 pp; R/E=3.965733, SE=0.302299
+intensity_insufficient: E=0.314222 pp, R=0.931786 pp; R/E=2.965379, SE=0.230135
+Equality, rating, small: chi2(2)=32.166280, unadjusted p=1.03557355e-07
+Equality, rating, large: chi2(2)=25.834383, unadjusted p=2.45547165e-06
+Equality, speed, small: chi2(2)=3.014984, unadjusted p=0.221464704
+Equality, speed, large: chi2(2)=2.718134, unadjusted p=0.256900311
+Equality, intensity, small: chi2(2)=7.321708, unadjusted p=0.0257105479
+Equality, intensity, large: chi2(2)=6.772204, unadjusted p=0.033840322
+
+The specified equality test rejects common ratios across rating tiers. This is a result for the supplied regression contrasts, not a general identification of motives.
+
+RECOVERY: use --stages archive-probe matched iv cutoffs. Send the checkpoint containing archive_header_probe.csv once the probe stage completes.
+The local raw PGNs were not available to the code-authoring environment. Their rejected headers cannot be diagnosed from a generic ratedness error alone.
