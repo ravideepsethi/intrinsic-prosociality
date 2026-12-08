@@ -23,7 +23,7 @@ Units in the following table are percentage points unless stated otherwise.
 |---|---|---|
 | 1. Three-region descriptive regression | Adjusted position rates run from 0.567% to 3.555%; clearly-better minus clearly-worse is 2.989 (SE 0.015). | [Position](../../results/research_updates_20261206/report/b/B1_PANEL_A.csv), [stage](../../results/research_updates_20261206/report/b/B1_PANEL_B.csv), [gap](../../results/research_updates_20261206/report/b/B1_PANEL_C.csv), [clocks](../../results/research_updates_20261206/report/b/B1_CLOCKS.csv) |
 | 2. Condition-adjusted persistence | Among the full 665,720-account cohort, equal-account correlation is 0.546758 adjusted versus 0.545773 raw. | [Persistence](../../results/research_updates_20261206/report/e/E1_PERSISTENCE.csv) |
-| 3. Tenure check with full controls | On 462,569 accounts, merited concessions: +0.519255 (HC1 SE 0.039249); unmerited: −0.258168 (0.044288). | [Full-control results](../../results/research_updates_20261206/report/d/D2_FULL_CONTROLS.json) |
+| 3. Tenure check with available controls | On 462,569 accounts, merited concessions: +0.519255 (HC1 SE 0.039249); unmerited: −0.258168 (0.044288). Five profile count fields are missing throughout; full Table 4B control equivalence is not established (see below). | [Stored tenure results](../../results/research_updates_20261206/report/d/D2_FULL_CONTROLS.json) |
 | 4. Opponent-environment controls | IV is 0.321762 (0.056368) with these controls and 0.329847 (0.056353) without them. Both independent eight-trait balance tests reject. | [Environment comparison](../../results/research_updates_20261206/report/iv/RUN4_ENVIRONMENT_COMPARISON.csv), [joint balance tests](../../results/research_updates_20261206/report/iv/IV_BALANCE_JOINT.csv) |
 | 5. Earlier-only score | On the same 8,292,308 supported rows: 0.285680 (0.066865) for earlier-only and 0.286752 (0.060977) for all-time; paired difference 0.001071 (0.029055). | [Estimates](../../results/research_updates_20261206/report/iv/RUN5_EARLIER_SCORE.csv), [paired contrast](../../results/research_updates_20261206/report/iv/RUN5_EARLIER_SCORE_CONTRASTS.csv) |
 | 6. Absolute material difference below four | 8,888,150 exposures; IV 0.303809 (0.057926). This restriction conditions on a post-assignment state. | [Material restriction](../../results/research_updates_20261206/report/iv/RUN6_MATERIAL_LT4.csv) |
@@ -49,10 +49,17 @@ alone. These regressions remain descriptive.
 Persistence adjustment leaves out all observations of the focal account from
 each period × position × stage × speed reference cell. It uses the full
 665,720-account cohort, with no age restriction and no new bootstrap. The tenure
-check uses the original 462,569-account cohort and matching cells, the full
-Table 4B control procedure and baseline account age. Concession histories and
-three opportunity counts use post-365-day opportunities; other behavioral
-controls use the full panel and profile controls use the August snapshot.
+check uses the original 462,569-account cohort and matching cells, applies the
+Table 4B control-building procedure, and adds baseline account age. However,
+`count_all`, `count_win`, `count_loss`, `count_draw` and `count_rated` are missing
+for every account in every matching cell. The stored model drops
+`log1p_count_all`, `log1p_count_rated` and their missingness indicators after
+fixed-effect absorption. It therefore does not establish a tenure check with
+all Table 4B controls available. The required specification comparison and any
+rerun remain pending; see the [December 8 status](../research_updates_20261208/STATUS.md).
+The result values above are unchanged. Concession histories and three
+opportunity counts use post-365-day opportunities; other behavioral controls
+use the full panel and available profile controls use the August snapshot.
 
 ## Receipt: common frame, distinct effective rows and baselines
 

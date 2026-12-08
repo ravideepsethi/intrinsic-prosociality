@@ -5,6 +5,8 @@ in Online Chess*. It does not claim that the manuscript or figures have already
 been updated. Table/appendix numbers refer to the revised run list and may change
 when the planned cuts are applied. The [release index](README.md) gives provenance,
 sample and covariance conventions; the aggregate CSV/JSON files retain precision.
+The [December 8 status](../research_updates_20261208/STATUS.md) identifies pending
+output verification and additional analyses; this map does not certify their completion.
 
 ## Main text and tables
 
@@ -22,7 +24,7 @@ sample and covariance conventions; the aggregate CSV/JSON files retain precision
 | Table 2 Panel C and rating-gap prose | Old lower-region and competitive coefficients | +100 versus −100: 0.984 (0.018) competitive and 0.005 (0.007) clearly worse; difference 0.979 (0.019). Use the returned full table for other contrasts. The clearly-worse near-equality segments form a small U-shape; do not describe exact flatness. |
 | Clock prose | Common-clock or pooled-lower-region coefficients; “log seconds” | Per unit of log(1+seconds), opponent +1.407 (0.016) competitive and −0.178 (0.005) clearly worse; chooser −1.233 (0.014) and +0.191 (0.005). Lower-region relationships are smaller and reversed, not absent. |
 | Section 5.1 game-conditions paragraph / Appendix F.1 | 0.526 adjusted and raw on established-player subsample | Full 665,720-account cohort: 0.547 adjusted versus 0.546 raw; opportunity-weighted 0.619 versus 0.618. Adjustment leaves the entire focal account out of each reference cell. No new SE/bootstrap was computed. |
-| Section 5.2 tenure / Appendix E.3 | +0.605 (0.044), −0.272 (0.045), “smaller control set” | Full-control +0.519 (HC1 SE 0.039), −0.258 (0.044) on the same 462,569 accounts. Original matching cells, full Table 4B control procedure plus baseline age. Report HC1 consistently; keep cell-clustered inference as sensitivity. |
+| Section 5.2 tenure / Appendix E.3 | +0.605 (0.044), −0.272 (0.045), “smaller control set” | With available controls: +0.519 (HC1 SE 0.039), −0.258 (0.044) on the same 462,569 accounts. Original matching cells and baseline age are retained, but `count_all`, `count_win`, `count_loss`, `count_draw` and `count_rated` are missing for all accounts; the stored model drops the all-games/rated-games count terms and their missingness indicators. Do not describe this as a completed full-Table-4B-controls check. Confirm the required fields and rerun if needed, or state the omission. Report HC1 consistently; keep cell-clustered inference as sensitivity. |
 | Section 6.1 / old Table 5 | First competitive non-tournament exposure; 2.112 million rows; old matching/13-control/opponent-clustering description | Begin with the primary frame of 9,736,412 exposures from 1,877,413 recipients. Matching uses 9,495,968 common-support rows in 22,460 cells. Fold the matched row into Table 6 Panel A and describe the CEM cells and weights; it adds no IV regression controls. |
 | Section 6.1 outcome definition | An unrestricted later choice | First later competitive choice against an opponent different from the exposure opponent, within 90 days; complete windows without a choice are zero. “Third player” does not require a stranger never met before. |
 | Section 6.1 interval profile / Table F.3 | Old 1.61 at six hours, 0.50 at 30–90 days; fixed exposure weights | 1.121 (0.292), 0.576 (0.205), 0.709 (0.080), 0.346 (0.052), 0.182 (0.045) over the five intervals. Recompute matching support and weights separately among exposures reaching a choice within each interval. |

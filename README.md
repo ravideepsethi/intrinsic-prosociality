@@ -1,5 +1,7 @@
 # Who Gives up a Free Win?
 
+**December 8 status:** Read the [publication caveats and pending checks](docs/research_updates_20261208/STATUS.md), including the badge-tenure control omission. The December 6 numerical results are preserved; this documentation correction does not complete the pending analyses.
+
 Replication code, aggregate results and documentation for **Who Gives up a Free
 Win? Concessions Among Competitors in Online Chess**, by Ravideep Sethi.
 The paper previously circulated as *The Structure of Intrinsic Prosociality:
@@ -9,7 +11,7 @@ Field Evidence from Online Chess*. The repository name is retained for stable li
 
 Start with the [December release index](docs/research_updates_20261206/README.md).
 It publishes the verified shorter run list: the three-region position/stage
-regression, full-cohort adjusted persistence, full-control badge tenure check,
+regression, full-cohort adjusted persistence, badge tenure check with the available controls,
 primary-sample IV comparisons, primary matched interval profile, three counts,
 and the ordinary-draw placebo frame confirmation. The
 [paper change map](docs/research_updates_20261206/PAPER_CHANGE_MAP.md) identifies
