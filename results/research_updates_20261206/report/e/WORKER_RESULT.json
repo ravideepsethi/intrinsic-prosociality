@@ -1,0 +1,50 @@
+{
+  "status": "COMPLETE",
+  "family": "e",
+  "elapsed_seconds": 19.616929083131254,
+  "summary": {
+    "status": "E1_FULL_COHORT_POINT_ESTIMATES_COMPLETE",
+    "cohort": {
+      "accounts": 665720,
+      "opportunities": 10058104,
+      "concessions": 245534,
+      "prior_conceders": 62563,
+      "no_prior_conceders": 603157
+    },
+    "estimates": [
+      {
+        "weighting": "equal_accounts",
+        "unadjusted": 0.5457730065651524,
+        "adjusted": 0.5467576727330735,
+        "adjusted_minus_unadjusted": 0.0009846661679211444,
+        "accounts": 665720
+      },
+      {
+        "weighting": "total_competitive_opportunities_n1_plus_n2",
+        "unadjusted": 0.618138586800663,
+        "adjusted": 0.6191417680573604,
+        "adjusted_minus_unadjusted": 0.0010031812566974052,
+        "accounts": 665720
+      }
+    ],
+    "main_opportunities": 41513719,
+    "main_concessions": 570422,
+    "reference_competitive_opportunities": 15186844,
+    "reference_competitive_concessions": 419794,
+    "reference_account_cells": 10727860,
+    "point_estimates_only": true,
+    "account_identifiers_in_share_reports": false,
+    "api_requests": 0,
+    "engine_evaluations": 0,
+    "raw_baseline_reproduced": true,
+    "cell_support": {
+      "unsupported_account_cells": 0,
+      "unsupported_opportunities": 0,
+      "affected_cohort_accounts": 0,
+      "policy": "Stop without an adjusted estimate if a cohort account/cell has no other-account reference."
+    },
+    "seconds_this_launch": 15.176966791041195,
+    "aggregation_seconds": 6.086431415984407,
+    "sufficient_statistics_reused": false
+  }
+}

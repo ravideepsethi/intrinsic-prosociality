@@ -1,0 +1,8 @@
+# This release records byte-level SHA-256 hashes. Preserve original line endings.
+/README.md -text
+/.gitattributes -text
+/code/research_updates_20261206/** -text
+/docs/research_updates_20261206/** -text
+/manifests/research_updates_20261206/** -text
+/operations/research_updates_20261206/** -text
+/results/research_updates_20261206/** -text

@@ -1,0 +1,4 @@
+contrast,term,units,left_n,right_n,coefficient,standard_error,p_value,ci95_low,ci95_high,supported
+primary_ever_prior_yes_minus_no,first_stage,percentage points per fixed reference Score A SD,7897558,1838854,0.5648658676869367,0.03341286289629912,4.088540960868915e-64,0.49937785978981575,0.6303538755840576,True
+primary_ever_prior_yes_minus_no,rf_y,percentage points per fixed reference Score A SD,7897558,1838854,0.010296114872458996,0.01012898631935084,0.3093913344018002,-0.009556333513367574,0.030148563258285566,True
+primary_ever_prior_yes_minus_no,iv_y,percentage points per receipt,7897558,1838854,0.12229548337703143,0.1459737285993187,0.40214806612109355,-0.1638077673666577,0.4083987341207206,True

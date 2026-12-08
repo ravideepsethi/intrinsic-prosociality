@@ -1,0 +1,55 @@
+{
+  "ordinary_draw_placebo": {
+    "status": "VERIFIED_PREEXISTING_PRIMARY_FRAME_NO_REBUILD_NEEDED",
+    "new_data_run": false,
+    "source_configuration": "2854da0567adc38694949710ea608055f4d3157aaa92ebc5a9aa0ceb41d52aeb",
+    "frame_definition": "Corrected F frame; first observed pairs; all-time leave-pair-out score support >=5; complete pregame/follow-up 90 days; no receipt spacing. Ordinary draws: draw/stalemate with no winner. Ordinary losses: mate/resign with opposite-color winner.",
+    "history": "90 days immediately before index start; volume uses the same 90 days",
+    "pre_overlap_games": 11432259,
+    "pre_overlap_draws": 983750,
+    "pre_overlap_losses": 10448509,
+    "overlap_games": 11398826,
+    "overlap_draws": 983258,
+    "overlap_losses": 10415568,
+    "existing_estimate_pp": -0.004586450762605193,
+    "existing_se_pp": 0.014339226252235406,
+    "existing_ci95": [
+      -0.03269081778315785,
+      0.02351791625794746
+    ],
+    "ordinary_ending_placebo_games": 21025404,
+    "spaced_ordinary_ending_balance_frame_games": 11410402,
+    "count_similarity_explanation": "These are different populations: ordinary-draw-versus-loss removes ordinary wins and includes generic draw-status games. The ordinary-ending score placebo uses checkmates, resignations and stalemates, without restricting the focal recipient to losses.",
+    "code_evidence": {
+      "path": "closeout/mechanism.py",
+      "sha256": "7993a627b629249f61815398f4f82629cb3a2064f934adfa4ca0836df5b7bc69",
+      "frame_support": "complete90; statuses draw,stalemate,mate,resign; n_A>=5; first_observed_pair;history_window_complete;eligible_main; no spacing predicate",
+      "loss_filter": "q.status IN ('draw','stalemate') OR m.winner<>q.recipient_color",
+      "history_columns": "fair_90,kind_90,disconnect_90,receipt_90,claim_90,pre_games_90d"
+    },
+    "existing_covariance": "Shared account among recipient,index opponent,later-choice opponent; HC1; fixed weights/cells; no date clustering",
+    "covariance_disposition": "This is the existing observational overlap estimator, not a newly rerun primary IV. Its existing covariance must not be labelled shared-player-or-date CR0.",
+    "exact_agreement_exclusion": "Still not identified from generic draw status; unchanged from Nov27 return.",
+    "authenticated_return_files": [
+      {
+        "file": "ORDINARY_FRAME.json",
+        "sha256": "360a9ec32c16a1b049f9b47b1f30da5e0a33e1a806e67a3c0697aec0179355c0",
+        "bytes": 1024,
+        "manifest_match": true
+      },
+      {
+        "file": "ordinary_draw_vs_loss.csv",
+        "sha256": "1a10ed0fe3d35f4e9f712b42e6320f4537c091bfaeaf3b18e503cf4bfff283c7",
+        "bytes": 1650,
+        "manifest_match": true
+      },
+      {
+        "file": "STATUS.json",
+        "sha256": "4ee637544bcce702200c0d649511d1cb6a37a72bd2d079b5446d6925c0be63c3",
+        "bytes": 745,
+        "manifest_match": true
+      }
+    ]
+  },
+  "conclusion": "The existing three ordinary-draw rows use the corrected primary frame; no rerun."
+}

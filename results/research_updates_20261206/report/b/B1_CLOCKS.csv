@@ -1,0 +1,5 @@
+model,panel,contrast,region,unit,status,estimate,se,ci95_low,ci95_high,p_value
+three_regions,clocks,log1p_clock_c,clearly_worse,percentage_points_per_log1p_second,ESTIMATED,0.1911177528150303,0.005465242535419377,0.18040607427883196,0.20182943135122863,6.505494239113467e-268
+three_regions,clocks,log1p_clock_d,clearly_worse,percentage_points_per_log1p_second,ESTIMATED,-0.17827767978263498,0.005248110904925882,-0.18856378814316163,-0.16799157142210833,6.206768950699119e-253
+three_regions,clocks,log1p_clock_c,competitive,percentage_points_per_log1p_second,ESTIMATED,-1.2327517557719707,0.014486988482383936,-1.26114573144189,-1.2043577801020515,0.0
+three_regions,clocks,log1p_clock_d,competitive,percentage_points_per_log1p_second,ESTIMATED,1.4074680433712357,0.015672006889318954,1.376751474302707,1.4381846124397644,0.0

@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Primary-sample companions: authenticate, replay, run, export aggregates only."""
+from pathlib import Path
+import os, sys, argparse, json, hashlib, zipfile, traceback, shutil
+for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS','NUMEXPR_NUM_THREADS','BLIS_NUM_THREADS'):
+    os.environ[k]='1'
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'runtime/code'))
+import bootstrap as b
+import model_kernel as m
+import models
+PARENT='12093d55b7ee9f737696982b8ebaef7b0706c27adc4fb12482a99aabf985d482'
+MATERIAL='aa7e95f275c18f43d9ad95af523b9b0d769704ddebf4aea4d3655a2e1b07ef5d'
+MANIFEST='c1b6aedb3e95d42188163ef2926fa5a14cdac9538f24eb525cca5a26b3f9caec'
+PRIMARY_N=9736412
+PRIMARY_IDS='1d23d176d2e2de730343e6caead2b8d15b440c838c10188c658d830eca8d961d'
+
+def verify_package():
+    for line in (ROOT/'CHECKSUMS.sha256').read_text().splitlines():
+        digest,name=line.split('  ',1);p=(ROOT/name).resolve()
+        b.require(p.is_relative_to(ROOT) and p.is_file() and b.sha(p)==digest,'Package file changed: '+name)
+
+def stage_record(path):
+    path=Path(path); before=b.signature(path)
+    rec=b.read(path.parent/'_DONE.json')
+    b.require(rec.get('config_sha256')==PARENT,'Wrong input producer: '+str(path))
+    matches=[r for r in rec['files'] if r['path']==path.name]
+    b.require(len(matches)==1,'Input not bound by its receipt: '+str(path))
+    r=matches[0]
+    b.require(path.stat().st_size==r['bytes'] and b.sha(path)==r['sha256'],'Input checksum differs: '+str(path))
+    b.require(before==b.signature(path),'Input changed while checked')
+    return dict(path=str(path),sha256=r['sha256'],bytes=r['bytes'],signature=before)
+
+def authenticate(a):
+    parent=a.parent
+    b.require(parent.is_dir(),'Mount the SSD. Completed parent not found: '+str(parent))
+    config=b.read(parent/'config.json')
+    b.require(b.c.key(config)==PARENT and config['material_parent']==MATERIAL,'Wrong completed IV parent')
+    b.require(b.read(parent/'report/STATUS.json')['status']=='BATCH_COMPLETE','Parent run is incomplete')
+    for name in ('model_estimates.csv','STATUS.json','SELECTION.json','EXPOSURE_COUNTS.json'):
+        b.require(b.sha(parent/'report'/name)==b.sha(ROOT/'authority'/name),'Reviewed parent report changed: '+name)
+    frames=b.read(parent/'PRIVATE/FRAMES90.json');files=[]
+    source=Path(frames['source']);scores=Path(frames['scores'])
+    for path in (source,scores):
+        b.require(path.resolve().is_relative_to(parent.resolve()),'Frame outside reviewed parent')
+        with b.heartbeat('Authenticating '+path.name):files.append(stage_record(path))
+    old=b.read(parent/'PRIVATE/AUTHENTICATED.json')['material'];manifest=Path(old['manifest'])
+    b.require(b.sha(manifest)==MANIFEST,'Reviewed material manifest differs')
+    fields=('path','bytes','sha256','rows','month')
+    expected=sorted(b.read(manifest)['datasets']['main'],key=lambda r:r['month'])
+    b.require([{k:r[k] for k in fields} for r in old['records']]==[{k:r[k] for k in fields} for r in expected],'Panel binding differs')
+    panels=[]
+    for r in old['records']:
+        path=Path(r['path']);before=b.signature(path)
+        with b.heartbeat('Authenticating panel '+r['month']):
+            b.require(path.stat().st_size==r['bytes'] and b.sha(path)==r['sha256'],'Panel checksum differs: '+str(path))
+        b.require(before==b.signature(path),'Panel changed while checked')
+        panels.append(dict(r,signature=before));files.append(dict(r,signature=before))
+    b.require(len(panels)==24 and sum(r['rows'] for r in panels)==41513719,'Panel coverage differs')
+    authors=b.read(parent/'PRIVATE/MATERIAL_BOUND.json')['bound']['binding']['author_ids']
+    b.require(len(authors)==2,'Author binding differs')
+    return dict(source=str(source),scores=str(scores),panels=panels,files=files,authors=list(map(int,authors)))
+
+def replay(a,run,conf,source,scores,authors):
+    src,sc=models.sample(a,run,conf,source,scores,'primary_main','q.uniform_keep',legacy=False)
+    ids=m.frozen.col(src,'row_id')
+    b.require(len(ids)==PRIMARY_N and m.frozen.r.design.row_digest(ids)==PRIMARY_IDS,'Primary row identities differ')
+    b.require(m.np.array_equal(ids,m.frozen.col(sc,'row_id')),'Primary score order differs')
+    for field in ('recipient_id','opponent_id'):
+        b.require(not m.np.isin(m.frozen.col(src,field),authors).any(),'Author present in primary frame')
+    job=m.job_for(run,conf,'primary_main',src,sc,legacy=False)
+    with b.heartbeat('Primary coefficient and covariance replay'):m.fit(job)
+    rows=b.read(Path(job['output'])/'result.json')['estimates']
+    expected=b.read(ROOT/'authority/PRIMARY_REFERENCE.json');actual={r['term']:r for r in rows}
+    for ref in expected:
+        row=actual[ref['term']]
+        b.require(row['n']==PRIMARY_N and row['row_set_sha256']==PRIMARY_IDS,'Model changed primary rows')
+        b.require(row['history']=='uniform90_gap0' and row['covariance']=='shared_account_OR_exposure_date_CR0','Primary method mismatch')
+        for field in ('coefficient','standard_error'):
+            b.require(m.np.isclose(float(row[field]),float(ref[field]),rtol=2e-6,atol=2e-7),'Primary replay differs: '+ref['term']+' '+field)
+    b.save(run/'report/PRIMARY_REPLAY.json',dict(status='PASSED',rows=PRIMARY_N,row_set_sha256=PRIMARY_IDS,estimates=rows,score_unit=m.SD))
+    m.export_models(run)
+
+def export(run,a,conf,status):
+    b.save(run/'report/STATUS.json',status)
+    a.result_dir.mkdir(parents=True,exist_ok=True)
+    suffix='COMPLETE' if status['status']=='REQUESTED_ITEMS_COMPLETE' else 'PARTIAL'
+    target=a.result_dir/f'LICHESS_PRIMARY_COMPANIONS_{conf[:16]}_{suffix}.zip'
+    temp=target.with_suffix('.partial')
+    with zipfile.ZipFile(temp,'w',zipfile.ZIP_DEFLATED,6) as z:
+        for f in sorted((run/'report').rglob('*')):
+            if f.is_file() and f.suffix.lower() in ('.json','.csv','.txt','.md'):
+                z.write(f,'report/'+str(f.relative_to(run/'report')))
+        for name in ('README_FIRST.txt','SPECIFICATION.json','VALIDATION.json','CHECKSUMS.sha256'):
+            if (ROOT/name).exists():z.write(ROOT/name,'package/'+name)
+    os.replace(temp,target)
+    Path(str(target)+'.sha256').write_text(b.sha(target)+'  '+target.name+'\n')
+    print('\nRETURN THIS ZIP: '+str(target),flush=True)
+    return target
+
+def main(a):
+    verify_package();b.no_network()
+    import duckdb
+    b.require(duckdb.__version__=='1.3.2','Use bash RUN.command; its launcher selects or creates the pinned environment.')
+    b.require(a.memory_gb>=6,'Use at least --memory-gb 6')
+    b.require(a.workers>=1,'Use at least one worker')
+    os.environ['UNIFORM90_WORKERS']=str(min(10,a.workers))
+    os.environ['UNIFORM90_FE_THREADS']=str(min(4,a.workers))
+    os.environ['UNIFORM90_MEMORY_GIB']=str(a.memory_gb)
+    a.parent=(a.parent or a.project/'derived/replication/mating_material_iv_batch_v100_PRIVATE'/PARENT[:16]).expanduser().resolve()
+    items=set(map(int,a.items.split(','))) if a.items else set(range(1,12 if a.include_optional else 8))
+    b.require(bool(items) and items<=set(range(1,12)),'Items must be from 1 to 11')
+    auth=authenticate(a);a.material_panels=auth['panels']
+    identity=dict(version='1.0.0',parent=PARENT,material=MATERIAL,package=b.sha(ROOT/'CHECKSUMS.sha256'),
+                  inputs=[{k:r[k] for k in ('path','bytes','sha256')} for r in auth['files']],
+                  history='uniform90_gap0',exposures='every eligible exposure',score_unit=m.SD)
+    conf=b.c.key(identity);run=a.project/'derived/replication/primary_companions_v100_PRIVATE'/conf[:16]
+    (run/'report').mkdir(parents=True,exist_ok=True)
+    b.require(shutil.disk_usage(run).free>=40*2**30,'At least 40 GiB free SSD space is required; retained private checkpoints can use more.')
+    b.save(run/'config.json',identity);b.save(run/'PRIVATE/AUTHENTICATED.json',auth)
+    b.save(run/'report/PROVENANCE.json',{k:v for k,v in identity.items() if k!='inputs'})
+    source=Path(auth['source']);scores=Path(auth['scores'])
+    replay(a,run,conf,source,scores,auth['authors'])
+    if a.preflight_only:
+        export(run,a,conf,dict(status='PREFLIGHT_AND_PRIMARY_REPLAY_ONLY',requested=sorted(items)));return 0
+    stages={};errors={}
+    for item in sorted(items):
+        print(f'\nStarting item {item}.',flush=True)
+        try:
+            b.require(shutil.disk_usage(run).free>=20*2**30,'Less than 20 GiB remains on the SSD; stopped before this item.')
+            if item in (1,2,3,4,5,7):from modules_primary import run_items
+            elif item==6:from mechanism_primary import run_items
+            else:from optional_primary import run_items
+            run_items(a,run,conf,source,scores,{item})
+            stages[str(item)]='COMPLETE'
+        except Exception as exc:
+            stages[str(item)]='FAILED';errors[str(item)]={'type':type(exc).__name__,'message':str(exc)}
+            traceback.print_exc()
+        b.save(run/'report/PROGRESS.json',dict(stages=stages,errors=errors))
+    for r in auth['files']:b.require(b.signature(r['path'])==r['signature'],'An input changed during calculation')
+    if (ROOT/'FRAME_AUDIT.json').exists():shutil.copy2(ROOT/'FRAME_AUDIT.json',run/'report/ORDINARY_DRAW_FRAME_AUDIT.json')
+    status=dict(status='REQUESTED_ITEMS_COMPLETE' if not errors else 'PARTIAL',requested=sorted(items),stages=stages,errors=errors,
+                primary_replay='PASSED',private_player_game_rows_exported=False,
+                optional_items_not_requested=sorted(set(range(8,12))-items),
+                interpretation='New estimates require return review. Board heterogeneity and material restriction condition on post-assignment states.')
+    export(run,a,conf,status)
+    return 1 if errors else 0
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--project',type=Path,default=Path('__LOCAL_VOLUME_ROOT__/lichess_kindness'))
+    p.add_argument('--parent',type=Path)
+    p.add_argument('--result-dir',type=Path,default=Path.home()/'Desktop/Lichess_Desktop')
+    p.add_argument('--workers',type=int,default=10);p.add_argument('--memory-gb',type=float,default=8.)
+    p.add_argument('--include-optional',action='store_true');p.add_argument('--items')
+    p.add_argument('--preflight-only',action='store_true')
+    try:sys.exit(main(p.parse_args()))
+    except Exception:traceback.print_exc();sys.exit(1)

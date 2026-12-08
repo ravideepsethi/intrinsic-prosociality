@@ -1,0 +1,49 @@
+R7 1.0.3: R7_AB_COMPLETE_C_AVAILABLE_RECORDS_ONLY
+Completed model checkpoints: 34/34
+OBSERVED swing exits are 0.8800% of S0 (<1%); C4(a) is not estimable under the handoff rule. Missing move rows: 1,715,685.
+Specification order: A (joint balance/calibration), B (same-row ENV), C (exit composition).
+Execution: authenticate -> reproduce or verify pinned production gate -> reuse/extend ENV -> attach cached F50 outcomes -> input preflight -> A/B -> contrasts -> C.
+F50 later outcomes come from the authenticated Phase-050 assembled feature cache; the ordinary-frame outcomes are reconciled exactly.
+All frozen rows are retained. Incomplete-window outcomes remain null; if present in a selected F50 sample, its full-row A1/A3 Y column is explicitly unsupported.
+Original Panel A: 2,682,330 rows, reproduction only. R7 diagnostics: 2,682,329 author-clean rows.
+B1: X0 and X0+ENV use identical ENV-supported rows. XC requires extra competitive support;
+the S0_CSE bridge refits X0, X0+ENV, XC, XC+ENV on exactly those common rows.
+B2 and its F50/O50 analogues: unsupported ENV values = 0 plus an unscaled availability indicator.
+This is a separate control convention. The original histories and rate caches remain missing.
+A3: NH and full-model outer controls are explicitly separated. In-sample and 4-fold predictions are both reported.
+Prediction coefficient uncertainty enters a full first-order shared-account/date sandwich.
+Crossfit training excludes both roles of accounts hashed to the held-out recipient fold; shared-opponent/date dependence remains clustered.
+A3 is observed-history calibration, not an identified bias estimate, selection bound, or test of all unobservables.
+B4 contrasts use joint receipt-minus-ordinary influence functions with shared actual accounts and dates.
+Units use exact inherited reference SDs (not manuscript-rounded values); each row also gives its native residual score SD.
+C material means net own-minus-opponent material change over the last min(4, final ply) plies, including promotions.
+C clocks are the certified last observed clock, not clock at disconnection. Missing moves/clocks are explicit classes.
+C4 excludes OBSERVED swing exits; any retained unknowns are disclosed, with a matched known-move sensitivity.
+C4 is a post-assignment influence check. Observed exit classes do not identify marginal entrants.
+A null crude swing proxy does not rule out broader opening or connection-related selection.
+All intervals are nominal; generated scores fixed; no headline model is promoted; causal_identification_certified=false.
+No network/API/Stockfish work. Private rows, account IDs, moves and influence files are not in this report ZIP.
+
+Environment support counts:
+{"n": 2563608, "reason": "supported", "row_set_sha256": "e39121f5279679416f851dda49a675e52018cb01283186247ffb3eca76d2c512", "sample": "S0", "share": 0.9557395830265415}
+{"n": 99006, "reason": "incomplete_window", "row_set_sha256": "46b8df426db50f690069e29bc450ffa6b3196b2c8ab5ddd1726ffb96aff60d36", "sample": "S0", "share": 0.036910461021000776}
+{"n": 19715, "reason": "complete_zero_other_opponent_denominator", "row_set_sha256": "0c538078e0d78a909d84235f3ec5ab5b36cf2667cc9a60bce047ed6a4106b69f", "sample": "S0", "share": 0.007349955952457733}
+{"n": 0, "reason": "missing_or_invalid_history", "row_set_sha256": null, "sample": "S0", "share": 0.0}
+{"n": 1914886, "reason": "competitive_supported", "sample": "S0"}
+{"n": 1860351, "reason": "competitive_and_environment_supported", "sample": "S0"}
+{"n": 7073425, "reason": "supported", "row_set_sha256": "946cd3fd91e9366e469079ed523636fc524f9afa44ca19197e3a16b226f8831c", "sample": "F50", "share": 0.9595393890788649}
+{"n": 254326, "reason": "incomplete_window", "row_set_sha256": "a64599379ab3ce352460f0d3c617bf53e302a5c11c0ac5490f684aad7ede4306", "sample": "F50", "share": 0.03450037494804446}
+{"n": 43937, "reason": "complete_zero_other_opponent_denominator", "row_set_sha256": "2cf82c1c1547b29aa17ef325216c53dd2c77d5ce3aa3d8debf99de060ba97d10", "sample": "F50", "share": 0.00596023597309056}
+{"n": 0, "reason": "missing_or_invalid_history", "row_set_sha256": null, "sample": "F50", "share": 0.0}
+{"n": 4695599, "reason": "competitive_supported", "sample": "F50"}
+{"n": 4583366, "reason": "competitive_and_environment_supported", "sample": "F50"}
+{"n": 4566440, "reason": "supported", "row_set_sha256": "b94619d240a391289d2b27b3dc8c2acfe1222e8fd7af8889aa8dbfd62de47012", "sample": "O50", "share": 0.9585127397913851}
+{"n": 168467, "reason": "incomplete_window", "row_set_sha256": "99894dc890f203e6dedd738646abe49293cb68968b01fe77c996ce7569242c0d", "sample": "O50", "share": 0.03536184987308172}
+{"n": 29182, "reason": "complete_zero_other_opponent_denominator", "row_set_sha256": "500145a25bbe92c34ba9bb6df5b744efed5856623c6c5d27da9e66c8d429ad91", "sample": "O50", "share": 0.0061254103355331945}
+{"n": 0, "reason": "missing_or_invalid_history", "row_set_sha256": null, "sample": "O50", "share": 0.0}
+{"n": 3137850, "reason": "competitive_supported", "sample": "O50"}
+{"n": 3059736, "reason": "competitive_and_environment_supported", "sample": "O50"}
+
+Move coverage:
+{"clock_missing_rows": 0, "complete_recorded_move_coverage": false, "missing_move_rows": 58854, "moves_available": 7457, "relevant_rows": 66311, "sample": "F50", "swing_rows": 202, "swing_share": 0.0030462517531028035}
+{"clock_missing_rows": 0, "complete_recorded_move_coverage": false, "missing_move_rows": 1715685, "moves_available": 966644, "relevant_rows": 2682329, "sample": "S0", "swing_rows": 23604, "swing_share": 0.008799815384317136}

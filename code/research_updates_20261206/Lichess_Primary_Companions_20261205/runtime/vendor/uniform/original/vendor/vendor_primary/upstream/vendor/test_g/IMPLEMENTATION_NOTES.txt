@@ -1,0 +1,103 @@
+IMPLEMENTATION CONTRACT — FROZEN BEFORE EMPIRICAL RESULTS
+
+1. Loss and units. The exact quadratic shortcut uses unbounded LPM squared
+   loss on 0/1 grant. Log loss alone clips fitted probabilities to
+   [0.0005, 0.9995]. Effect tables multiply coefficients by 100 for pp.
+
+2. Feature maps. Evaluation uses the shared natural cubic spline, bounded at
+   +/-1500 cp, with all specified interior knots. Mean-rating boundaries are
+   fixed at 0 and 4000; exterior tails are linear. Mate covariates are separate
+   indicators. UCI/python-chess mate distances are moves; the legacy column's
+   name includes "ply" but its UCI value is not multiplied or halved. Terminal
+   Mate(0) retains its side and is placed in the near-mate indicator.
+
+3. Index knots. Percentiles are of clipped logits on temporal training rows
+   only. The probabilities are clipped at [1e-6,1-1e-6] for feature construction.
+   Point-estimate knots remain fixed through all primary bootstrap draws.
+   Expected score uses its own point-estimate training knots and encompassing
+   model. No reconstructed draw payoff appears as a regressor.
+
+4. Ending rule. Independent deterministic game splits select and validate the
+   PGN rule. Selection maximizes development precision, with ties decided by
+   the confidence lower bound and coverage. Both development and validation
+   require a 95% Clopper-Pearson lower bound of at least .99 and at least 500
+   classified cases within speed. Unrepresented PGN signatures are unresolved.
+   This supports transport on the recorded features, not an untestable guarantee
+   that uncached games match cached games. The known-status-only sensitivity
+   is always attempted. Pool status is also validated before using an uncached
+   non-tournament Event tag as a proxy. PGN Termination is never API status.
+
+5. Sampling. The independent-priority cascade is algebraically equivalent to
+   filling quotas from highest bin downward, with uniform sampling from unused
+   games at each bin. Only retained game payloads are stored, compressed, in
+   a private SQLite reservoir. A sampled position must have observed clocks;
+   missing clocks are reported and achieved-quota weights are applied. This
+   corrects quota shortfall, not arbitrary selection from missing clocks.
+
+6. Counterfactuals. The +100 displayed-gap intervention holds the chooser's
+   rating fixed, raises the opponent's rating, and therefore raises mean rating
+   by 50. Every derived feature is rebuilt. Clock doubling is literal doubling
+   of the observed chooser clock. Context exchange rates use equal clocks at
+   the cell median of the average of both observed clocks, with the opponent
+   to move. A merged speed cell mixes separate ultra/bullet model predictions
+   using observed opportunity shares. A year-specific model similarly mixes
+   year predictions for pooled context reporting, while scoring each actual
+   opportunity with its own year's model.
+
+7. FE and covariance. Chooser histories occupy one physical file per hash
+   bucket. Row counts and identity/chronology/response hashes must agree before
+   estimation. Holdouts preserve temporal order, breaking time ties with archive
+   ordinal and game ID. Test FE are computed from training means only. Chooser
+   CR1 covariance uses G/(G-1). Block resampling uses fixed P1-group strata,
+   including an explicit insufficient-support stratum. Duplicated blocks repeat
+   whole chooser histories and their already-fixed train/test split.
+
+8. Numerical checks. Null columns are explicitly zeroed before scaled linear
+   algebra so absent missingness indicators cannot acquire arbitrary large
+   coefficients through roundoff. Direct and accumulated FE coefficients must
+   agree to 1e-8. A fixed-G1, manageable account subsample compares block and
+   exact account-bootstrap SEs under three block seeds; ratios must lie in
+   [0.80,1.25]. This validates an approximation locally, not its exactness.
+   The G1 MNL is unpenalized; whitening is only a fixed reparameterization.
+
+9. Uncertainty. Each G1 draw refits outcomes and recomputes scores, block
+   matrices and contrasts. Ten independent block draws are paired with it.
+   Monte Carlo endpoint uncertainty resamples these G1 families. Log loss is
+   evaluated for the first 100 combined replicates, as in the handoff.
+   First-batch exchange variances set fixed inverse-variance weights. Invalid
+   roots and nonpositive ratio denominators are retained as unresolved values;
+   conservative percentile bounds may be infinite. No conditional-on-success
+   interval is substituted. Outcome-model sensitivities share main-sample game
+   bootstrap weights so their exchange-rate shifts retain paired uncertainty.
+
+10. Interpretation. Sufficiency requires a demonstrably positive encompassing
+    gain and the ratio-free D10/D25 rules. Numerical/simulation uncertainty can
+    leave a classification unresolved. WLS context tracking is descriptive.
+    The requested secondary slope/reliability correction uses weighted cross-cell
+    Xw variance minus its centered error variance, including cross-cell error
+    covariance estimated from G1 families. That variance is treated as known
+    within the correction's bootstrap. Its validity still requires classical
+    EIV assumptions; correlated Xr/Xw errors are not removed. The corrected
+    slope and CI are reported without an automatic tracking equivalence claim.
+    The sampling-reliability diagnostic is not misspecification or a bias-sign
+    theorem. All equivalence claims use the prespecified margins.
+
+11. Late stage and groups. Observed-versus-MR stage rates use held-out rows;
+    an in-sample equality induced by stage FE is not evidence of explanation.
+    Stage coefficients are also reported on the roughly-equal sample with
+    41–80 as the reference. Group gains evaluate each group's test rows using
+    the pooled group-spline fit. Proportional response is the average derivative
+    per 0.10 increase in the index, divided by that group's grant base.
+
+12. G3. Arena fits use a profiled chooser-FE logistic model with venue, index,
+    venue-by-index and the frozen baseline controls. Pure-outcome chooser
+    histories carry no identifying FE-logit slope information and their
+    identifying sample count is reported. The expected negative pool slope
+    supplies the denominator orientation. Replay effects are per 100 cp; the
+    effect-size margin is recomputed in each bootstrap draw on the same sample.
+
+13. Scope. A–F and R9 results are not re-estimated or replaced. Author accounts
+    are excluded wherever behavioral rows or G1 training games are selected.
+    Missing optional inputs and failed sensitivity calibrations are explicit
+    not-run results. Existing empirical gates cannot be replaced by synthetic
+    tests. No positive scientific result, CI or classification is pre-filled.

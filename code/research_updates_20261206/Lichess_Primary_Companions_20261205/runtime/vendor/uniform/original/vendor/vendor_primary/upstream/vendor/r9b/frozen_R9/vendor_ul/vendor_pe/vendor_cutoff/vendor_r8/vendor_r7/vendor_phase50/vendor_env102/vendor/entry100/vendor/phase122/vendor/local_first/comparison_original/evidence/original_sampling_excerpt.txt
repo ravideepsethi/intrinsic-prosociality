@@ -1,0 +1,111 @@
+def gid_keys(ids):
+    """Collision-free encoding of case-sensitive eight-character IDs; not a hash."""
+    if any(not isinstance(g,str) or GID.fullmatch(g) is None for g in ids): raise ValueError('Invalid game ID')
+    return np.array(ids,dtype='S8').view('<u8').reshape(-1)
+
+
+def sample_mask(ids,modulus=1024):
+    if modulus<2 or modulus&(modulus-1): raise ValueError('Sampling modulus must be a power of two >=2')
+    return (num.user_hash(gid_keys(ids)^SEED)&np.uint64(modulus-1))==0
+
+
+def sample_schema():
+    pa,_=deps()
+    return pa.schema([('game_id',pa.string()),('utc_ms',pa.int64()),('archive_ordinal',pa.int64()),
+       ('white_id',pa.int64()),('black_id',pa.int64()),('recipient_id',pa.int64()),('opponent_id',pa.int64()),
+       ('recipient_color',pa.string()),('month',pa.string()),('speed_partition',pa.string())])
+
+
+def chronology_jobs(args,private):
+    p=args.project_root/'output/dynamic_prosociality_a3_chronology_gate_v100/20260821T234626Z/chronology_input_manifest.tsv'
+    t0.hashcheck(p,CHRON_SHA)
+    rows=list(csv.DictReader(p.open(),delimiter='\t'))
+    if len(rows)!=852 or sum(int(x['rows']) for x in rows)!=7763847245:
+        raise RuntimeError('Canonical chronology manifest count changed')
+    jobs=[]; pa,pq=deps()
+    for r in rows:
+        path=Path(r['path']); pieces=path.parts
+        m=next((s.split('=',1)[1] for s in pieces if s.startswith('month=')),None)
+        speed=next((s.split('=',1)[1] for s in pieces if s.startswith('speed=')),None)
+        if m not in SAMPLE_MONTHS or speed not in pilot.SPEEDS: continue
+        if not path.is_file() or path.stat().st_size!=int(r['bytes']): raise RuntimeError('Chronology input missing or changed: '+str(path))
+        pf=pq.ParquetFile(path)
+        needed={'game_id','utc_ms','archive_ordinal','white_id','black_id'}
+        if not needed.issubset(pf.schema_arrow.names): raise RuntimeError('Chronology lacks exact sampling fields: '+str(path))
+        if pf.metadata.num_rows!=int(r['rows']): raise RuntimeError('Chronology footer row count changed')
+        fid=f"{int(r['file_index']):04d}"
+        jobs.append({'path':str(path),'out':str(private/'comparison_parts'/fid),'file_id':fid,
+          'month':m,'speed':speed,'rows':int(r['rows']),'signature':sig(path),'config':args.chash,'modulus':args.sample_modulus})
+    if set(x['month'] for x in jobs)!=set(SAMPLE_MONTHS): raise RuntimeError('Comparison sampling does not cover all 21 requested months')
+    js(private/'comparison_chronology_inputs.json',jobs)
+    return jobs
+
+
+def sample_file(job):
+    pa,pq=deps(); path=Path(job['path']); final=Path(job['out'])
+    chk=checked_dir(final,job['config'])
+    if chk:
+        if chk['input_signature']!=sig(path): raise RuntimeError('Chronology changed since completed sample')
+        return chk
+    if sig(path)!=job['signature']: raise RuntimeError('Chronology changed since inventory')
+    tmp=newdir(final); seen=kept=0
+    writer=pq.ParquetWriter(tmp/'sample.parquet',sample_schema(),compression='zstd')
+    try:
+        for batch in pq.ParquetFile(path).iter_batches(columns=['game_id','utc_ms','archive_ordinal','white_id','black_id'],batch_size=262144,use_threads=False):
+            b=pa.Table.from_batches([batch]); ids=b['game_id'].to_pylist(); keep=sample_mask(ids,job['modulus']); seen+=len(ids)
+            ix=np.flatnonzero(keep)
+            if not len(ix): continue
+            t=b.take(pa.array(ix)); g=t['game_id'].to_pylist()
+            st=arr(t,'utc_ms',np.int64); w=arr(t,'white_id',np.int64); bl=arr(t,'black_id',np.int64)
+            if np.any((st<WINDOW_START)|(st>=SAMPLE_END)|(w<=0)|(bl<=0)|(w==bl)):
+                raise RuntimeError('Selected chronology row violates sampling frame; no silent drop')
+            h=num.user_hash(gid_keys(g)^SEED)
+            rw=((h>>np.uint64(32))&np.uint64(1))==0 # independent bit from inclusion bit mask
+            out={'game_id':g,'utc_ms':st,'archive_ordinal':arr(t,'archive_ordinal',np.int64),
+             'white_id':w,'black_id':bl,'recipient_id':np.where(rw,w,bl),'opponent_id':np.where(rw,bl,w),
+             'recipient_color':np.where(rw,'white','black'),'month':[job['month']]*len(t),
+             'speed_partition':[job['speed']]*len(t)}
+            writer.write_table(pa.table(out,schema=sample_schema())); kept+=len(t)
+    finally: writer.close()
+    if seen!=job['rows'] or sig(path)!=job['signature']: raise RuntimeError('Chronology scan failed input invariants')
+    # Source manifest has footer/size authority, not a cryptographic byte hash.
+    # Record a new full digest of selected source files for reproducible future reuse.
+    h=sha(path)
+    if sig(path)!=job['signature']: raise RuntimeError('Chronology changed while fingerprinting')
+    return commitdir(tmp,final,job['config'],{'file_id':job['file_id'],'month':job['month'],
+       'speed':job['speed'],'input_rows':seen,'sample_rows':kept,'input_signature':job['signature'],
+       'input_observed_sha256':h,'input_hash_previously_authenticated':False})
+
+
+def sample_comparison(args,private,public):
+    final=private/'comparison_sample'; chk=checked_dir(final,args.chash)
+    if chk:
+        csvout(public/'comparison_sampling.csv',chk['sampling']); return final/'games.parquet',chk
+    jobs=chronology_jobs(args,private)
+    total=sum(x['signature']['bytes'] for x in jobs)
+    log(f'ALL_GAME_SAMPLE_BEGIN files={len(jobs)} input_GiB={total/1024**3:.1f} modulus={args.sample_modulus}; no result_code read')
+    workers=max(1,min(args.workers,6,int((args.memory_gb-2)//0.8)))
+    results=[]; donebytes=0; start=time.monotonic()
+    with cf.ProcessPoolExecutor(max_workers=workers,mp_context=mp.get_context('spawn')) as ex:
+        futs={ex.submit(sample_file,j):j for j in jobs}; remaining=set(futs)
+        while remaining:
+            done,remaining=cf.wait(remaining,timeout=30,return_when=cf.FIRST_COMPLETED)
+            if not done: log(f'ALL_GAME_SAMPLE_HEARTBEAT completed={len(results)}/{len(jobs)}')
+            for f in done:
+                r=f.result(); results.append(r); donebytes+=futs[f]['signature']['bytes']
+                elapsed=time.monotonic()-start; eta=elapsed*(total-donebytes)/max(donebytes,1)
+                log(f'ALL_GAME_SAMPLE_FILE {len(results)}/{len(jobs)} rows={r["sample_rows"]:,} ETA_min={eta/60:.1f}')
+    tmp=newdir(final); c=sqlcon(args,private/'spill/sample')
+    parts=[Path(j['out'])/'sample.parquet' for j in jobs]
+    q=f'SELECT * FROM read_parquet({plit(parts)},hive_partitioning=false)'
+    n,nd=c.execute(f'SELECT count(*),count(distinct game_id) FROM ({q})').fetchone()
+    if n!=nd: raise RuntimeError('Duplicate game IDs in comparison sample; no automatic deduplication')
+    export_sql(c,q+' ORDER BY game_id',tmp/'games.parquet'); c.close()
+    rows=[{k:r[k] for k in ['file_id','month','speed','input_rows','sample_rows','input_observed_sha256']} for r in sorted(results,key=lambda x:x['file_id'])]
+    chk=commitdir(tmp,final,args.chash,{'sampling':rows,'sample_rows':n,'selected_without_source_or_outcome':True,
+       'one_pseudorandomly_oriented_recipient_per_game':True,'not_one_game_per_recipient':True,
+       'probability':1/args.sample_modulus,'randomization_inference_claimed':False})
+    csvout(public/'comparison_sampling.csv',rows)
+    return final/'games.parquet',chk
+
+

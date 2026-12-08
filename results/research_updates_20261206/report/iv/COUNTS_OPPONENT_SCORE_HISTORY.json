@@ -1,0 +1,16 @@
+{
+  "definition": "Exposure-weighted primary n_A; n_B strictly before game start; n_C strictly after anchor; pair excluded",
+  "donor_link_after_share": 0.5014467554291638,
+  "exposures": 9736412,
+  "links_during_exposure": 73.0,
+  "mean_exposure_after_share": 0.4999207504529526,
+  "mean_other_decisions": 61.926287527684735,
+  "median_exposure_after_share": 0.5,
+  "median_other_decisions": 42.0,
+  "spacing_days": 0,
+  "status": "COMPUTED",
+  "strictly_after_links": 302342231,
+  "strictly_before_links": 300597545,
+  "total_donor_links": 602939849,
+  "warning": "Donor links are reused across exposures and are not counts of unique games"
+}

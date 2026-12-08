@@ -1,0 +1,398 @@
+"""Primary-exposure, third-player interval CEM; exact Table D.10 estimator.
+
+Interval samples condition on reaching a qualifying choice in that interval.
+The same CEM cells are used, but overlap and ATT weights are recomputed within
+that sample. These are descriptive interval associations, not a causal decay.
+"""
+from pathlib import Path
+import csv
+import gc
+import math
+import os
+import numpy as np
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from common_run import require, read, save, sha
+from vendor.interval_primary.cem import cem_scores
+
+DAY = 86400000
+PRIMARY_N = 9736412
+MAIN_N = 41513719
+SHARDS = 16
+INTERVALS = [('hours_0_6', 0, DAY // 4), ('hours_6_24', DAY // 4, DAY),
+             ('days_1_7', DAY, 7 * DAY), ('days_7_30', 7 * DAY, 30 * DAY),
+             ('days_30_90', 30 * DAY, 90 * DAY)]
+VENDOR = Path(__file__).resolve().parent / 'vendor/interval_primary'
+CELL_FIELDS = ['month_code', 'tc_base_s', 'tc_inc_s',
+    'floor((recipient_rating+opponent_rating)/400)',
+    'floor((opponent_rating-recipient_rating)/100)',
+    'CASE WHEN eval_cp<=-1000 THEN 0 WHEN eval_cp<=-300 THEN 1 '
+    'WHEN eval_cp< -100 THEN 2 WHEN eval_cp<=100 THEN 3 '
+    'WHEN eval_cp<=300 THEN 4 WHEN eval_cp<=1000 THEN 5 ELSE 6 END',
+    'sign(draw_payoff)']
+
+
+def moments(person, timestamp):
+    x = np.empty(len(person), dtype=[('person', '<i8'), ('time', '<i8')])
+    x['person'], x['time'] = person, timestamp
+    return x
+
+
+def select_first(h, q, lower_ms, upper_ms):
+    """Frozen ordered search, with a safe jump over same-opponent runs.
+
+    Events must be sorted (j,t,ord,gid). Last-move time lies in (lower,upper];
+    event.start must exceed the ORIGINAL exposure anchor, even in later bands.
+    """
+    n = len(q['row_id'])
+    require(0 <= lower_ms < upper_ms <= 90 * DAY, 'Invalid interval endpoints')
+    out = dict(y=np.zeros(n, bool), reached=np.zeros(n, bool),
+        outcome_gid=np.full(n, '', dtype='U8'), outcome_t=np.full(n, -1, np.int64),
+        outcome_start=np.full(n, -1, np.int64), outcome_opponent=np.full(n, -1, np.int64))
+    if not n or not len(h['j']):
+        return out
+    keys = moments(h['j'], h['t'])
+    at = np.searchsorted(keys, moments(q['recipient_id'], q['anchor_ms'] + lower_ms), 'right')
+    end = np.searchsorted(keys, moments(q['recipient_id'], q['anchor_ms'] + upper_ms), 'right')
+    # Within an account, every adjacent event against the excluded opponent can
+    # be skipped together. Other invalid events advance one row, as frozen code.
+    starts = np.r_[0, np.flatnonzero((h['j'][1:] != h['j'][:-1]) |
+                                     (h['i'][1:] != h['i'][:-1])) + 1]
+    ends = np.r_[starts[1:], len(h['j'])]
+    next_opponent = np.repeat(ends, ends - starts)
+    active = np.flatnonzero(at < end)
+    while len(active):
+        ix = at[active]
+        same = h['i'][ix] == q['opponent_id'][active]
+        valid = (~same) & (h['start'][ix] > q['anchor_ms'][active]) & (h['gid'][ix] != q['game_id'][active])
+        hit, hi = active[valid], ix[valid]
+        out['reached'][hit], out['y'][hit] = True, h['y'][hi]
+        for name, key in [('outcome_gid', 'gid'), ('outcome_t', 't'),
+                          ('outcome_start', 'start'), ('outcome_opponent', 'i')]:
+            out[name][hit] = h[key][hi]
+        pending, pi = active[~valid], ix[~valid]
+        at[pending] = np.where(same[~valid], next_opponent[pi], pi + 1)
+        active = pending[at[pending] < end[pending]]
+    return out
+
+
+def assert_outcome_replay(q, rebuilt):
+    """Require baseline identity, not merely matching aggregate estimates."""
+    checks = ['y', 'reached'] + [k for k in ('outcome_gid', 'outcome_t',
+                  'outcome_start', 'outcome_opponent') if k in q]
+    for key in checks:
+        require(np.array_equal(q[key], rebuilt[key]),
+                'PRIMARY FIRST-CHOICE REPLAY FAILED: ' + key)
+    return dict(rows=len(q['row_id']), compared_fields=checks, passed=True)
+
+
+def matched_summary(d, y, cells):
+    beta, influence, meta = cem_scores(d, y, cells)
+    # Matching cells are dense integer ranks from SQL. Reuse those ranks for
+    # diagnostics without a second O(n log n) factorization of the same sample.
+    g = np.asarray(cells, dtype=np.int64)
+    require(g.min() >= 0 and g.max() <= PRIMARY_N, 'Invalid matching-cell rank')
+    n1, n0 = np.bincount(g, weights=d), np.bincount(g, weights=1 - d)
+    keep = (n1[g] > 0) & (n0[g] > 0)
+    ratio = np.divide(n1, n0, out=np.zeros_like(n1), where=n0 > 0)
+    denom = float(d[keep].sum())
+    mu1 = float(np.sum(d[keep] * y[keep]) / denom)
+    mu0 = float(np.sum((1 - d[keep]) * ratio[g[keep]] * y[keep]) / denom)
+    meta.update(rows=len(d), later_concessions=int(y.sum()),
+                treated_mean_percent=100 * mu1, matched_control_mean_percent=100 * mu0,
+                explicit_weight_cap=False)
+    require(np.isclose(beta, mu1 - mu0, rtol=1e-10, atol=1e-12), 'CEM mean identity failed')
+    return beta, influence, meta
+
+
+def inference(beta, variance):
+    require(np.isfinite(variance) and variance > 0, 'Nonpositive interval CEM variance')
+    se = math.sqrt(float(variance))
+    return dict(coefficient=100 * beta, standard_error=100 * se,
+        ci95_low=100 * (beta - 1.959963984540054 * se),
+        ci95_high=100 * (beta + 1.959963984540054 * se),
+        p_value=math.erfc(abs(beta / se) / math.sqrt(2)), units='percentage points')
+
+
+def covariance(path, columns, root):
+    # Explicit buckets select the same bounded covariance route as Table D.10.
+    from fast_covariance import covariance as frozen_covariance
+    n = pq.ParquetFile(path).metadata.num_rows
+    buckets = min(128, max(8, 2 ** math.ceil(math.log2(max(1, n / 1000000)))))
+    return frozen_covariance(path, columns, root, memory=3., buckets=buckets)
+
+
+def validate_authority(parent):
+    provenance = read(VENDOR / 'PROVENANCE.json')
+    for name, digest in provenance['authority'].items():
+        require(sha(VENDOR / name) == digest, 'Bundled interval authority differs: ' + name)
+        live = Path(parent) / 'report/receipt_kind' / name
+        require(live.is_file() and sha(live) == digest, 'Completed material authority differs: ' + name)
+    receipt = read(VENDOR / 'MATERIAL_REPLAY.json')
+    require(receipt == dict(first_choice_identity_verified=True, passed=True, source_rows=PRIMARY_N),
+            'Wrong certified receipt-kind baseline')
+    with (VENDOR / 'competitive_matched.csv').open(newline='') as f:
+        rows = list(csv.DictReader(f))
+    return next(r for r in rows if r['term'] == 'matched_grant_comp')
+
+
+def primary_frame(args, auth, out):
+    # Fits.primary reuses the immutable original model when available. Interval-
+    # only invocation can therefore establish the same gate without the IV family.
+    from iv_short import Fits, verified_file
+    fits = Fits(args, auth, out / 'PRIVATE/primary_gate')
+    report = getattr(args, 'primary_frame', None)
+    if report:
+        frame = read(report)
+        require(frame.get('status') == 'PASSED' and frame['original_config_sha256'] == fits.old_conf,
+                'Primary handoff has wrong authenticated inputs')
+        require(frame['rows'] == PRIMARY_N and frame['row_set_sha256'] == fits.base.PRIMARY_IDS
+                and frame['history'] == 'uniform90_gap0'
+                and frame['covariance'] == 'shared_account_OR_exposure_date_CR0'
+                and frame['score_unit'] == fits.m.SD, 'Nonprimary frame handoff')
+        for key in ('source', 'scores'):
+            require(verified_file(frame[key], frame['config_sha256'], fits.b)
+                    and sha(frame[key]) == frame[key + '_sha256'], 'Primary handoff checksum differs: ' + key)
+        source, scores = Path(frame['source']), Path(frame['scores'])
+        ids = fits.m.frozen.col(source, 'row_id')
+        require(len(ids) == PRIMARY_N and fits.m.frozen.r.design.row_digest(ids) == fits.base.PRIMARY_IDS,
+                'Primary handoff row identities differ')
+        require(np.array_equal(ids, fits.m.frozen.col(scores, 'row_id')), 'Handoff score order differs')
+        del ids
+    else:
+        fits.primary()
+        source, scores = fits.primary_source, fits.primary_scores
+        frame = read(fits.out / 'report/PRIMARY_FRAME.json')
+    save(out / 'report/PRIMARY_FRAME.json', frame)
+    return fits, source, scores, frame
+
+
+def build_index(args, auth, out, conf, b):
+    """One projection of each monthly main panel; 16 bounded person shards."""
+    folders, totals = [], []
+    require(len(auth['panels']) == 24, 'Expected the 24 authenticated material main panels')
+    authors = ','.join(str(int(x)) for x in auth['authors'])
+    require(bool(authors), 'Missing authenticated author IDs')
+    for k, record in enumerate(auth['panels']):
+        path = Path(record['path'])
+        def build(tmp, path=path, record=record):
+            db = b.connect(tmp, args.memory_gb - 2)
+            try:
+                b.view(db, 'p', path)
+                n, bad = db.execute(f'''SELECT count(*), count(*) FILTER(WHERE
+                    fair_competitive IS DISTINCT FROM (engine_eval_cp_disconnected>=-100)
+                    OR kind_draw IS NULL OR tournament_like_event IS NULL
+                    OR api_last_move_at_ms IS NULL OR utc_ms IS NULL OR archive_ordinal IS NULL
+                    OR api_last_move_at_ms<utc_ms OR chooser_user_id=disconnected_user_id
+                    OR (lower(trim(chooser_username_norm)) IN ('AUTHOR_ACCOUNT_1','AUTHOR_ACCOUNT_2') AND chooser_user_id NOT IN ({authors}))
+                    OR (lower(trim(disconnected_username_norm)) IN ('AUTHOR_ACCOUNT_1','AUTHOR_ACCOUNT_2') AND disconnected_user_id NOT IN ({authors})))
+                    FROM p''').fetchone()
+                require(n == record['rows'] and bad == 0, 'Material event schema/chronology/author audit failed')
+                query = f'''SELECT game_id gid, chooser_user_id::BIGINT j, disconnected_user_id::BIGINT i,
+                    api_last_move_at_ms::BIGINT t, utc_ms::BIGINT AS "start", archive_ordinal::BIGINT ord,
+                    kind_draw::BOOLEAN y, engine_eval_cp_disconnected::DOUBLE eval_cp,
+                    chooser_draw_payoff_v2::DOUBLE draw_payoff FROM p
+                    WHERE fair_competitive AND NOT tournament_like_event
+                    AND chooser_user_id NOT IN ({authors}) AND disconnected_user_id NOT IN ({authors})
+                    AND lower(trim(chooser_username_norm)) NOT IN ('AUTHOR_ACCOUNT_1','AUTHOR_ACCOUNT_2')
+                    AND lower(trim(disconnected_username_norm)) NOT IN ('AUTHOR_ACCOUNT_1','AUTHOR_ACCOUNT_2')'''
+                b.copy(db, query, tmp / 'events.parquet')
+                b.view(db, 'e', tmp / 'events.parquet')
+                for s in range(SHARDS):
+                    b.copy(db, f'SELECT gid,j,i,t,"start",ord,y FROM e WHERE ((j%{SHARDS})+{SHARDS})%{SHARDS}={s} ORDER BY j,t,ord,gid', tmp / f'{s:02}.parquet')
+                b.save(tmp / 'counts.json', dict(main_rows=n, competitive_rows=b.rows(tmp / 'events.parquet')))
+                return dict(rows=n)
+            finally:
+                db.close()
+        with b.heartbeat(f'Primary interval event index {k + 1}/24'):
+            folder, _ = b.stage(out / 'PRIVATE/index' / f'{k:02}', conf, build, [path])
+        folders.append(folder)
+        totals.append(read(folder / 'counts.json'))
+    require(sum(r['main_rows'] for r in totals) == MAIN_N, 'Material main panel count differs')
+    save(out / 'report/EVENT_INDEX.json', dict(main_rows=MAIN_N,
+        competitive_rows=sum(r['competitive_rows'] for r in totals), shards=SHARDS,
+        original_main_panel_count_verified=True))
+    return folders
+
+
+def prepare_matching(args, source, index, out, conf, b, expected_n=PRIMARY_N):
+    event_paths = [p / 'events.parquet' for p in index]
+    def build(tmp):
+        db = b.connect(tmp, args.memory_gb - 2)
+        try:
+            b.view(db, 'q', source)
+            b.view(db, 'e', event_paths)
+            n, distinct, bad = db.execute('''SELECT count(*),count(DISTINCT q.row_id),
+              count(*) FILTER(WHERE q.recipient_id IS DISTINCT FROM e.i OR q.opponent_id IS DISTINCT FROM e.j
+                OR q.received IS DISTINCT FROM e.y OR q.anchor_ms IS DISTINCT FROM e.t
+                OR q.archive_start_ms IS DISTINCT FROM e.start
+                OR NOT coalesce(isfinite(e.eval_cp),false) OR NOT coalesce(isfinite(e.draw_payoff),false))
+              FROM q JOIN e ON q.game_id=e.gid''').fetchone()
+            require(n == distinct == expected_n and bad == 0, 'Primary exposure-to-material bridge failed')
+            db.execute('CREATE VIEW f AS SELECT q.*,e.eval_cp,e.draw_payoff FROM q JOIN e ON q.game_id=e.gid')
+            identities = [k for k in ('outcome_gid', 'outcome_t', 'outcome_start', 'outcome_opponent') if k in b.c.columns(source)]
+            fields = 'row_id,game_id,recipient_id,opponent_id,anchor_ms,archive_start_ms,received,y,reached'
+            fields += ''.join(',' + k for k in identities)
+            b.copy(db, 'SELECT ' + fields + ',archive_start_ms//86400000 AS date,dense_rank() OVER(ORDER BY '
+                   + ','.join(CELL_FIELDS) + ')::BIGINT cell FROM f ORDER BY row_id', tmp / 'matching.parquet')
+            return dict(rows=n, matching_cells=CELL_FIELDS)
+        finally:
+            db.close()
+    folder, _ = b.stage(out / 'PRIVATE/matching', conf, build, [source] + event_paths)
+    return folder / 'matching.parquet'
+
+
+def rebuild_intervals(args, matching, index, out, conf, b):
+    paths, replays = [], []
+    for s in range(SHARDS):
+        events = [p / f'{s:02}.parquet' for p in index]
+        def build(tmp, s=s, events=events):
+            db = b.connect(tmp, args.memory_gb - 2)
+            try:
+                b.view(db, 'q0', matching)
+                db.execute(f'CREATE VIEW q AS SELECT * FROM q0 WHERE ((recipient_id%{SHARDS})+{SHARDS})%{SHARDS}={s}')
+                q = db.execute('SELECT * FROM q ORDER BY row_id').fetchnumpy()
+                b.view(db, 'events', events)
+                h = db.execute('''SELECT e.* FROM events e SEMI JOIN
+                    (SELECT DISTINCT recipient_id FROM q) q ON e.j=q.recipient_id
+                    ORDER BY j,t,ord,gid''').fetchnumpy()
+                require(len(np.unique(h['gid'])) == len(h['gid']), 'Duplicate competitive event IDs')
+                baseline = select_first(h, q, 0, 90 * DAY)
+                gate = assert_outcome_replay(q, baseline)
+                result = dict(row_id=q['row_id'])
+                for name, lo, hi in INTERVALS:
+                    chosen = select_first(h, q, lo, hi)
+                    for key, values in chosen.items():
+                        result[name + '_' + key] = values
+                pq.write_table(pa.table(result), tmp / 'outcomes.parquet', compression='zstd')
+                b.save(tmp / 'replay.json', gate)
+                return dict(rows=len(q['row_id']))
+            finally:
+                db.close()
+        with b.heartbeat(f'Primary interval chronology {s + 1}/{SHARDS}'):
+            folder, _ = b.stage(out / 'PRIVATE/outcomes' / f'{s:02}', conf, build, [matching] + events)
+        paths.append(folder / 'outcomes.parquet')
+        replays.append(read(folder / 'replay.json'))
+    require(sum(r['rows'] for r in replays) == PRIMARY_N, 'Interval chronology coverage differs')
+    save(out / 'report/CHRONOLOGY_REPLAY.json', dict(status='PASSED', rows=PRIMARY_N,
+        first_choice_identity_verified=True, shards=replays))
+    def combine(tmp):
+        db = b.connect(tmp, args.memory_gb - 2)
+        try:
+            b.view(db, 'q', matching)
+            b.view(db, 'o', paths)
+            b.c.assert_coverage(db, 'q', 'o')
+            b.copy(db, 'SELECT q.*,o.* EXCLUDE(row_id) FROM q JOIN o USING(row_id) ORDER BY row_id', tmp / 'frame.parquet')
+            return dict(rows=PRIMARY_N)
+        finally:
+            db.close()
+    folder, _ = b.stage(out / 'PRIVATE/interval_frame', conf, combine, [matching] + paths)
+    return folder / 'frame.parquet'
+
+
+def fit_cem(frame, out, conf, b, authority):
+    def fit_baseline(tmp):
+        table = pq.read_table(frame, columns=['row_id', 'recipient_id', 'opponent_id', 'date', 'received', 'cell', 'y'])
+        arrays = {k: table[k].to_numpy() for k in table.column_names}
+        beta, influence, meta = matched_summary(arrays['received'].astype(float), arrays['y'].astype(float), arrays['cell'])
+        actors = {k: arrays[k] for k in ('row_id', 'recipient_id', 'opponent_id', 'date')}
+        pq.write_table(pa.table(dict(actors, baseline=influence)), tmp / 'influence_PRIVATE.parquet', compression='zstd')
+        del table, arrays, actors, influence
+        gc.collect()
+        V = covariance(tmp / 'influence_PRIVATE.parquet', ['baseline'], out / 'PRIVATE/covariance/baseline')
+        row = dict(term='matched_grant_comp', estimand='CEM ATT association', **meta, **inference(beta, V[0, 0]))
+        for key in ('coefficient', 'standard_error'):
+            require(np.isclose(row[key], float(authority[key]), rtol=2e-7, atol=2e-7), 'TABLE D.10 CEM REPLAY FAILED: ' + key)
+        for key in ('overlap_rows', 'treated_overlap', 'treated_total', 'overlap_cells', 'control_weight_max'):
+            require(row[key] == float(authority[key]), 'TABLE D.10 CEM SUPPORT REPLAY FAILED: ' + key)
+        b.save(tmp / 'result.json', row)
+        return dict(rows=meta['rows'], baseline_reproduced=True)
+    with b.heartbeat('Exact primary Table D.10 CEM and covariance replay'):
+        baseline_dir, _ = b.stage(out / 'PRIVATE/baseline', conf, fit_baseline, [frame, VENDOR / 'competitive_matched.csv'])
+    baseline = read(baseline_dir / 'result.json')
+    b.c.csv_out(out / 'report/PRIMARY_MATCHED_REPLAY.csv', [baseline])
+    save(out / 'report/CEM_REPLAY.json', dict(status='PASSED', exact_D10_CEM=True, rows=PRIMARY_N,
+        reference_coefficient=float(authority['coefficient']), reference_standard_error=float(authority['standard_error'])))
+
+    def fit_intervals(tmp):
+        names = [x[0] for x in INTERVALS]
+        cols = ['row_id', 'recipient_id', 'opponent_id', 'date', 'received', 'cell']
+        cols += [name + '_' + field for name in names for field in ('y', 'reached')]
+        table = pq.read_table(frame, columns=cols)
+        arrays = {k: table[k].to_numpy() for k in cols}
+        actors = {k: arrays[k] for k in ('row_id', 'recipient_id', 'opponent_id', 'date')}
+        d, cells = arrays['received'].astype(float), arrays['cell']
+        points, metadata, influences = [], [], {}
+        for name, lo, hi in INTERVALS:
+            reached = arrays[name + '_reached'].astype(bool)
+            require(reached.any(), 'No reached choices in interval: ' + name)
+            y = arrays[name + '_y'].astype(float)
+            beta, influence, meta = matched_summary(d[reached], y[reached], cells[reached])
+            full = np.zeros(len(d), float)
+            full[reached] = influence
+            influences[name] = full
+            points.append(beta)
+            metadata.append(dict(interval=name, lower_days=lo / DAY, upper_days=hi / DAY,
+                full_exposures=len(d), reached_exposures=int(reached.sum()),
+                reached_recipients=int(len(np.unique(arrays['recipient_id'][reached]))),
+                received_reached=int(d[reached].sum()), claimed_reached=int((1 - d[reached]).sum()),
+                received_reach_percent=100 * float(reached[d == 1].mean()),
+                claimed_reach_percent=100 * float(reached[d == 0].mean()),
+                estimand='CEM ATT association conditional on reaching an interval choice', **meta))
+        pq.write_table(pa.table(dict(actors, **influences)), tmp / 'influence_PRIVATE.parquet', compression='zstd')
+        del table, arrays, actors, d, cells, influences, full, influence
+        gc.collect()
+        V = covariance(tmp / 'influence_PRIVATE.parquet', names, out / 'PRIVATE/covariance/intervals')
+        rows = [dict(meta, **inference(beta, V[k, k])) for k, (meta, beta) in enumerate(zip(metadata, points))]
+        b.save(tmp / 'result.json', dict(estimates=rows, names=names, covariance=V.tolist(),
+            covariance_units='unscaled probability coefficients',
+            covariance_definition='shared_account_OR_exposure_date_CR0'))
+        return dict(rows=PRIMARY_N, interval_models=5)
+    with b.heartbeat('Five primary interval CEM associations and shared-player/date covariance'):
+        folder, _ = b.stage(out / 'PRIVATE/fits', conf, fit_intervals, [frame, baseline_dir / 'result.json'])
+    result = read(folder / 'result.json')
+    b.c.csv_out(out / 'report/RUN10_INTERVAL_PROFILE.csv', result['estimates'])
+    save(out / 'report/RUN10_INTERVAL_COVARIANCE.json', {k: v for k, v in result.items() if k != 'estimates'})
+    return result
+
+
+def run_family(args, auth, out):
+    out = Path(out)
+    (out / 'report').mkdir(parents=True, exist_ok=True)
+    try:
+        authority = validate_authority(args.parent)
+        fits, source, scores, frame_info = primary_frame(args, auth, out)
+        b = fits.b
+        identity = dict(version='primary_interval_CEM_1.0.0', original_config_sha256=fits.old_conf,
+            module_sha256=sha(__file__), cem_sha256=sha(VENDOR / 'cem.py'),
+            provenance_sha256=sha(VENDOR / 'PROVENANCE.json'),
+            source_sha256=sha(source), scores_sha256=sha(scores),
+            panels=[{k: r[k] for k in ('path', 'bytes', 'sha256', 'rows')} for r in auth['panels']],
+            authors=auth['authors'], intervals=INTERVALS,
+            weights='Recomputed within each reached-interval sample; exact D10 CEM; no explicit cap')
+        conf = b.c.key(identity)
+        save(out / 'config.json', identity)
+        index = build_index(args, auth, out, conf, b)
+        matching = prepare_matching(args, source, index, out, conf, b)
+        frame = rebuild_intervals(args, matching, index, out, conf, b)
+        result = fit_cem(frame, out, conf, b, authority)
+        save(out / 'report/SPECIFICATION.json', dict(
+            exposures='All 9,736,412 eligible primary exposures; immediate 90-day histories',
+            selection='First qualifying competitive choice within each open-left/closed-right interval',
+            clocks='Later last-move time defines interval; later game start strictly after original exposure last-move time',
+            counterpart='Later opponent differs from exposure opponent; later game differs from exposure game',
+            tie_order=['later last-move timestamp', 'archive ordinal', 'game id'],
+            sample='Reached-only separately in each interval; one exposure may enter several intervals',
+            cells=CELL_FIELDS, weights=identity['weights'], regression_controls='None: exact published Table D.10 CEM',
+            score_unit='Not applicable to CEM; primary IV frame uses 0.0498',
+            covariance='Frozen shared-player-in-either-role OR exposure-date CR0; joint across five interval estimates',
+            interpretation='Descriptive associations among recipients with an interval choice; not a causal decay rate',
+            runtime='24 authenticated main-panel projections, 16 account shards, six sorted searches per shard; no exposure-by-all-future-game join. CEM and covariance scan retained primary rows. Runtime depends on local I/O and resources.',
+            api_calls=0, engine_evaluations=0))
+        return dict(status='COMPLETE', family='interval', primary_exposures=PRIMARY_N, interval_models=5,
+                    matched_primary_replayed=True, chronology_replayed=True,
+                    report=str(out / 'report/RUN10_INTERVAL_PROFILE.csv'))
+    except Exception as exc:
+        save(out / 'report/FAILED.json', dict(status='FAILED', family='interval', error=str(exc)))
+        raise

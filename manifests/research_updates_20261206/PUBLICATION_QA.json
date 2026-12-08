@@ -1,0 +1,34 @@
+{
+  "status": "PUBLICATION_CHECKS_PASSED",
+  "source_archives_verified": 2,
+  "source_files_verified_against_original_projections": 458,
+  "privacy_templates": 79,
+  "literal_substitutions": 155,
+  "original_and_public_python_source_syntax_checks": 387,
+  "report_files": 68,
+  "unchanged_report_files": 61,
+  "path_only_modified_json_reports": 7,
+  "result_path_substitutions": 10,
+  "json_numeric_fields_preserved": 87783,
+  "csv_cells_preserved": 13435,
+  "tests_executed_this_publication": {
+    "original_operational_tests": 35,
+    "safe_package_restoration_tests": 10,
+    "scientific_mutation_tests": 7
+  },
+  "archive_record_only": {
+    "original_pinned_numerical_test_count": 77,
+    "rerun_this_publication": false
+  },
+  "original_package_restore_integration": {
+    "outer_files": 55,
+    "nested_files": 697,
+    "numerical_models_executed": 0
+  },
+  "limitations": [
+    "Static checks and aggregate reconciliation do not rerun private-data regressions.",
+    "Source templates require the authenticated original archives and input prerequisites for numerical execution.",
+    "Privacy review covers added/modified release files, not a rewrite of historical Git objects."
+  ],
+  "whitespace_review": "New editorial, manifest and operation files pass git diff --check. Archived source/CSV bytes preserve original CRLF, trailing blank lines and a Purpose heading divider; these are verified against original hashes, not reformatted."
+}

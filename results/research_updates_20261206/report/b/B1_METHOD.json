@@ -1,0 +1,36 @@
+{
+  "baseline_purpose": "Verification of the previously reviewed model, not an additional analysis for the paper",
+  "choosers": 3223436,
+  "clock": "log1p(nonnegative seconds) and missing indicators, separately in each region; this extends the old pooled-clock specification",
+  "concessions": 570422,
+  "covariance": "chooser cluster G/(G-1), including singleton choosers; joint coefficient/composition covariance for adjusted rates and ratios",
+  "estimability": "Non-estimable contrasts explicitly marked; no fake zero coefficients reported as identified",
+  "focal_intervals": "Pointwise asymptotic normal; no automatic multiplicity adjustment",
+  "interpretation": "Descriptive conditional associations; three-region extension does not identify causal mechanisms",
+  "models": [
+    "baseline",
+    "three_regions"
+  ],
+  "modestly_worse": "Retained with its own stage, gap and clock interactions; those results are reserved in RESERVE/B1_MODESTLY_WORSE.csv, outside paper Panels B and C",
+  "not_estimated": [
+    "without-x companion",
+    "pooled-gap companion"
+  ],
+  "paper_regions": [
+    "clearly_worse",
+    "competitive"
+  ],
+  "position_panel": "All five position bins retained in Panel A",
+  "position_standardization": "Set position and recompute stage, gap and clock region interactions together, averaging over all opportunities; no clipping",
+  "primary_model": "three_regions",
+  "regions": {
+    "clearly_worse": "evaluation <= -300",
+    "competitive": "evaluation >= -100",
+    "modestly_worse": "-299 through -101"
+  },
+  "rows": 41513719,
+  "shards": 256,
+  "stage_base": "plies 2-4; identical to old 0-4 label because validated sample contains no plies below 2",
+  "status": "COMPLETE",
+  "workers": 4
+}

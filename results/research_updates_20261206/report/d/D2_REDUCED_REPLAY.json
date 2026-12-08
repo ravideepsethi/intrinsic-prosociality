@@ -1,0 +1,92 @@
+{
+  "HC1_covariance_pp2": [
+    [
+      0.0015690476851490313,
+      -0.0003642498797111985
+    ],
+    [
+      -0.0003642498797111985,
+      0.0019727994194186967
+    ]
+  ],
+  "cells": 24,
+  "cohort_rule": "Current main opportunities faced after age365; original factual first_ms and original August match_cell; active returned August profiles with valid factual creation dates; at least4 competitive and4 clearly-worse opportunities.",
+  "estimates": [
+    {
+      "HC1_se_pp": 0.03961120656012679,
+      "cell_CR1_se_pp": 0.04359864567327706,
+      "coefficient_pp": 0.6045810677001049,
+      "term": "ever_fair"
+    },
+    {
+      "HC1_se_pp": 0.044416206720280564,
+      "cell_CR1_se_pp": 0.04541566018115409,
+      "coefficient_pp": -0.2719415799443226,
+      "term": "ever_losing"
+    }
+  ],
+  "n": 462569,
+  "original": {
+    "absorbed_groups": 24,
+    "categorical_levels": {},
+    "clusters": 24,
+    "controls": {
+      "cats": [],
+      "nums": [
+        "rating100",
+        "log_nf",
+        "log_nl",
+        "log_age"
+      ]
+    },
+    "dropped_singletons": 0,
+    "eligible_n": 462569,
+    "estimates": {
+      "ever_fair": {
+        "ci_high_pp": 0.6947717378754344,
+        "ci_low_pp": 0.5143903975234589,
+        "coefficient_pp": 0.6045810676994468,
+        "p_value": 1.1718304277490085e-12,
+        "se_pp": 0.04359864567327706,
+        "status": "ESTIMATED"
+      },
+      "ever_losing": {
+        "ci_high_pp": -0.17799212887834084,
+        "ci_low_pp": -0.3658910310102396,
+        "coefficient_pp": -0.27194157994429025,
+        "p_value": 4.17687887999321e-06,
+        "se_pp": 0.04541566018115409,
+        "status": "ESTIMATED"
+      }
+    },
+    "grants": 2986,
+    "max_abs_group_residual_sum": 8.557028870204153e-11,
+    "n": 462569,
+    "residual_df": 462539,
+    "se": "CR1, full rank including absorbed effects; cluster=match_cell",
+    "status": "ESTIMATED",
+    "support": {
+      "never_granter_identifying_weight_share": 0.00015991904503154253,
+      "switchers_with_outcome_variation": 22,
+      "treatment_switchers": 24
+    },
+    "target_covariance_pp2": [
+      [
+        0.00190084190454396,
+        -0.0012286424209671217
+      ],
+      [
+        -0.0012286424209671217,
+        0.002062582189690065
+      ]
+    ],
+    "targets": [
+      "ever_fair",
+      "ever_losing"
+    ],
+    "within_rank": 6
+  },
+  "original_match_cells_retained": true,
+  "sorted_chooser_ids_sha256": "434fa96cbd19f9d14926afeaee443328ff0c28106d1fad93de176784a7be308b",
+  "status": "REPRODUCED"
+}

@@ -1,0 +1,29 @@
+{
+  "exposures": "All 9,736,412 eligible primary exposures; immediate 90-day histories",
+  "selection": "First qualifying competitive choice within each open-left/closed-right interval",
+  "clocks": "Later last-move time defines interval; later game start strictly after original exposure last-move time",
+  "counterpart": "Later opponent differs from exposure opponent; later game differs from exposure game",
+  "tie_order": [
+    "later last-move timestamp",
+    "archive ordinal",
+    "game id"
+  ],
+  "sample": "Reached-only separately in each interval; one exposure may enter several intervals",
+  "cells": [
+    "month_code",
+    "tc_base_s",
+    "tc_inc_s",
+    "floor((recipient_rating+opponent_rating)/400)",
+    "floor((opponent_rating-recipient_rating)/100)",
+    "CASE WHEN eval_cp<=-1000 THEN 0 WHEN eval_cp<=-300 THEN 1 WHEN eval_cp< -100 THEN 2 WHEN eval_cp<=100 THEN 3 WHEN eval_cp<=300 THEN 4 WHEN eval_cp<=1000 THEN 5 ELSE 6 END",
+    "sign(draw_payoff)"
+  ],
+  "weights": "Recomputed within each reached-interval sample; exact D10 CEM; no explicit cap",
+  "regression_controls": "None: exact published Table D.10 CEM",
+  "score_unit": "Not applicable to CEM; primary IV frame uses 0.0498",
+  "covariance": "Frozen shared-player-in-either-role OR exposure-date CR0; joint across five interval estimates",
+  "interpretation": "Descriptive associations among recipients with an interval choice; not a causal decay rate",
+  "runtime": "24 authenticated main-panel projections, 16 account shards, six sorted searches per shard; no exposure-by-all-future-game join. CEM and covariance scan retained primary rows. Runtime depends on local I/O and resources.",
+  "api_calls": 0,
+  "engine_evaluations": 0
+}
